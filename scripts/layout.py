@@ -4,7 +4,7 @@ Write the shared top bar and footer into every page, so they stay identical.
 
     python scripts/layout.py
 
-Menu: Dataset · Paper · Q-Day Watch · Literature · Contribute (plain text links). Experiments, timeline,
+Menu: Dataset · Physics · Paper · Q-Day Watch · Literature · Contribute (plain text links). Experiments, timeline,
 forum and the 3D model are linked from the footer.
 The brand (Q-DAY) links to the home page.
 """
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = {  # file -> key of the active entry
     'index.html': 'home', 'lab.html': 'lab', 'watch.html': 'watch', 'paper.html': 'paper', 'experiments.html': 'experiments',
-    'data.html': 'data', 'timeline.html': 'timeline', 'literature.html': 'literature', 'forum.html': 'forum', 'contribute.html': 'contribute',
+    'data.html': 'data', 'physics.html': 'physics', 'timeline.html': 'timeline', 'literature.html': 'literature', 'forum.html': 'forum', 'contribute.html': 'contribute',
 }
 def bi(en: str, es: str) -> str:
     return f'<span lang="en">{en}</span><span lang="es">{es}</span>'
@@ -26,7 +26,7 @@ def cur(cond: bool) -> str:
 
 
 def topbar(active: str) -> str:
-    links = [('data', 'data.html', 'Dataset', 'Dataset'), ('paper', 'paper.html', 'Paper', 'Artículo'),
+    links = [('data', 'data.html', 'Dataset', 'Dataset'), ('physics', 'physics.html', 'Physics', 'Física'), ('paper', 'paper.html', 'Paper', 'Artículo'),
              ('watch', 'watch.html', 'Q-Day Watch', 'Q-Day Watch'), ('literature', 'literature.html', 'Literature', 'Literatura'),
              ('contribute', 'contribute.html', 'Contribute', 'Contribuir')]
     items = '\n'.join(f'    <a href="{href}"{cur(active == key)}>{bi(en, es)}</a>' for key, href, en, es in links)
@@ -68,6 +68,7 @@ FOOTER = f'''<footer class="site-foot">
       <p class="foot-h">{bi('Research', 'Investigación')}</p>
       <a href="data.html">Dataset</a>
       <a href="data.html#method">{bi('Method', 'Método')}</a>
+      <a href="physics.html">{bi('Physics model', 'Modelo físico')}</a>
       <a href="paper.html">{bi('Paper', 'Artículo')}</a>
       <a href="watch.html">Q-Day Watch</a>
       <a href="literature.html">{bi('Literature', 'Literatura')}</a>
@@ -82,11 +83,11 @@ FOOTER = f'''<footer class="site-foot">
     </nav>
     <div class="foot-col">
       <p class="foot-h">{bi('Cite', 'Citar')}</p>
-      <p class="foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.3.0). Zenodo. doi:<a href="https://doi.org/10.5281/zenodo.24760887">10.5281/zenodo.24760887</a></p>
+      <p class="foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.4.0). Zenodo. doi:<a href="https://doi.org/10.5281/zenodo.24760886">10.5281/zenodo.24760886</a></p>
       <p class="dim">{bi('Code MIT · Text and data CC BY 4.0', 'Código MIT · Texto y datos CC BY 4.0')}</p>
     </div>
   </div>
-  <p class="foot-base"><span>v0.3.0 · 2026-12-02</span><span>{bi('Every number links to its source.', 'Cada número enlaza a su fuente.')}</span></p>
+  <p class="foot-base"><span>v0.4.0 · 2026-12-02</span><span>{bi('Every number links to its source.', 'Cada número enlaza a su fuente.')}</span></p>
 </footer>'''
 
 

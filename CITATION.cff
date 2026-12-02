@@ -2,13 +2,13 @@ cff-version: 1.2.0
 message: "If you use the Q-Day dataset or paper, please cite it as below."
 title: "Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography"
 type: dataset
-version: 0.3.0
+version: 0.4.0
 date-released: 2026-12-02
-doi: 10.5281/zenodo.24760887
+doi: 10.5281/zenodo.24760886
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24760887
-    description: "This version (v0.3.0)"
+    description: "Version 0.3.0"
   - type: doi
     value: 10.5281/zenodo.24760886
     description: "All versions (resolves to the latest)"
@@ -28,7 +28,8 @@ keywords:
   - Shor's algorithm
 abstract: >-
   An open, versioned dataset of published estimates of the quantum resources needed to
-  break RSA-2048 and 256-bit elliptic-curve cryptography. Every value is checked against
+  break RSA (1024 to 4096 bits) and elliptic-curve cryptography (256 to 521 bits). Every value is checked against
   the paper's own text, the location is recorded, and the assumptions (physical error rate,
   error-correcting code, cycle time, hardware) are stored next to the numbers. The
-  accompanying working paper describes the dataset and what it shows.
+  accompanying working paper describes the dataset and what it shows, and a simple
+  surface-code model connects the physics to the numbers.

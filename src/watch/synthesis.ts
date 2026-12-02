@@ -4,7 +4,7 @@
  */
 export interface Assumptions { physicalError: number | string | null; code: string | null; cycle: string | null }
 export interface EstimateRow {
-  id: string; target: 'RSA-2048' | 'ECC-256'; level: 'logical' | 'physical'; authors: string; title: string;
+  id: string; target: string; level: 'logical' | 'physical'; authors: string; title: string;
   year: number; date: string; source: string; watch: boolean;
   logicalQubits: number | null; physicalQubits: number | null; toffoli: number | null;
   assumptions: Assumptions | null; status: string;
@@ -57,8 +57,8 @@ export function synthesize(all: EstimateRow[]): Synthesis {
   return {
     rows: rows.length,
     papers: new Set(rows.map((r) => r.source)).size,
-    rsa: rows.filter((r) => r.target === 'RSA-2048').length,
-    ecc: rows.filter((r) => r.target === 'ECC-256').length,
+    rsa: rows.filter((r) => r.target.startsWith('RSA-')).length,
+    ecc: rows.filter((r) => r.target.startsWith('ECC-')).length,
     drop: { first, last, factor: first.physicalQubits! / last.physicalQubits!, years: Number(last.date.slice(0, 4)) - Number(first.date.slice(0, 4)) },
     eccVsRsa, errorEffect, overhead, logicalRange,
   };

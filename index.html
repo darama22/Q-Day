@@ -28,6 +28,7 @@
   <a href="./" class="brand" aria-current="page">Q-Day</a>
   <nav class="mainnav" aria-label="Main / Principal">
     <a href="data.html"><span lang="en">Dataset</span><span lang="es">Dataset</span></a>
+    <a href="physics.html"><span lang="en">Physics</span><span lang="es">Física</span></a>
     <a href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
     <a href="watch.html"><span lang="en">Q-Day Watch</span><span lang="es">Q-Day Watch</span></a>
     <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
@@ -41,17 +42,18 @@
 
 <main id="main">
   <header class="page-head front-head">
-    <p class="kicker"><span lang="en">Open dataset · version 0.3.0 · CC BY 4.0</span><span lang="es">Dataset abierto · versión 0.3.0 · CC BY 4.0</span></p>
+    <p class="kicker"><span lang="en">Open dataset · version 0.4.0 · CC BY 4.0</span><span lang="es">Dataset abierto · versión 0.4.0 · CC BY 4.0</span></p>
     <h1><span lang="en">Quantum resource estimates for breaking RSA and elliptic-curve cryptography</span><span lang="es">Estimaciones de recursos cuánticos para romper RSA y la criptografía de curva elíptica</span></h1>
-    <p class="authors"><span class="author">Daniel Ramirez Atienza</span><span class="affil"><span lang="en">Independent researcher; Computer Engineering student (cybersecurity). No institutional affiliation.</span><span lang="es">Investigador independiente; estudiante de Ingeniería Informática (ciberseguridad). Sin afiliación institucional.</span></span><span class="doi">doi:<a href="https://doi.org/10.5281/zenodo.24760887">10.5281/zenodo.24760887</a> · <a href="https://github.com/darama22/Q-Day">github.com/darama22/Q-Day</a></span></p>
+    <p class="authors"><span class="author">Daniel Ramirez Atienza</span><span class="affil"><span lang="en">Independent researcher; Computer Engineering student (cybersecurity). No institutional affiliation.</span><span lang="es">Investigador independiente; estudiante de Ingeniería Informática (ciberseguridad). Sin afiliación institucional.</span></span><span class="doi">doi:<a href="https://doi.org/10.5281/zenodo.24760886">10.5281/zenodo.24760886</a> · <a href="https://github.com/darama22/Q-Day">github.com/darama22/Q-Day</a></span></p>
     <p class="lede">
-      <span lang="en">Published estimates of what a quantum computer needs to break RSA-2048 and 256-bit elliptic curves are spread over two decades and rest on different assumptions. This dataset keeps them in one versioned record: <b data-f="dsRows">…</b> estimates from <b data-f="dsPapers">…</b> papers, each value checked against the paper's own text, with the location recorded and the assumptions (physical error rate, error-correcting code, cycle time, hardware) next to the numbers.</span>
-      <span lang="es">Las estimaciones publicadas de lo que necesita un ordenador cuántico para romper RSA-2048 y las curvas elípticas de 256 bits están repartidas en dos décadas y parten de supuestos distintos. Este dataset las reúne en un registro versionado: <b data-f="dsRows">…</b> estimaciones de <b data-f="dsPapers">…</b> artículos, cada valor comprobado en el texto del propio artículo, con el lugar anotado y los supuestos (tasa de error física, código corrector, tiempo de ciclo, hardware) junto a las cifras.</span>
+      <span lang="en">Published estimates of what a quantum computer needs to break RSA and elliptic-curve cryptography are spread over two decades and rest on different assumptions. This dataset keeps them in one versioned record: <b data-f="dsRows">…</b> estimates from <b data-f="dsPapers">…</b> papers, each value checked against the paper's own text, with the location recorded and the assumptions (physical error rate, error-correcting code, cycle time, hardware) next to the numbers.</span>
+      <span lang="es">Las estimaciones publicadas de lo que necesita un ordenador cuántico para romper RSA y la criptografía de curva elíptica están repartidas en dos décadas y parten de supuestos distintos. Este dataset las reúne en un registro versionado: <b data-f="dsRows">…</b> estimaciones de <b data-f="dsPapers">…</b> artículos, cada valor comprobado en el texto del propio artículo, con el lugar anotado y los supuestos (tasa de error física, código corrector, tiempo de ciclo, hardware) junto a las cifras.</span>
     </p>
     <p class="front-actions">
       <a class="cta" href="data.html#rsa"><span lang="en">Browse the data</span><span lang="es">Ver los datos</span></a>
       <a class="btn" href="data/estimates.json" download>JSON</a>
       <a class="btn" href="data.html#method"><span lang="en">Method</span><span lang="es">Método</span></a>
+      <a class="btn" href="physics.html"><span lang="en">Physics model</span><span lang="es">Modelo físico</span></a>
       <a class="btn" href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
       <a class="btn" href="#cite"><span lang="en">Cite</span><span lang="es">Citar</span></a>
     </p>
@@ -84,16 +86,16 @@
 
   <section class="sub-section" id="cite" aria-labelledby="h-cite">
     <h2 id="h-cite"><span lang="en">How to cite</span><span lang="es">Cómo citar</span></h2>
-    <p class="cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.3.0) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24760887">https://doi.org/10.5281/zenodo.24760887</a></p>
+    <p class="cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.4.0) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24760886">https://doi.org/10.5281/zenodo.24760886</a></p>
     <pre class="code bibtex">@dataset{ramirezatienza_qday_2026,
   author    = {Ramirez Atienza, Daniel},
   title     = {Q-Day: an open, sourced dataset of quantum resource
                estimates for breaking RSA and elliptic-curve cryptography},
   year      = {2026},
-  version   = {0.3.0},
+  version   = {0.4.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24760887},
-  url       = {https://doi.org/10.5281/zenodo.24760887}
+  doi       = {10.5281/zenodo.24760886},
+  url       = {https://doi.org/10.5281/zenodo.24760886}
 }</pre>
     <p><span lang="en">Found an error or a missing estimate? Use “report” on any row of the</span><span lang="es">¿Has visto un error o falta una estimación? Usa «avisar» en cualquier fila de la</span> <a href="data.html#rsa"><span lang="en">data page</span><span lang="es">página de datos</span></a> <span lang="en">or open an issue on</span><span lang="es">o abre un issue en</span> <a href="https://github.com/darama22/Q-Day/issues">GitHub</a>.</p>
   </section>
@@ -110,6 +112,7 @@
       <p class="foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
       <a href="data.html">Dataset</a>
       <a href="data.html#method"><span lang="en">Method</span><span lang="es">Método</span></a>
+      <a href="physics.html"><span lang="en">Physics model</span><span lang="es">Modelo físico</span></a>
       <a href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
       <a href="watch.html">Q-Day Watch</a>
       <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
@@ -124,11 +127,11 @@
     </nav>
     <div class="foot-col">
       <p class="foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
-      <p class="foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.3.0). Zenodo. doi:<a href="https://doi.org/10.5281/zenodo.24760887">10.5281/zenodo.24760887</a></p>
+      <p class="foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.4.0). Zenodo. doi:<a href="https://doi.org/10.5281/zenodo.24760886">10.5281/zenodo.24760886</a></p>
       <p class="dim"><span lang="en">Code MIT · Text and data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
     </div>
   </div>
-  <p class="foot-base"><span>v0.3.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
+  <p class="foot-base"><span>v0.4.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
 </footer>
 
 <script type="module" src="/src/home.ts"></script>

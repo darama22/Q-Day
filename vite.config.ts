@@ -14,6 +14,7 @@ export default defineConfig({
         watch: resolve(__dirname, 'watch.html'),
         paper: resolve(__dirname, 'paper.html'),
         data: resolve(__dirname, 'data.html'),
+        physics: resolve(__dirname, 'physics.html'),
         experiments: resolve(__dirname, 'experiments.html'),
         timeline: resolve(__dirname, 'timeline.html'),
         literature: resolve(__dirname, 'literature.html'),

@@ -237,3 +237,14 @@ body.sub .stage-n { border: 0; min-width: 0; height: auto; font-size: inherit; c
 body.sub .field label, body.sub .group-label, body.sub fieldset.mode legend, body.sub .metric dt { font-size: .85rem; }
 body.sub fieldset.mode label { font-family: var(--serif); text-transform: none; letter-spacing: 0; font-size: .85rem; }
 body.sub :is(.cform legend, .cform label, .ctype label b) { font-family: var(--serif); letter-spacing: 0; text-transform: none; font-size: .88rem; }
+
+/* physics page: equations and the model calculator */
+body.sub .eq { display: flex; align-items: center; gap: 1rem; max-width: var(--measure); margin: 1rem auto; }
+body.sub .eq .tex.display { flex: 1; overflow-x: auto; }
+body.sub .eq-n { color: var(--muted); font-size: .9rem; }
+body.sub .calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem 1.2rem; max-width: 52rem; margin: 1.2rem 0; }
+body.sub .calc label { display: flex; flex-direction: column; gap: .3rem; font-size: .92rem; color: var(--fg-2); }
+body.sub .calc .calc-wide { grid-column: 1 / -1; }
+body.sub .calc input, body.sub .calc select { font: inherit; font-size: .95rem; color: var(--fg); background: #fff; border: 1px solid var(--hair); border-radius: 2px; padding: .35rem .45rem; max-width: 100%; }
+body.sub .calc input:focus, body.sub .calc select:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+body.sub .calc-out td:nth-child(3) { font-family: var(--mono, monospace); font-size: .82rem; }

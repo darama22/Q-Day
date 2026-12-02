@@ -5,13 +5,14 @@
 **An open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography.**
 Independent student research by Daniel Ramirez Atienza (Computer Engineering, cybersecurity). Not affiliated with any institution.
 
-Published estimates of what a quantum computer needs to break RSA-2048 and 256-bit elliptic curves are spread over
+Published estimates of what a quantum computer needs to break RSA and elliptic-curve cryptography are spread over
 two decades and rest on different assumptions. Q-Day keeps them in one open, versioned record: every value is checked
 against the paper's own text, the place is recorded, and the assumptions (physical error rate, code, cycle time,
 hardware) sit next to the numbers. A working paper reads the dataset on equal terms, and Q-Day Watch tracks the
 distance to verified hardware.
 
-- **Dataset:** [`public/data/estimates.json`](public/data/estimates.json) (v0.3.0, 15 estimates from 12 papers); method in `data.html#method`
+- **Dataset:** [`public/data/estimates.json`](public/data/estimates.json) (v0.4.0, 46 estimates from 21 papers; RSA-1024 to 4096, curves of 256 to 521 bits); method in `data.html#method`
+- **Physics:** `physics.html` — a four-equation surface-code model (`src/physics/surface.ts`, tested) that reproduces a published estimate and explains part of the spread; space–time volume of every estimate
 - **Paper:** `paper.html` — data descriptor and synthesis; every number is computed live from the dataset by tested code
 - **Also:** hardware and post-quantum standards datasets, an exact noisy simulator (appendix of the paper, cross-validated against Qiskit), a 3D lab
 
@@ -28,6 +29,7 @@ See [`CITATION.cff`](CITATION.cff). Each release is archived on Zenodo with its 
 | Home | `index.html` | The research question, Q-Day Watch indicators, the dataset and the paper |
 | Q-Day Watch | `watch.html` | How close is Q-Day: indicators computed from the datasets (`src/watch/indicators.ts`) + monthly bulletin (`public/data/watch.json`, RSS `public/watch.xml` via `python scripts/build_feed.py`) |
 | Paper | `paper.html` | Working paper: the dataset, what the estimates show, the gap to hardware, the migration deadline; appendices with the noisy simulator |
+| Physics | `physics.html` | The surface-code model behind the numbers (`src/physics/surface.ts`), a calculator, and the space–time volume of every estimate |
 | Data | `data.html` | Open datasets (`public/data/*.json`): estimates (with method), hardware, PQC standards |
 | 3D lab | `lab.html` | Illustrated descent through a cryostat, Mosca calculator, simulated 5-qubit chip |
 | Experiments | `experiments.html` | A: Grover under noise; B: BB84 with an eavesdropper; C: CPU vs GPU state-vector simulation (WebGPU) |

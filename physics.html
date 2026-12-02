@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-Day — The physics behind the numbers</title>
+  <meta name="title-en" content="Q-Day — The physics behind the numbers" />
+  <meta name="title-es" content="Q-Day — La física detrás de las cifras" />
+  <meta name="description" content="A transparent surface-code model that turns a logical circuit into physical qubits, checked against the published resource estimates for breaking RSA and elliptic curves." />
+  <meta name="author" content="Daniel Ramirez Atienza" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='25' font-family='Georgia,serif' font-size='24'%3E%CF%88%3C/text%3E%3C/svg%3E" />
+  <!--boot-->
+  <style>
+    /* paint the background before any CSS/JS arrives, and keep the page hidden until
+       its styles are applied (avoids a flash of unstyled content between pages) */
+    html { background: #fbfbf9; color-scheme: light; }
+    body { margin: 0; background: #fbfbf9; }
+    body:not(.ready) { visibility: hidden; animation: qd-boot 0s 2.5s forwards; }
+    @keyframes qd-boot { to { visibility: visible; } }
+  </style>
+  <noscript><style>body { visibility: visible !important; }</style></noscript>
+  <!--/boot-->
+</head>
+<body class="sub paper">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+
+<header class="topbar">
+  <a href="./" class="brand">Q-Day</a>
+  <nav class="mainnav" aria-label="Main / Principal">
+    <a href="data.html"><span lang="en">Dataset</span><span lang="es">Dataset</span></a>
+    <a href="physics.html" aria-current="page"><span lang="en">Physics</span><span lang="es">Física</span></a>
+    <a href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
+    <a href="watch.html"><span lang="en">Q-Day Watch</span><span lang="es">Q-Day Watch</span></a>
+    <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+    <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuir</span></a>
+  </nav>
+  <nav aria-label="Language / Idioma" class="lang-switch">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+  </nav>
+</header>
+
+<main id="main">
+  <header class="page-head">
+    <p class="kicker"><span lang="en">Physics · a model you can check by hand</span><span lang="es">Física · un modelo que se puede comprobar a mano</span></p>
+    <h1><span lang="en">The physics behind the numbers</span><span lang="es">La física detrás de las cifras</span></h1>
+    <p class="lede">
+      <span lang="en">Every physical-qubit count in the <a href="data.html#rsa">dataset</a> comes from the same chain of reasoning: noisy physical qubits are grouped into error-corrected logical qubits, and how many are needed depends on how noisy they are and how long the computation runs. This page writes that chain down as four equations, reproduces a published estimate with them, and uses them to explain where the spread in the dataset comes from.</span>
+      <span lang="es">Cada cifra de qubits físicos del <a href="data.html#rsa">dataset</a> sale del mismo razonamiento: los qubits físicos, ruidosos, se agrupan en qubits lógicos corregidos, y cuántos hacen falta depende de cuánto ruido tienen y de cuánto dura el cálculo. Esta página escribe ese razonamiento en cuatro ecuaciones, reproduce con ellas una estimación publicada y las usa para explicar de dónde viene la dispersión del dataset.</span>
+    </p>
+  </header>
+
+  <section class="sub-section" id="model" aria-labelledby="h-model">
+    <h2 id="h-model"><span lang="en">1. The model</span><span lang="es">1. El modelo</span></h2>
+    <p><span lang="en">In the surface code, a logical qubit is a square patch of physical qubits of side <i>d</i>, the code distance. Below a threshold error rate <span class="tex" data-tex="p_{\mathrm{th}}"></span>, each increase of <i>d</i> by two divides the logical error by about <span class="tex" data-tex="p_{\mathrm{th}}/p"></span>:</span>
+       <span lang="es">En el código de superficie, un qubit lógico es un parche cuadrado de qubits físicos de lado <i>d</i>, la distancia del código. Por debajo de una tasa de error umbral <span class="tex" data-tex="p_{\mathrm{th}}"></span>, cada vez que <i>d</i> sube en dos, el error lógico se divide por unas <span class="tex" data-tex="p_{\mathrm{th}}/p"></span> veces:</span></p>
+    <p class="eq"><span class="tex display" data-tex="p_L(d) \;=\; A\left(\frac{p}{p_{\mathrm{th}}}\right)^{(d+1)/2}, \qquad A = 0.1,\; p_{\mathrm{th}} = 10^{-2}"></span><span class="eq-n">(1)</span></p>
+    <p><span lang="en">The run must survive <span class="tex" data-tex="n_L"></span> logical qubits for <i>N</i> code cycles with total failure probability at most ε, which fixes the distance:</span>
+       <span lang="es">El cálculo debe mantener <span class="tex" data-tex="n_L"></span> qubits lógicos durante <i>N</i> ciclos del código con una probabilidad total de fallo de como mucho ε, y eso fija la distancia:</span></p>
+    <p class="eq"><span class="tex display" data-tex="d \;=\; \min\{\, d \text{ odd} \ge 3 \;:\; n_L\, N\, p_L(d) \le \varepsilon \,\}"></span><span class="eq-n">(2)</span></p>
+    <p><span lang="en">With lattice surgery each patch covers <span class="tex" data-tex="2(d+1)^2"></span> physical qubits. Storing the logical qubits alone therefore needs</span>
+       <span lang="es">Con cirugía de retículo cada parche ocupa <span class="tex" data-tex="2(d+1)^2"></span> qubits físicos. Solo almacenar los qubits lógicos necesita, por tanto,</span></p>
+    <p class="eq"><span class="tex display" data-tex="Q_{\mathrm{base}} \;=\; n_L \cdot 2(d+1)^2"></span><span class="eq-n">(3)</span></p>
+    <p><span lang="en">Time comes from the control system: each Toffoli gate waits for a measurement to be decoded and acted on (the reaction time <span class="tex" data-tex="t_r"></span>). Doing them one after another gives a lower bound on the run time, and the number of cycles follows from the cycle time <span class="tex" data-tex="t_c"></span>:</span>
+       <span lang="es">El tiempo lo marca el sistema de control: cada puerta Toffoli espera a que se decodifique una medida y se actúe (el tiempo de reacción <span class="tex" data-tex="t_r"></span>). Hacerlas una tras otra da una cota inferior del tiempo, y el número de ciclos sale del tiempo de ciclo <span class="tex" data-tex="t_c"></span>:</span></p>
+    <p class="eq"><span class="tex display" data-tex="T \;\ge\; N_{\mathrm{Toff}}\, t_r, \qquad N = T / t_c"></span><span class="eq-n">(4)</span></p>
+    <p><span lang="en"><b>Check against the literature.</b> With <span class="tex" data-tex="A = 0.1"></span> and <span class="tex" data-tex="p_{\mathrm{th}} = 1\,\%"></span>, equation (1) at <span class="tex" data-tex="p = 10^{-3}"></span> gives exactly the rule used by Gidney &amp; Ekerå (2019, §2.13), <span class="tex" data-tex="10^{-\lceil d/2+1 \rceil}"></span> per cycle. Fed with their numbers (226 × 63 patches, 75 % of them outside the factories, 25 × 10⁹ cycles, the 27 % failure they accept), equation (2) returns <b data-p="geD">…</b> and equation (3) <b data-p="gePatch">…</b> physical qubits per logical qubit: the same distance 27 and the same 1568 qubits as the paper.</span>
+       <span lang="es"><b>Contraste con la literatura.</b> Con <span class="tex" data-tex="A = 0.1"></span> y <span class="tex" data-tex="p_{\mathrm{th}} = 1\,\%"></span>, la ecuación (1) a <span class="tex" data-tex="p = 10^{-3}"></span> da exactamente la regla de Gidney y Ekerå (2019, §2.13), <span class="tex" data-tex="10^{-\lceil d/2+1 \rceil}"></span> por ciclo. Con sus datos (226 × 63 parches, el 75 % fuera de las fábricas, 25 × 10⁹ ciclos y el 27 % de fallo que aceptan), la ecuación (2) da <b data-p="geD">…</b> y la (3) <b data-p="gePatch">…</b> qubits físicos por qubit lógico: la misma distancia 27 y los mismos 1568 qubits que el artículo.</span></p>
+  </section>
+
+  <section class="sub-section" id="calc" aria-labelledby="h-calc">
+    <h2 id="h-calc"><span lang="en">2. Run the model</span><span lang="es">2. Ejecuta el modelo</span></h2>
+    <p><span lang="en">Start from the logical cost of an estimate in the dataset, or type your own, and change the hardware. The result is a baseline: it leaves out magic-state factories and routing (which add qubits) and dense storage such as yoked surface codes (which removes them).</span>
+       <span lang="es">Parte del coste lógico de una estimación del dataset, o escribe el tuyo, y cambia el hardware. El resultado es una referencia: no incluye las fábricas de estados mágicos ni el enrutado (que añaden qubits) ni el almacenamiento denso como los códigos de superficie «yoked» (que los quitan).</span></p>
+    <form class="calc" id="calc-form" autocomplete="off">
+      <label class="calc-wide"><span lang="en">Logical circuit from the dataset</span><span lang="es">Circuito lógico del dataset</span>
+        <select id="c-preset"></select></label>
+      <label><span lang="en">Logical qubits</span><span lang="es">Qubits lógicos</span> <span class="tex" data-tex="n_L"></span>
+        <input id="c-nl" type="number" min="1" step="1" value="1399" /></label>
+      <label><span lang="en">Toffoli gates</span><span lang="es">Puertas Toffoli</span> <span class="tex" data-tex="N_{\mathrm{Toff}}"></span>
+        <input id="c-toff" type="text" inputmode="decimal" value="6.5e9" /></label>
+      <label><span lang="en">Physical error rate</span><span lang="es">Tasa de error física</span> <span class="tex" data-tex="p"></span>
+        <select id="c-p"><option value="5e-3">0.5 %</option><option value="2e-3">0.2 %</option><option value="1e-3" selected>0.1 %</option><option value="5e-4">0.05 %</option><option value="1e-4">0.01 %</option><option value="1e-5">0.001 %</option></select></label>
+      <label><span lang="en">Cycle time</span><span lang="es">Tiempo de ciclo</span> <span class="tex" data-tex="t_c"></span>
+        <select id="c-tc"><option value="2e-7">200 ns</option><option value="1e-6" selected>1 µs</option><option value="1e-5">10 µs</option><option value="1e-3">1 ms</option></select></label>
+      <label><span lang="en">Reaction time</span><span lang="es">Tiempo de reacción</span> <span class="tex" data-tex="t_r"></span>
+        <select id="c-tr"><option value="1e-6">1 µs</option><option value="1e-5" selected>10 µs</option><option value="1e-4">100 µs</option><option value="1e-2">10 ms</option></select></label>
+      <label><span lang="en">Failure budget</span><span lang="es">Margen de fallo</span> ε
+        <select id="c-eps"><option value="0.01">1 %</option><option value="0.1" selected>10 %</option><option value="0.27">27 %</option></select></label>
+    </form>
+    <div class="table-wrap">
+      <table class="front-table calc-out" id="calc-out" aria-live="polite"></table>
+    </div>
+    <figure class="wide fig" id="figP1">
+      <div class="fig-head mono"><span>FIGURE P1</span><span class="fig-title"><span lang="en">QUBITS AGAINST NOISE</span><span lang="es">QUBITS FRENTE AL RUIDO</span></span><span class="live">MODEL</span></div>
+      <div id="fig-p1"></div>
+      <figcaption><span class="fig-num"><span lang="en">Figure P1.</span><span lang="es">Figura P1.</span></span>
+        <span lang="en">Baseline physical qubits (equation 3) for the logical circuit above, as a function of the physical error rate; the dot is the chosen rate. Steps are the jumps of the odd code distance. The count diverges near the 1 % threshold.</span>
+        <span lang="es">Qubits físicos de referencia (ecuación 3) para el circuito lógico de arriba, en función de la tasa de error física; el punto es la tasa elegida. Los escalones son los saltos de la distancia del código, que es impar. La cifra se dispara cerca del umbral del 1 %.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sub-section" id="explain" aria-labelledby="h-explain">
+    <h2 id="h-explain"><span lang="en">3. What the model explains in the data</span><span lang="es">3. Qué explica el modelo en los datos</span></h2>
+    <ol class="front-findings">
+      <li><span lang="en"><b>The error rate.</b> Gheorghiu &amp; Mosca report <b data-p="gmFactor">…</b> fewer physical qubits for RSA-2048 when the physical error falls from 10⁻³ to 10⁻⁵. For a computation of that size, code distance alone accounts for <b data-p="distFactor">…</b> (distance <b data-p="dHi">…</b> → <b data-p="dLo">…</b>). The rest comes from the magic-state factories, which are themselves built from patches and shrink more than once.</span>
+          <span lang="es"><b>La tasa de error.</b> Gheorghiu y Mosca dan <b data-p="gmFactor">…</b> menos qubits físicos para RSA-2048 cuando el error físico baja de 10⁻³ a 10⁻⁵. Para un cálculo de ese tamaño, la distancia del código explica sola <b data-p="distFactor">…</b> (distancia <b data-p="dHi">…</b> → <b data-p="dLo">…</b>). El resto viene de las fábricas de estados mágicos, que también están hechas de parches y encogen más de una vez.</span></li>
+      <li><span lang="en"><b>Dense storage.</b> For Gidney (2025) the baseline gives <b data-p="g25Base">…</b> physical qubits at distance <b data-p="g25D">…</b>, yet the paper needs fewer than a million: most logical qubits sit idle in “cold storage”, packed with yoked surface codes at about 430 physical qubits each instead of <b data-p="g25Patch">…</b> (paper, §3.2).</span>
+          <span lang="es"><b>Almacenamiento denso.</b> Para Gidney (2025) la referencia da <b data-p="g25Base">…</b> qubits físicos a distancia <b data-p="g25D">…</b>, pero el artículo necesita menos de un millón: la mayoría de qubits lógicos están quietos en «almacenamiento frío», empaquetados con códigos de superficie «yoked» a unos 430 qubits físicos cada uno en vez de <b data-p="g25Patch">…</b> (artículo, §3.2).</span></li>
+      <li><span lang="en"><b>Other codes.</b> The 2026 estimates below 10⁵ qubits (Pinnacle, neutral atoms, trapped ions, cat qubits) do not use the planar surface code at all: quantum LDPC codes store many logical qubits per block, and cat qubits suppress one type of error in hardware. Equation (3) does not apply to them, which is why the dataset records the code next to every number.</span>
+          <span lang="es"><b>Otros códigos.</b> Las estimaciones de 2026 por debajo de 10⁵ qubits (Pinnacle, átomos neutros, iones atrapados, qubits gato) no usan el código de superficie plano: los códigos LDPC cuánticos guardan muchos qubits lógicos por bloque y los qubits gato suprimen un tipo de error en el propio hardware. La ecuación (3) no se les aplica, y por eso el dataset anota el código junto a cada cifra.</span></li>
+    </ol>
+  </section>
+
+  <section class="sub-section" id="volume" aria-labelledby="h-volume">
+    <h2 id="h-volume"><span lang="en">4. A common unit: space × time</span><span lang="es">4. Una unidad común: espacio × tiempo</span></h2>
+    <p><span lang="en">Qubit counts alone mislead, because a machine can trade qubits for time. Multiplying physical qubits by run time gives the space–time volume, in megaqubit-days (the unit of Gidney &amp; Ekerå). It is computed here for every physical estimate in the dataset that states a run time.</span>
+       <span lang="es">Las cifras de qubits engañan solas, porque una máquina puede cambiar qubits por tiempo. Multiplicar los qubits físicos por el tiempo de ejecución da el volumen espacio-tiempo, en megaqubits·día (la unidad de Gidney y Ekerå). Aquí se calcula para cada estimación física del dataset que da un tiempo.</span></p>
+    <figure class="wide fig" id="figP2">
+      <div class="fig-head mono"><span>FIGURE P2</span><span class="fig-title"><span lang="en">SPACE–TIME VOLUME</span><span lang="es">VOLUMEN ESPACIO-TIEMPO</span></span><span class="live">DATA</span></div>
+      <div id="fig-p2"></div>
+      <figcaption><span class="fig-num"><span lang="en">Figure P2.</span><span lang="es">Figura P2.</span></span>
+        <span lang="en">Physical qubits × run time of each physical estimate with a stated run time, by year of first public version (log scale), from <a href="data/estimates.json">data/estimates.json</a>. Blue: planar surface code; orange: other codes and hardware (QLDPC codes, cat qubits, colour codes with a quantum memory). Run times fixed by the authors (“24 h”) and upper bounds are taken as stated.</span>
+        <span lang="es">Qubits físicos × tiempo de cada estimación física que da un tiempo, por año de la primera versión pública (escala logarítmica), desde <a href="data/estimates.json">data/estimates.json</a>. Azul: código de superficie plano; naranja: otros códigos y hardware (códigos LDPC cuánticos, qubits gato, códigos de color con memoria cuántica). Los tiempos fijados por los autores («24 h») y las cotas superiores se toman tal cual.</span></figcaption>
+    </figure>
+    <div class="table-wrap"><table class="front-table" id="vol-table"></table></div>
+  </section>
+
+  <section class="sub-section" id="limits" aria-labelledby="h-limits">
+    <h2 id="h-limits"><span lang="en">5. Limits</span><span lang="es">5. Límites</span></h2>
+    <p><span lang="en">This is a first-order model. Equation (1) is a fit, not a simulation; better decoders and circuit-level simulations shift it by about one step of distance (Gidney 2025 reaches 10⁻¹⁵ at distance 25, the formula needs 27). The run time is a lower bound that assumes one Toffoli per reaction time, while real layouts are often limited by how fast factories produce magic states. The model is meant to make the dataset readable, not to replace the papers’ own estimates. Code: <a href="https://github.com/darama22/Q-Day/blob/main/src/physics/surface.ts">src/physics/surface.ts</a>, tests: <a href="https://github.com/darama22/Q-Day/blob/main/tests/physics.test.ts">tests/physics.test.ts</a>.</span>
+       <span lang="es">Es un modelo de primer orden. La ecuación (1) es un ajuste, no una simulación; los mejores decodificadores y las simulaciones a nivel de circuito la mueven más o menos un paso de distancia (Gidney 2025 llega a 10⁻¹⁵ con distancia 25, la fórmula necesita 27). El tiempo es una cota inferior que supone una Toffoli por tiempo de reacción, mientras que los diseños reales suelen estar limitados por lo rápido que las fábricas producen estados mágicos. El modelo sirve para leer el dataset, no para sustituir las estimaciones de cada artículo. Código: <a href="https://github.com/darama22/Q-Day/blob/main/src/physics/surface.ts">src/physics/surface.ts</a>, tests: <a href="https://github.com/darama22/Q-Day/blob/main/tests/physics.test.ts">tests/physics.test.ts</a>.</span></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <p class="foot-logo">Q-Day</p>
+      <p><span lang="en">An open, sourced and versioned dataset of quantum resource estimates for breaking public-key cryptography.</span><span lang="es">Un dataset abierto, con fuentes y versionado de estimaciones de recursos cuánticos para romper la criptografía de clave pública.</span></p>
+      <p class="dim"><span lang="en">Independent research by Daniel Ramirez Atienza. Not affiliated with, reviewed or endorsed by any university or company.</span><span lang="es">Investigación independiente de Daniel Ramirez Atienza. Sin afiliación, revisión ni aval de ninguna universidad o empresa.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Research / Investigación">
+      <p class="foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
+      <a href="data.html">Dataset</a>
+      <a href="data.html#method"><span lang="en">Method</span><span lang="es">Método</span></a>
+      <a href="physics.html"><span lang="en">Physics model</span><span lang="es">Modelo físico</span></a>
+      <a href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
+      <a href="watch.html">Q-Day Watch</a>
+      <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+    </nav>
+    <nav class="foot-col" aria-label="More / Más">
+      <p class="foot-h"><span lang="en">More</span><span lang="es">Más</span></p>
+      <a href="experiments.html"><span lang="en">Experiments</span><span lang="es">Experimentos</span></a>
+      <a href="timeline.html"><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></a>
+      <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+      <a href="lab.html"><span lang="en">3D model (outreach)</span><span lang="es">Modelo 3D (divulgación)</span></a>
+      <a href="https://github.com/darama22/Q-Day">GitHub</a>
+    </nav>
+    <div class="foot-col">
+      <p class="foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
+      <p class="foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.4.0). Zenodo. doi:<a href="https://doi.org/10.5281/zenodo.24760886">10.5281/zenodo.24760886</a></p>
+      <p class="dim"><span lang="en">Code MIT · Text and data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
+    </div>
+  </div>
+  <p class="foot-base"><span>v0.4.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
+</footer>
+
+<script type="module" src="/src/physics.ts"></script>
+</body>
+</html>

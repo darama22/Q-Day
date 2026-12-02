@@ -6,12 +6,12 @@
   <title>Paper — Breaking RSA and elliptic curves with a quantum computer · Q-Day</title>
   <meta name="title-en" content="Paper — Breaking RSA and elliptic curves with a quantum computer · Q-Day" />
   <meta name="title-es" content="Artículo — Romper RSA y las curvas elípticas con un ordenador cuántico · Q-Day" />
-  <meta name="description" content="An open, versioned dataset of published quantum resource estimates for breaking RSA-2048 and 256-bit elliptic-curve cryptography, each value checked against its source, and what the estimates show." />
+  <meta name="description" content="An open, versioned dataset of published quantum resource estimates for breaking RSA and elliptic-curve cryptography, each value checked against its source, and what the estimates show." />
   <meta name="author" content="Daniel Ramirez Atienza" />
   <meta name="citation_title" content="Breaking RSA and elliptic curves with a quantum computer: an open, sourced dataset of resource estimates" />
   <meta name="citation_author" content="Ramirez Atienza, Daniel" />
   <meta name="citation_publication_date" content="2026/12/02" />
-  <meta name="citation_doi" content="10.5281/zenodo.24760887" />
+  <meta name="citation_doi" content="10.5281/zenodo.24760886" />
   <meta name="citation_technical_report_institution" content="Q-Day (independent)" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='25' font-family='Georgia,serif' font-size='24'%3E%CF%88%3C/text%3E%3C/svg%3E" />
   <!--boot-->
@@ -33,6 +33,7 @@
   <a href="./" class="brand">Q-Day</a>
   <nav class="mainnav" aria-label="Main / Principal">
     <a href="data.html"><span lang="en">Dataset</span><span lang="es">Dataset</span></a>
+    <a href="physics.html"><span lang="en">Physics</span><span lang="es">Física</span></a>
     <a href="paper.html" aria-current="page"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
     <a href="watch.html"><span lang="en">Q-Day Watch</span><span lang="es">Q-Day Watch</span></a>
     <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
@@ -50,24 +51,24 @@
 
   <section class="abstract" aria-labelledby="abstract-h">
     <p class="meta mono">
-      <span lang="en">First published 2 Dec 2026 · Last revised 2 Dec 2026 · v0.3.0</span>
-      <span lang="es">Publicado el 2 dic 2026 · Última revisión: 2 dic 2026 · v0.3.0</span>
+      <span lang="en">First published 2 Dec 2026 · Last revised 2 Dec 2026 · v0.4.0</span>
+      <span lang="es">Publicado el 2 dic 2026 · Última revisión: 2 dic 2026 · v0.4.0</span>
     </p>
     <p class="paper-name"><span lang="en">Breaking RSA and elliptic curves with a quantum computer: an open, sourced dataset of resource estimates</span><span lang="es">Romper RSA y las curvas elípticas con un ordenador cuántico: un dataset abierto y con fuentes de estimaciones de recursos</span></p>
-    <p class="authors"><span class="author">Daniel Ramirez Atienza</span><span class="affil"><span lang="en">Independent researcher; Computer Engineering student (cybersecurity). No institutional affiliation.</span><span lang="es">Investigador independiente; estudiante de Ingeniería Informática (ciberseguridad). Sin afiliación institucional.</span></span><span class="doi mono">doi:<a href="https://doi.org/10.5281/zenodo.24760887">10.5281/zenodo.24760887</a></span></p>
+    <p class="authors"><span class="author">Daniel Ramirez Atienza</span><span class="affil"><span lang="en">Independent researcher; Computer Engineering student (cybersecurity). No institutional affiliation.</span><span lang="es">Investigador independiente; estudiante de Ingeniería Informática (ciberseguridad). Sin afiliación institucional.</span></span><span class="doi mono">doi:<a href="https://doi.org/10.5281/zenodo.24760886">10.5281/zenodo.24760886</a></span></p>
     <h2 id="abstract-h"><span lang="en">Abstract</span><span lang="es">Resumen</span></h2>
     <p lang="en">
       Public-key cryptography as deployed today (RSA, elliptic curves) would be broken by a large, fault-tolerant quantum
       computer running Shor's algorithm [<a href="#ref-2">2</a>]. How large is answered by resource estimates, which are
       scattered over two decades and rest on different assumptions. We present an open, versioned dataset of
-      <b class="qv" data-q="dsRows">…</b> published estimates from <b class="qv" data-q="dsPapers">…</b> papers for RSA-2048 and 256-bit elliptic curves, in
+      <b class="qv" data-q="dsRows">…</b> published estimates from <b class="qv" data-q="dsPapers">…</b> papers for RSA (1024 to 4096 bits) and elliptic curves (256 to 521 bits), in
       which every value is checked against the paper's text, the place is recorded, and the assumptions (error rate, code,
       cycle time, hardware) sit next to the numbers. Read on equal terms, the data show three things. On the hardware the
       literature assumes, the physical qubits needed for RSA-2048 fell <b class="qv" data-q="dropFactor">…</b> in <b class="qv" data-q="dropYears">…</b>
       years, to <b class="qv" data-q="needed">…</b>, through algorithms rather than better qubits. Under identical assumptions a 256-bit
       curve needs <b class="qv" data-q="eccFactor">…</b> fewer qubits than RSA-2048. And the assumptions move the answer more than
       the algorithm: a lower error rate alone saves <b class="qv" data-q="errFactor">…</b>, and other hardware changes the count by
-      orders of magnitude. Set against the largest verified gate-based processor we could find (<b class="qv" data-q="largest">…</b>
+      orders of magnitude; a four-equation surface-code model, checked against a published estimate, explains part of this spread. Set against the largest verified gate-based processor we could find (<b class="qv" data-q="largest">…</b>
       qubits), the distance is about <b class="qv" data-q="orders">…</b> orders of magnitude, and errors matter as much as size; an
       exact noisy simulator, in the appendices, shows why. Mosca's inequality turns this into a migration deadline. All
       numbers in the text are computed live from the dataset by tested code.
@@ -76,14 +77,14 @@
       La criptografía de clave pública que se usa hoy (RSA, curvas elípticas) quedaría rota por un ordenador cuántico grande
       y tolerante a fallos que ejecutase el algoritmo de Shor [<a href="#ref-2">2</a>]. Cuánto de grande lo dicen las
       estimaciones de recursos, que están dispersas en dos décadas y parten de supuestos distintos. Presentamos un dataset
-      abierto y versionado de <b class="qv" data-q="dsRows">…</b> estimaciones publicadas en <b class="qv" data-q="dsPapers">…</b> artículos para RSA-2048 y
-      curvas elípticas de 256 bits, en el que cada valor se ha comprobado en el texto del artículo, se anota dónde y los
+      abierto y versionado de <b class="qv" data-q="dsRows">…</b> estimaciones publicadas en <b class="qv" data-q="dsPapers">…</b> artículos para RSA (de 1024 a 4096 bits) y
+      curvas elípticas (de 256 a 521 bits), en el que cada valor se ha comprobado en el texto del artículo, se anota dónde y los
       supuestos (tasa de error, código, tiempo de ciclo, hardware) están junto a las cifras. Leídos en igualdad de
       condiciones, los datos muestran tres cosas. Con el hardware que supone la literatura, los qubits físicos necesarios
       para RSA-2048 bajaron <b class="qv" data-q="dropFactor">…</b> en <b class="qv" data-q="dropYears">…</b> años, hasta <b class="qv" data-q="needed">…</b>, gracias a los
       algoritmos y no a qubits mejores. Con supuestos idénticos, una curva de 256 bits necesita <b class="qv" data-q="eccFactor">…</b>
       menos qubits que RSA-2048. Y los supuestos mueven la respuesta más que el algoritmo: solo bajar la tasa de error ahorra
-      <b class="qv" data-q="errFactor">…</b>, y otro hardware cambia la cifra en órdenes de magnitud. Frente al mayor procesador de
+      <b class="qv" data-q="errFactor">…</b>, y otro hardware cambia la cifra en órdenes de magnitud; un modelo del código de superficie de cuatro ecuaciones, contrastado con una estimación publicada, explica parte de esa dispersión. Frente al mayor procesador de
       puertas verificado que hemos encontrado (<b class="qv" data-q="largest">…</b> qubits), la distancia es de unos
       <b class="qv" data-q="orders">…</b> órdenes de magnitud, y los errores importan tanto como el tamaño; un simulador exacto con
       ruido, en los apéndices, muestra por qué. La desigualdad de Mosca lo convierte en un plazo de migración. Todas las
@@ -189,24 +190,26 @@
     <h2><span class="num mono">§ 02</span><span lang="en">The dataset</span><span lang="es">El dataset</span></h2>
     <h3><span class="num mono">2.1</span><span lang="en">Scope and inclusion</span><span lang="es">Alcance e inclusión</span></h3>
     <p lang="en">
-      The dataset records published estimates of the quantum resources needed to break RSA-2048 (factoring) and 256-bit
-      elliptic-curve cryptography (the discrete logarithm on P-256, secp256k1 or a generic 256-bit prime-field curve). A paper
-      enters when it is public (journal, conference, arXiv or IACR ePrint) and states a concrete count for one of these
-      targets. Papers that only give asymptotic bounds, such as Regev's algorithm [<a href="#ref-27">27</a>] and its
+      The dataset records published estimates of the quantum resources needed to break RSA (factoring; 1024, 2048, 3072 and 4096 bits)
+      and elliptic-curve cryptography (the discrete logarithm on 256-, 384- and 521-bit curves: P-256, secp256k1, P-384, P-521 or a
+      generic prime-field curve). RSA-2048 and 256-bit curves remain the focus; the other sizes are recorded when a paper in the
+      dataset gives them. A paper enters when it is public (journal, conference, arXiv or IACR ePrint) and states a concrete
+      count for one of these targets. Papers that only give asymptotic bounds, such as Regev's algorithm [<a href="#ref-27">27</a>] and its
       space-efficient variant [<a href="#ref-28">28</a>], are listed as excluded rather than dropped silently. When a paper
-      gives several scenarios, each becomes its own row. Version 0.3.0 holds <b class="qv" data-q="dsRows">…</b> rows from
-      <b class="qv" data-q="dsPapers">…</b> papers: <b class="qv" data-q="dsRsa">…</b> for RSA-2048 and <b class="qv" data-q="dsEcc">…</b> for 256-bit curves
-      [<a href="#ref-2">2</a>, <a href="#ref-14">14</a>–<a href="#ref-16">16</a>, <a href="#ref-18">18</a>–<a href="#ref-26">26</a>].
+      gives several scenarios, each becomes its own row. Version 0.4.0 holds <b class="qv" data-q="dsRows">…</b> rows from
+      <b class="qv" data-q="dsPapers">…</b> papers: <b class="qv" data-q="dsRsa">…</b> for RSA and <b class="qv" data-q="dsEcc">…</b> for elliptic curves
+      [<a href="#ref-2">2</a>, <a href="#ref-14">14</a>–<a href="#ref-16">16</a>, <a href="#ref-18">18</a>–<a href="#ref-26">26</a>, <a href="#ref-29">29</a>–<a href="#ref-37">37</a>].
     </p>
     <p lang="es">
-      El dataset recoge estimaciones publicadas de los recursos cuánticos necesarios para romper RSA-2048 (factorización) y la
-      criptografía de curva elíptica de 256 bits (el logaritmo discreto en P-256, secp256k1 o una curva genérica de 256 bits sobre
-      un cuerpo primo). Un artículo entra cuando es público (revista, congreso, arXiv o IACR ePrint) y da una cifra concreta para
+      El dataset recoge estimaciones publicadas de los recursos cuánticos necesarios para romper RSA (factorización; 1024, 2048, 3072 y
+      4096 bits) y la criptografía de curva elíptica (el logaritmo discreto en curvas de 256, 384 y 521 bits: P-256, secp256k1,
+      P-384, P-521 o una curva genérica sobre un cuerpo primo). El foco sigue siendo RSA-2048 y las curvas de 256 bits; los otros
+      tamaños se anotan cuando un artículo del dataset los da. Un artículo entra cuando es público (revista, congreso, arXiv o IACR ePrint) y da una cifra concreta para
       uno de estos objetivos. Los artículos que solo dan cotas asintóticas, como el algoritmo de Regev [<a href="#ref-27">27</a>] y
       su variante con menos memoria [<a href="#ref-28">28</a>], aparecen como excluidos en lugar de descartarse en silencio. Cuando
-      un artículo da varios escenarios, cada uno es una fila. La versión 0.3.0 tiene <b class="qv" data-q="dsRows">…</b> filas de
-      <b class="qv" data-q="dsPapers">…</b> artículos: <b class="qv" data-q="dsRsa">…</b> para RSA-2048 y <b class="qv" data-q="dsEcc">…</b> para curvas de 256 bits
-      [<a href="#ref-2">2</a>, <a href="#ref-14">14</a>–<a href="#ref-16">16</a>, <a href="#ref-18">18</a>–<a href="#ref-26">26</a>].
+      un artículo da varios escenarios, cada uno es una fila. La versión 0.4.0 tiene <b class="qv" data-q="dsRows">…</b> filas de
+      <b class="qv" data-q="dsPapers">…</b> artículos: <b class="qv" data-q="dsRsa">…</b> para RSA y <b class="qv" data-q="dsEcc">…</b> para curvas elípticas
+      [<a href="#ref-2">2</a>, <a href="#ref-14">14</a>–<a href="#ref-16">16</a>, <a href="#ref-18">18</a>–<a href="#ref-26">26</a>, <a href="#ref-29">29</a>–<a href="#ref-37">37</a>].
     </p>
     <h3><span class="num mono">2.2</span><span lang="en">Fields</span><span lang="es">Campos</span></h3>
     <p lang="en">
@@ -347,6 +350,46 @@
       de inversión de bit se suprimen por diseño, una curva de 256 bits necesita <b class="qv" data-q="phys:gouzien-2023">…</b>
       [<a href="#ref-25">25</a>]. Estas cifras no son puntos de la misma tendencia: responden a la pregunta para máquinas distintas.
       Por eso, un número de qubits sin sus supuestos no mide lo cerca que está el Q-Day.
+    </p>
+    <h3><span class="num mono">3.4</span><span lang="en">2026: other codes, and what a simple model explains</span><span lang="es">2026: otros códigos, y lo que explica un modelo sencillo</span></h3>
+    <p lang="en">
+      Most estimates published in 2026 leave the planar surface code. With quantum LDPC codes, RSA-2048 needs
+      <b class="qv" data-q="phys:pinnacle-2026">…</b> physical qubits in about a month at <span class="tex" data-tex="10^{-3}"></span>
+      [<a href="#ref-31">31</a>]; on reconfigurable neutral atoms with a 1 ms cycle, <b class="qv" data-q="phys:cain-2026-rsa">…</b> qubits in
+      <b class="qv" data-q="rt:cain-2026-rsa">…</b> [<a href="#ref-32">32</a>]; with cat qubits, <b class="qv" data-q="phys:pappalardo-2026-rsa">…</b>
+      in <b class="qv" data-q="rt:pappalardo-2026-rsa">…</b> [<a href="#ref-36">36</a>]. For 256-bit curves the logical circuits shrank to about
+      1,200 logical qubits and 10⁸ Toffoli gates [<a href="#ref-33">33</a>], which a trapped-ion design runs on
+      <b class="qv" data-q="phys:haner-2026-ion">…</b> qubits in <b class="qv" data-q="rt:haner-2026-ion">…</b> [<a href="#ref-35">35</a>] and a
+      superconducting surface-code machine on fewer than half a million in <b class="qv" data-q="rt:babbush-2026">…</b>
+      [<a href="#ref-33">33</a>]. None of these belongs in the Watch series, which keeps one architecture so that its trend means something.
+    </p>
+    <p lang="es">
+      La mayoría de estimaciones publicadas en 2026 dejan el código de superficie plano. Con códigos LDPC cuánticos, RSA-2048
+      necesita <b class="qv" data-q="phys:pinnacle-2026">…</b> qubits físicos en un mes aproximadamente a <span class="tex" data-tex="10^{-3}"></span>
+      [<a href="#ref-31">31</a>]; con átomos neutros reconfigurables y un ciclo de 1 ms, <b class="qv" data-q="phys:cain-2026-rsa">…</b> qubits en
+      <b class="qv" data-q="rt:cain-2026-rsa">…</b> [<a href="#ref-32">32</a>]; con qubits de gato, <b class="qv" data-q="phys:pappalardo-2026-rsa">…</b>
+      en <b class="qv" data-q="rt:pappalardo-2026-rsa">…</b> [<a href="#ref-36">36</a>]. Para las curvas de 256 bits, los circuitos lógicos bajaron a unos
+      1200 qubits lógicos y 10⁸ puertas Toffoli [<a href="#ref-33">33</a>], que un diseño de iones atrapados ejecuta con
+      <b class="qv" data-q="phys:haner-2026-ion">…</b> qubits en <b class="qv" data-q="rt:haner-2026-ion">…</b> [<a href="#ref-35">35</a>] y una
+      máquina superconductora con código de superficie con menos de medio millón en <b class="qv" data-q="rt:babbush-2026">…</b>
+      [<a href="#ref-33">33</a>]. Ninguna entra en la serie de Watch, que mantiene una sola arquitectura para que su tendencia signifique algo.
+    </p>
+    <p lang="en">
+      To make the spread readable we wrote the surface-code reasoning as four equations (logical error against code distance,
+      the distance a run needs, qubits per patch, and a reaction-limited run time) on the <a href="physics.html">physics page</a>.
+      With the constants of Gidney &amp; Ekerå it returns their distance 27 and 1568 physical qubits per logical qubit. Applied to the
+      logical qubits and code cycles that Gheorghiu &amp; Mosca state for RSA-2048, code distance alone explains about 10× of the
+      <b class="qv" data-q="errFactor">…</b> they report between <span class="tex" data-tex="10^{-3}"></span> and <span class="tex" data-tex="10^{-5}"></span>;
+      the rest is in the magic-state factories. The same page puts every physical estimate in one unit, physical qubits × run time.
+    </p>
+    <p lang="es">
+      Para que la dispersión se pueda leer, escribimos el razonamiento del código de superficie en cuatro ecuaciones (error lógico
+      frente a distancia, la distancia que necesita un cálculo, qubits por parche y un tiempo limitado por la reacción) en la
+      <a href="physics.html">página de física</a>. Con las constantes de Gidney y Ekerå devuelve su distancia 27 y 1568 qubits físicos por
+      qubit lógico. Aplicado a los qubits lógicos y ciclos del código que dan Gheorghiu y Mosca para RSA-2048, la distancia del código
+      explica sola unas 10× de las <b class="qv" data-q="errFactor">…</b> que dan entre <span class="tex" data-tex="10^{-3}"></span> y
+      <span class="tex" data-tex="10^{-5}"></span>; el resto está en las fábricas de estados mágicos. La misma página pone todas las
+      estimaciones físicas en una unidad común, qubits físicos × tiempo.
     </p>
   </section>
 
@@ -994,13 +1037,22 @@
       <li id="ref-26">D. Litinski, “How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates,” preprint, 2023. arXiv:<a href="https://arxiv.org/abs/2306.08585">2306.08585</a></li>
       <li id="ref-27">O. Regev, “An efficient quantum factoring algorithm,” preprint, 2023. arXiv:<a href="https://arxiv.org/abs/2308.06572">2308.06572</a></li>
       <li id="ref-28">S. Ragavan and V. Vaikuntanathan, “Space-efficient and noise-robust quantum factoring,” in <i>CRYPTO 2024</i>. arXiv:<a href="https://arxiv.org/abs/2310.00899">2310.00899</a></li>
+      <li id="ref-29">M. Webber, V. Elfving, S. Weidt and W. K. Hensinger, “The impact of hardware specifications on reaching quantum advantage in the fault tolerant regime,” <i>AVS Quantum Science</i>, vol. 4, art. 013801, 2022. doi:<a href="https://doi.org/10.1116/5.0073075">10.1116/5.0073075</a> · arXiv:<a href="https://arxiv.org/abs/2108.12371">2108.12371</a></li>
+      <li id="ref-30">C. Chevignard, P.-A. Fouque and A. Schrottenloher, “Reducing the number of qubits in quantum discrete logarithms on elliptic curves,” in <i>EUROCRYPT 2026</i>. IACR ePrint <a href="https://eprint.iacr.org/2026/280">2026/280</a></li>
+      <li id="ref-31">P. Webster, L. Berent, O. Chandra, E. T. Hockings, N. Baspin, F. Thomsen, S. C. Smith and L. Z. Cohen, “The Pinnacle Architecture: reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes,” preprint, 2026. arXiv:<a href="https://arxiv.org/abs/2602.11457">2602.11457</a></li>
+      <li id="ref-32">M. Cain, Q. Xu, R. King, L. R. B. Picard, H. Levine, M. Endres, J. Preskill, H.-Y. Huang and D. Bluvstein, “Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits,” preprint, 2026. arXiv:<a href="https://arxiv.org/abs/2603.28627">2603.28627</a></li>
+      <li id="ref-33">R. Babbush, A. Zalcman, C. Gidney, M. Broughton, T. Khattar, H. Neven, T. Bergamaschi, J. Drake and D. Boneh, “Securing elliptic curve cryptocurrencies against quantum vulnerabilities: resource estimates and mitigations,” preprint, 2026. arXiv:<a href="https://arxiv.org/abs/2603.28846">2603.28846</a></li>
+      <li id="ref-34">H. Luo, Z. Yang, Z. Wang, Y. Su and T. Li, “Space-efficient quantum algorithm for elliptic curve discrete logarithms with resource estimation,” preprint, 2026. arXiv:<a href="https://arxiv.org/abs/2604.02311">2604.02311</a></li>
+      <li id="ref-35">T. Häner, F. Tripier, J. Young, M. Naehrig et al., “Computing 256-bit elliptic curve discrete logarithms in 26 days on a fault-tolerant trapped-ion quantum computer with 20,000 qubits,” preprint, 2026. arXiv:<a href="https://arxiv.org/abs/2609.05625">2609.05625</a></li>
+      <li id="ref-36">A. Pappalardo, D. Goudarzi, V. Hertz, H. Jacinto, L. Kroell, A. Schrottenloher, P. Shanahan, É. Gouzien, R. de la Vieuville and V. Londe, “Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days,” preprint, 2026. arXiv:<a href="https://arxiv.org/abs/2610.37839">2610.37839</a></li>
+      <li id="ref-37">M. Sharma and H. C. Lau, “Shared lookups and lazy residues: fewer Toffoli gates for factoring RSA-2048,” preprint, 2026. arXiv:<a href="https://arxiv.org/abs/2611.08907">2611.08907</a></li>
     </ol>
   </section>
 
   <section class="colophon">
     <h2><span lang="en">How to cite</span><span lang="es">Cómo citar</span></h2>
-    <p class="mono cite">Ramirez Atienza, D. (2026). <i>Breaking RSA and elliptic curves with a quantum computer: an open, sourced dataset of resource estimates</i>. Q-Day working paper (v0.3.0).
-      doi:<a href="https://doi.org/10.5281/zenodo.24760887">10.5281/zenodo.24760887</a></p>
+    <p class="mono cite">Ramirez Atienza, D. (2026). <i>Breaking RSA and elliptic curves with a quantum computer: an open, sourced dataset of resource estimates</i>. Q-Day working paper (v0.4.0).
+      doi:<a href="https://doi.org/10.5281/zenodo.24760886">10.5281/zenodo.24760886</a></p>
     <p lang="en">Code under the MIT licence; text and data under CC BY 4.0. Independent student project: it is not
       affiliated with, reviewed or endorsed by any university or company.</p>
     <p lang="es">Código bajo licencia MIT; texto y datos bajo CC BY 4.0. Proyecto independiente de estudiante: no está
@@ -1023,6 +1075,7 @@
       <p class="foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
       <a href="data.html">Dataset</a>
       <a href="data.html#method"><span lang="en">Method</span><span lang="es">Método</span></a>
+      <a href="physics.html"><span lang="en">Physics model</span><span lang="es">Modelo físico</span></a>
       <a href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
       <a href="watch.html">Q-Day Watch</a>
       <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
@@ -1037,11 +1090,11 @@
     </nav>
     <div class="foot-col">
       <p class="foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
-      <p class="foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.3.0). Zenodo. doi:<a href="https://doi.org/10.5281/zenodo.24760887">10.5281/zenodo.24760887</a></p>
+      <p class="foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.4.0). Zenodo. doi:<a href="https://doi.org/10.5281/zenodo.24760886">10.5281/zenodo.24760886</a></p>
       <p class="dim"><span lang="en">Code MIT · Text and data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
     </div>
   </div>
-  <p class="foot-base"><span>v0.3.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
+  <p class="foot-base"><span>v0.4.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
 </footer>
 
 <script type="module" src="/src/paper.ts"></script>

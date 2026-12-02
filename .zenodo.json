@@ -1,7 +1,7 @@
 {
   "title": "Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography",
   "upload_type": "dataset",
-  "description": "An open, versioned dataset of published estimates of the quantum resources needed to break RSA-2048 and 256-bit elliptic-curve cryptography. Every value is checked against the paper's own text, the location is recorded, and the assumptions (physical error rate, error-correcting code, cycle time, hardware) are stored next to the numbers. Includes the working paper that describes the dataset and its findings, and the code of the website that renders them. Independent student project; not affiliated with any institution.",
+  "description": "An open, versioned dataset of published estimates of the quantum resources needed to break RSA (1024 to 4096 bits) and elliptic-curve cryptography (256 to 521 bits). Every value is checked against the paper's own text, the location is recorded, and the assumptions (physical error rate, error-correcting code, cycle time, hardware) are stored next to the numbers. Includes the working paper that describes the dataset and its findings, a transparent surface-code model that connects the physics to the numbers, and the code of the website that renders them. Independent student project; not affiliated with any institution.",
   "creators": [{ "name": "Ramirez Atienza, Daniel" }],
   "license": "cc-by-4.0",
   "keywords": ["quantum computing", "cryptanalysis", "resource estimation", "RSA", "elliptic-curve cryptography", "post-quantum cryptography", "Shor's algorithm"],
