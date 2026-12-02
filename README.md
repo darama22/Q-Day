@@ -21,7 +21,7 @@ Corrections and missing papers are welcome: use “report” on any row of the d
 
 ## Cite
 
-See [`CITATION.cff`](CITATION.cff). Each release is archived on Zenodo with its own DOI: v0.3.0 is [10.5281/zenodo.24760887](https://doi.org/10.5281/zenodo.24760887); [10.5281/zenodo.24760886](https://doi.org/10.5281/zenodo.24760886) always resolves to the latest version.
+See [`CITATION.cff`](CITATION.cff). Each release is archived on Zenodo with its own DOI: v0.4.0 is [10.5281/zenodo.24762050](https://doi.org/10.5281/zenodo.24762050), v0.3.0 is [10.5281/zenodo.24760887](https://doi.org/10.5281/zenodo.24760887); [10.5281/zenodo.24760886](https://doi.org/10.5281/zenodo.24760886) always resolves to the latest version.
 
 ## Pages
 

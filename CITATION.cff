@@ -7,6 +7,9 @@ date-released: 2026-12-02
 doi: 10.5281/zenodo.24760886
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.24762050
+    description: "Version 0.4.0"
+  - type: doi
     value: 10.5281/zenodo.24760887
     description: "Version 0.3.0"
   - type: doi
