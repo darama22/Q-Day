@@ -70,3 +70,11 @@ export function times(x: number, locale: string): string {
   const p = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 1);
   return `≈ ${(Math.round(x / p) * p).toLocaleString(locale)}×`;
 }
+
+/** run-time strings of the dataset ("< 1 week", "12 h per run") in Spanish; other languages unchanged */
+export function runtimeIn(s: string, lang: string): string {
+  if (lang !== 'es') return s;
+  return s.replace(/(\d)\.(\d)/g, '$1,$2').replace(/\bweeks?\b/g, (w) => (w === 'week' ? 'semana' : 'semanas'))
+    .replace(/\bmonths?\b/g, (w) => (w === 'month' ? 'mes' : 'meses')).replace(/\bdays?\b/g, (w) => (w === 'day' ? 'día' : 'días'))
+    .replace(/\bper run\b/g, 'por ejecución').replace(/\(fixed target\)/g, '(objetivo fijado)');
+}

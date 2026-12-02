@@ -5,6 +5,7 @@ import './nav';
 import { initI18n, lang, onLangChange } from './i18n';
 import { h, svg } from './ui/svg';
 import { formatGap, loadIndicators, type Indicators } from './watch/indicators';
+import { runtimeIn } from './watch/synthesis';
 
 /** Q-Day Watch page: indicators computed from the datasets + monthly bulletin. */
 interface Item { tag: string; en: string; es: string; source: string | null }
@@ -30,7 +31,7 @@ function indicators(ind: Indicators): void {
   $('w-indicators').replaceChildren(
     card(L('Qubits needed for RSA-2048', 'Qubits para romper RSA-2048'), ind.needed.approx,
       L(`${ind.needed.authors} (${ind.needed.year}) · ${ind.needed.runtime ?? ''}${prevRatio ? ` · ${Math.round(prevRatio)}× fewer than ${ind.previous!.year}` : ''}`,
-        `${ind.needed.authors} (${ind.needed.year}) · ${ind.needed.runtime ?? ''}${prevRatio ? ` · ${Math.round(prevRatio)}× menos que en ${ind.previous!.year}` : ''}`),
+        `${ind.needed.authors} (${ind.needed.year}) · ${runtimeIn(ind.needed.runtime ?? '', 'es')}${prevRatio ? ` · ${Math.round(prevRatio)}× menos que en ${ind.previous!.year}` : ''}`),
       [srcLink(ind.needed.source)!], 'amber'),
     card(L('Largest verified processor', 'Mayor procesador verificado'), ind.largest.qubits.toLocaleString(loc()),
       `${ind.largest.system} · ${ind.largest.org} (${ind.largest.year})`, [srcLink(ind.largest.source)!], 'cyan'),

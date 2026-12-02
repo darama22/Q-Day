@@ -55,6 +55,35 @@ function mountNav(): void {
   });
 }
 
+/**
+ * "On this page": a short contents list under the page head, built from the page's own section
+ * headings (h2 inside main > section[id]), on pages with at least three of them.
+ */
+function mountOnPage(): void {
+  const head = document.querySelector('main > header.page-head');
+  if (!head || document.querySelector('.on-page')) return;
+  const secs = [...document.querySelectorAll<HTMLElement>('main > section[id]')].filter((s) => s.querySelector(':scope > h2'));
+  if (secs.length < 3) return;
+  const nav = document.createElement('nav');
+  nav.className = 'on-page';
+  nav.setAttribute('aria-label', 'On this page / En esta página');
+  const t = document.createElement('p');
+  t.className = 'on-page-h';
+  t.innerHTML = '<span lang="en">On this page</span><span lang="es">En esta página</span>';
+  const ol = document.createElement('ol');
+  for (const s of secs) {
+    const a = document.createElement('a');
+    a.href = `#${s.id}`;
+    a.innerHTML = s.querySelector(':scope > h2')!.innerHTML.replace(/<span lang="(en|es)">\s*\d+\.\s*/g, '<span lang="$1">');
+    const li = document.createElement('li');
+    li.append(a);
+    ol.append(li);
+  }
+  nav.append(t, ol);
+  head.after(nav);
+}
+
 mountNav();
+mountOnPage();
 // styles are applied by now (this module is imported after the CSS): reveal the page
 document.body.classList.add('ready');

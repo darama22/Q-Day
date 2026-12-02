@@ -319,3 +319,20 @@ body.sub .n-box h2 { font-family: var(--mono); font-size: .72rem; letter-spacing
   .n-map dd { margin-bottom: .6rem; }
 }
 .n-page [id] { scroll-margin-top: 7rem; }
+
+/* ---------- secondary pages: journal-style head, "on this page", "next" ---------- */
+body.sub .page-head .kicker { font-family: var(--mono); font-style: normal; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); font-weight: 600; }
+body.sub .page-head h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; max-width: 30ch; }
+body.sub .page-head .lede { font-family: var(--serif); color: var(--fg); max-width: 46rem; }
+.on-page { max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem 1.2rem; }
+.on-page-h { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.on-page ol { list-style: none; margin: 0; padding: .6rem 0 0; border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; font-family: var(--serif); font-size: .95rem; counter-reset: onp; }
+.on-page li { counter-increment: onp; }
+.on-page li::before { content: counter(onp) " "; font-family: var(--mono); font-size: .75rem; color: var(--muted); margin-right: .25rem; }
+.on-page a { color: var(--fg-2); }
+.on-page a:hover { color: var(--cyan); }
+.next-page { max-width: var(--wide); margin: 3rem auto 0; padding: 0 1.5rem; }
+.next-page a { display: flex; flex-direction: column; gap: .3rem; padding: 1.1rem 0 1.2rem; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--hair); color: var(--fg) !important; text-decoration: none !important; }
+.next-k { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.next-t { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; }
+.next-page a:hover .next-t { color: var(--cyan); }

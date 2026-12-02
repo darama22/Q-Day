@@ -97,6 +97,24 @@ FOOTER = f'''<footer class="site-foot">
 </footer>'''
 
 
+# reading order of the main sections: each page ends with a link to the next one
+NEXT = {
+    'watch': ('data.html', 'Data', 'Datos', 'Every estimate behind these numbers, each with its source', 'Todas las estimaciones detrás de estas cifras, cada una con su fuente'),
+    'data': ('physics.html', 'Method', 'Método', 'Why it takes so many qubits: the physics model', 'Por qué hacen falta tantos qubits: el modelo físico'),
+    'literature': ('data.html', 'Data', 'Datos', 'Back to the verified estimates', 'Volver a las estimaciones verificadas'),
+    'physics': ('paper.html', 'Paper', 'Artículo', 'The full paper: findings, method and limits', 'El artículo completo: resultados, método y límites'),
+    'paper': ('watch.html', 'Results', 'Resultados', 'How close is Q-Day today?', '¿Cuánto falta hoy para el Q-Day?'),
+    'about': ('watch.html', 'Results', 'Resultados', 'Start with the answer: how close is Q-Day?', 'Empieza por la respuesta: ¿cuánto falta para el Q-Day?'),
+}
+
+
+def next_link(key: str) -> str:
+    href, ken, kes, ten, tes = NEXT[key]
+    return (f'<!--next--><nav class="next-page" aria-label="Next / Siguiente"><a href="{href}">'
+            f'<span class="next-k">{bi("Next", "Siguiente")} · {bi(ken, kes)}</span>'
+            f'<span class="next-t">{bi(ten, tes)} →</span></a></nav><!--/next-->')
+
+
 def main() -> int:
     for name, key in PAGES.items():
         path = ROOT / name
@@ -113,6 +131,9 @@ def main() -> int:
             s = re.sub(r'<!--boot-->.*?<!--/boot-->', lambda _: boot(key == 'lab'), s, count=1, flags=re.S)
         else:
             s = s.replace('</head>', '  ' + BOOT + '\n</head>', 1)
+        s = re.sub(r'\n?<!--next-->.*?<!--/next-->', '', s, flags=re.S)
+        if key in NEXT:
+            s = s.replace('\n</main>', '\n' + next_link(key) + '\n</main>', 1)
         path.write_text(s, encoding='utf-8')
         print('updated', name)
     return 0

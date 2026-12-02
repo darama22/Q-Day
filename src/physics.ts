@@ -11,7 +11,7 @@ import katex from 'katex';
 import { initI18n, lang, onLangChange } from './i18n';
 import { h, lineChart } from './ui/svg';
 import { distance, logicalError, megaqubitDays, model, patchQubits, referenceMachine, type Hardware, type Recost } from './physics/surface';
-import { times } from './watch/synthesis';
+import { runtimeIn, times } from './watch/synthesis';
 
 interface Circuit {
   id: string; row: string; label: string; target: string; year: number; logicalQubits: number; toffoliPerRun: number;
@@ -122,7 +122,7 @@ function mountCalculator(rows: Row[]): () => void {
     if (r?.physicalQubits && m.physical) {
       const sameHw = r.assumptions?.physicalError === hw.p;
       out.push(line('Published estimate (same paper)', 'Estimación publicada (mismo artículo)', r.approx ?? sci(r.physicalQubits),
-        `${r.runtime ?? ''}${sameHw ? ` · ${L('model / published', 'modelo / publicado')} = ${(m.physical / r.physicalQubits).toLocaleString(loc(), { maximumSignificantDigits: 2 })}` : ` · ${L('assumes another error rate', 'supone otra tasa de error')}`}`));
+        `${runtimeIn(r.runtime ?? '', lang())}${sameHw ? ` · ${L('model / published', 'modelo / publicado')} = ${(m.physical / r.physicalQubits).toLocaleString(loc(), { maximumSignificantDigits: 2 })}` : ` · ${L('assumes another error rate', 'supone otra tasa de error')}`}`));
     }
     $('calc-out').replaceChildren(h('tbody', {}, ...out));
 
@@ -178,7 +178,7 @@ function drawVolume(rows: Row[]): void {
     h('tbody', {}, ...[...vol].sort((a, b) => a.v - b.v).map((p) => h('tr', {},
       h('th', { scope: 'row' }, `${who(p.r)} · ${p.r.target}`),
       h('td', {}, p.v.toLocaleString(loc(), { maximumSignificantDigits: 2 })),
-      h('td', {}, `${p.r.approx ?? sci(p.r.physicalQubits!)} × ${p.r.runtime ?? `${p.r.runtimeHours} h`} · ${p.r.assumptions?.code ?? '—'}`)))));
+      h('td', {}, `${p.r.approx ?? sci(p.r.physicalQubits!)} × ${p.r.runtime ? runtimeIn(p.r.runtime, lang()) : `${p.r.runtimeHours} h`} · ${p.r.assumptions?.code ?? '—'}`)))));
 }
 
 /* ------------------------------------------------------------------ */
@@ -225,7 +225,7 @@ function drawSame(circuits: Circuit[], rows: Row[]): void {
   const pub = (c: Circuit) => {
     const r = byId.get(c.row);
     if (!r || r.level !== 'physical' || !r.physicalQubits) return '—';
-    return `${r.approx ?? sci(r.physicalQubits)}${r.runtime ? ` · ${r.runtime}` : ''} · ${r.assumptions?.code ?? ''}`;
+    return `${r.approx ?? sci(r.physicalQubits)}${r.runtime ? ` · ${runtimeIn(r.runtime, lang())}` : ''} · ${r.assumptions?.code ?? ''}`;
   };
   document.getElementById('same-table')!.replaceChildren(
     h('caption', {}, L('† Derived from the paper’s own formula at n = 2048. Hover a circuit for where each input was read.',

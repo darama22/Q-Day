@@ -43,3 +43,14 @@ describe('what the estimates show (paper §3)', () => {
     expect(times(2.54, 'es-ES')).toBe('≈ 2,5×');
   });
 });
+
+describe('run times in Spanish', () => {
+  it('translates the units used in the dataset', async () => {
+    const { runtimeIn } = await import('../src/watch/synthesis');
+    expect(runtimeIn('< 1 week', 'es')).toBe('< 1 semana');
+    expect(runtimeIn('12 h per run', 'es')).toBe('12 h por ejecución');
+    expect(runtimeIn('3.14 days', 'es')).toBe('3,14 días');
+    expect(runtimeIn('≈ 1 month', 'es')).toBe('≈ 1 mes');
+    expect(runtimeIn('< 1 week', 'en')).toBe('< 1 week');
+  });
+});
