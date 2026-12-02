@@ -37,8 +37,8 @@
       "authors": "Furqan Nasir, Sher Jeel Ahmad",
       "date": "2026-10-07",
       "url": "https://arxiv.org/abs/2610.10490",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Re-analysis of existing estimates with uncertainty intervals over hardware parameters; no new circuit or single estimate."
     },
     {
       "id": "2609.21249",
@@ -82,8 +82,8 @@
       "authors": "Hongbo Wu, Ling Hu, Jiasheng Mai, Munan Zhang, Libo Zhang, Yanyan Cai, Xiaowei Deng, Pan Zheng, Zhongchu Ni, Song Liu, Kun Fang, Dapeng Yu, Yuan Xu",
       "date": "2026-08-05",
       "url": "https://arxiv.org/abs/2608.04780",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Small demonstration of dynamic circuits on current hardware; no resource estimate for RSA or elliptic curves."
     },
     {
       "id": "2608.03188",
@@ -91,8 +91,8 @@
       "authors": "Audrey Hou, Lucia Zhang, Ali Al-Bayaty, Marek Perkowski",
       "date": "2026-08-04",
       "url": "https://arxiv.org/abs/2608.03188",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Logic-synthesis method (ESOP factoring); no estimate for RSA or elliptic curves."
     },
     {
       "id": "2607.13816",
@@ -100,7 +100,7 @@
       "authors": "Han Luo, Ziyi Yang, Jingquan Luo, Ziruo Wang, Yuexin Su, Xiaoming Sun, Lvzhou Li, Tongyang Li",
       "date": "2026-07-15",
       "url": "https://arxiv.org/abs/2607.13816",
-      "status": "to-verify",
+      "status": "in-dataset",
       "reason": null
     },
     {
@@ -109,8 +109,8 @@
       "authors": "Simon Martiel, Priyanka Mukhopadhyay",
       "date": "2026-06-02",
       "url": "https://arxiv.org/abs/2606.04038",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Logic-synthesis method (Boolean factoring); no estimate for RSA or elliptic curves."
     },
     {
       "id": "2606.02235",
@@ -181,8 +181,8 @@
       "authors": "Pierre-Luc Dallaire-Demers, BTQ Technologies Team",
       "date": "2026-03-26",
       "url": "https://arxiv.org/abs/2603.25519",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Bitcoin mining with Grover's algorithm, not Shor's attack on keys."
     },
     {
       "id": "2603.12917",
@@ -190,8 +190,8 @@
       "authors": "Vivien Vandaele",
       "date": "2026-03-13",
       "url": "https://arxiv.org/abs/2603.12917",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Asymptotic improvement of comparator and incrementer subroutines; no full estimate."
     },
     {
       "id": "2602.15217",
@@ -199,8 +199,8 @@
       "authors": "Liam Doyle, Fargol Seifollahi, Chandralekha Singh",
       "date": "2026-02-16",
       "url": "https://arxiv.org/abs/2602.15217",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Interview study with researchers; no resource estimate."
     },
     {
       "id": "2602.14273",
@@ -208,8 +208,8 @@
       "authors": "Willers Yang, Jason Chadwick, Mariesa H. Teo, Joshua Viszlai, Fred Chong",
       "date": "2026-02-15",
       "url": "https://arxiv.org/abs/2602.14273",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "qLDPC architecture with relative footprint reductions; no absolute estimate for RSA or elliptic curves in the abstract."
     },
     {
       "id": "2602.11457",
@@ -226,8 +226,8 @@
       "authors": "Paul Bagourd, Julian Jang-Jaccard, Vincent Lenders, Alain Mermoud, Torsten Hoefler, Cornelius Hempel",
       "date": "2025-12-17",
       "url": "https://arxiv.org/abs/2512.15330",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Runs small instances of Shor's algorithm on today's cloud processors; no resource estimate for cryptographic key sizes."
     },
     {
       "id": "2512.02890",
@@ -253,8 +253,8 @@
       "authors": "Tanuj Khattar, Noah Shutty, Craig Gidney, Adam Zalcman, Noureldin Yosri, Dmitri Maslov, Ryan Babbush, Stephen P. Jordan",
       "date": "2025-10-13",
       "url": "https://arxiv.org/abs/2510.10967",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Decoded Quantum Interferometry for another problem (OPI), not RSA or elliptic curves."
     },
     {
       "id": "2505.15917",
@@ -307,8 +307,8 @@
       "authors": "Vivien Vandaele",
       "date": "2025-01-27",
       "url": "https://arxiv.org/abs/2501.16136",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Binary-field multiplication (curves over GF(2^n)), outside the dataset's scope."
     },
     {
       "id": "2410.00899",
@@ -316,8 +316,8 @@
       "authors": "Daniel Litinski",
       "date": "2024-10-01",
       "url": "https://arxiv.org/abs/2410.00899",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Multiplication subroutine; reports a relative saving (up to about 30 % of Toffoli gates), not a full estimate."
     },
     {
       "id": "2409.18534",
@@ -325,8 +325,8 @@
       "authors": "Michał Wroński, Mateusz Leśniak",
       "date": "2024-09-27",
       "url": "https://arxiv.org/abs/2409.18534",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Quantum annealing for discrete logarithms over binary fields, outside the dataset's scope."
     },
     {
       "id": "2407.07758",
@@ -334,8 +334,8 @@
       "authors": "Anastasiia S. Nikolaeva, Ilia V. Zalivako, Alexander S. Borisenko, Nikita V. Semenin, Kristina P. Galstyan, Andrey E. Korolkov, Evgeniy O. Kiktenko, Ksenia Yu. Khabarova, Ilya A. Semerikov, Aleksey K. Fedorov, Nikolay N. Kolachevsky",
       "date": "2024-07-10",
       "url": "https://arxiv.org/abs/2407.07758",
-      "status": "to-verify",
-      "reason": null
+      "status": "excluded",
+      "reason": "Experimental Toffoli gate with trapped-ion qutrits; no resource estimate."
     }
   ]
 }

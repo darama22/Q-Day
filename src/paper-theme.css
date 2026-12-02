@@ -336,3 +336,5 @@ body.sub .page-head .lede { font-family: var(--serif); color: var(--fg); max-wid
 .next-k { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .next-t { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; }
 .next-page a:hover .next-t { color: var(--cyan); }
+body.sub ul.howto { max-width: var(--measure); padding-left: 1.2rem; color: var(--fg-2); line-height: 1.6; margin: .4rem 0 1.2rem; }
+body.sub ul.howto li { margin: 0 0 .35rem; }

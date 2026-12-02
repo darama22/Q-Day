@@ -14,6 +14,7 @@ scripts/make_estimates.py, with the place where each value was checked.
 - If arXiv cannot be reached, the previous candidates.json is left untouched.
 
 Usage:  python scripts/find_candidates.py [--max 100]
+        python scripts/find_candidates.py --offline   (reclassify only, no request)
 """
 from __future__ import annotations
 
@@ -52,6 +53,21 @@ REVIEWED: dict[str, str] = {
     "2609.09582": "Counts one point-addition call, not a full run of Shor's algorithm (the abstract says so).",
     "2502.17325": "Reports relative savings (2–6 % run time) on Gidney & Ekerå 2021, not a new absolute count.",
     "2512.02890": "Architecture study; reuses a known logical circuit (2871 logical qubits) and reports relative error rates.",
+    # reviewed 2026-12-03 from the abstracts
+    "2610.10490": "Re-analysis of existing estimates with uncertainty intervals over hardware parameters; no new circuit or single estimate.",
+    "2608.04780": "Small demonstration of dynamic circuits on current hardware; no resource estimate for RSA or elliptic curves.",
+    "2608.03188": "Logic-synthesis method (ESOP factoring); no estimate for RSA or elliptic curves.",
+    "2606.04038": "Logic-synthesis method (Boolean factoring); no estimate for RSA or elliptic curves.",
+    "2603.25519": "Bitcoin mining with Grover's algorithm, not Shor's attack on keys.",
+    "2603.12917": "Asymptotic improvement of comparator and incrementer subroutines; no full estimate.",
+    "2602.15217": "Interview study with researchers; no resource estimate.",
+    "2602.14273": "qLDPC architecture with relative footprint reductions; no absolute estimate for RSA or elliptic curves in the abstract.",
+    "2512.15330": "Runs small instances of Shor's algorithm on today's cloud processors; no resource estimate for cryptographic key sizes.",
+    "2510.10967": "Decoded Quantum Interferometry for another problem (OPI), not RSA or elliptic curves.",
+    "2501.16136": "Binary-field multiplication (curves over GF(2^n)), outside the dataset's scope.",
+    "2410.00899": "Multiplication subroutine; reports a relative saving (up to about 30 % of Toffoli gates), not a full estimate.",
+    "2409.18534": "Quantum annealing for discrete logarithms over binary fields, outside the dataset's scope.",
+    "2407.07758": "Experimental Toffoli gate with trapped-ion qutrits; no resource estimate.",
 }
 
 
@@ -75,12 +91,16 @@ def fetch(max_results: int) -> bytes:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=100)
+    ap.add_argument("--offline", action="store_true", help="only reclassify the current list (after editing REVIEWED or the dataset)")
     args = ap.parse_args()
-    try:
-        root = ET.fromstring(fetch(args.max))
-    except Exception as e:  # network or parse error: keep the previous list
-        print(f"arXiv unavailable: {e}", file=sys.stderr)
-        return 1
+    if args.offline:
+        root = ET.fromstring(f"<feed xmlns='{ATOM[1:-1]}'/>")
+    else:
+        try:
+            root = ET.fromstring(fetch(args.max))
+        except Exception as e:  # network or parse error: keep the previous list
+            print(f"arXiv unavailable: {e}", file=sys.stderr)
+            return 1
 
     known = in_dataset()
     previous = {c["id"]: c for c in json.loads(OUT.read_text(encoding="utf8"))["rows"]} if OUT.exists() else {}

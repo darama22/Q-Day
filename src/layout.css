@@ -340,7 +340,7 @@ body.sub main { padding-top: 0; }
 .cform .consent input { margin-top: .3rem; }
 .cform .actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .cform .status { font-family: var(--mono); font-size: .72rem; color: var(--amber); }
-.cside h3 { font-size: 1.2rem; margin: 0 0 .5rem; }
+.cside h2, .cside h3 { font-size: 1.2rem; margin: 0 0 .5rem; }
 .cside ol { padding-left: 1.2rem; color: var(--fg-2); margin: 0 0 1.6rem; }
 .cside li { margin-bottom: .5rem; }
 .empty { border: 1px dashed var(--hair-2); border-radius: 10px; padding: 1.4rem; text-align: center; color: var(--muted); font-size: .92rem; }
