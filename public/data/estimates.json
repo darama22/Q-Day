@@ -1775,7 +1775,7 @@
     {
       "id": "gu-2025",
       "row": "gu-2025-p256",
-      "label": "Gu et al. 2025 (2D lattice)",
+      "label": "Gu et al. 2025",
       "target": "ECC-256",
       "year": 2025,
       "logicalQubits": 4352,
@@ -1827,7 +1827,7 @@
     {
       "id": "haner-2026",
       "row": "haner-2026-ion",
-      "label": "Häner et al. 2026 (trapped ions)",
+      "label": "Häner et al. 2026",
       "target": "ECC-256",
       "year": 2026,
       "logicalQubits": 1450,

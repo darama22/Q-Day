@@ -30,8 +30,8 @@ function indicators(ind: Indicators): void {
   const prevRatio = ind.previous ? ind.previous.physicalQubits / ind.needed.physicalQubits : null;
   $('w-indicators').replaceChildren(
     card(L('Qubits needed for RSA-2048', 'Qubits para romper RSA-2048'), ind.needed.approx,
-      L(`${ind.needed.authors} (${ind.needed.year}) · ${ind.needed.runtime ?? ''}${prevRatio ? ` · ${Math.round(prevRatio)}× fewer than ${ind.previous!.year}` : ''}`,
-        `${ind.needed.authors} (${ind.needed.year}) · ${runtimeIn(ind.needed.runtime ?? '', 'es')}${prevRatio ? ` · ${Math.round(prevRatio)}× menos que en ${ind.previous!.year}` : ''}`),
+      L(`${ind.needed.authors} (${ind.needed.year}) · ${ind.needed.runtime ?? ''}${prevRatio ? ` · ${Math.round(prevRatio)}× fewer than the previous one (${ind.previous!.authors.split(',')[0]}, ${ind.previous!.year})` : ''}`,
+        `${ind.needed.authors} (${ind.needed.year}) · ${runtimeIn(ind.needed.runtime ?? '', 'es')}${prevRatio ? ` · ${Math.round(prevRatio)}× menos que la anterior (${ind.previous!.authors.split(',')[0]}, ${ind.previous!.year})` : ''}`),
       [srcLink(ind.needed.source)!], 'amber'),
     card(L('Largest verified processor', 'Mayor procesador verificado'), ind.largest.qubits.toLocaleString(loc()),
       `${ind.largest.system} · ${ind.largest.org} (${ind.largest.year})`, [srcLink(ind.largest.source)!], 'cyan'),

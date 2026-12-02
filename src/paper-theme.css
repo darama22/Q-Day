@@ -267,8 +267,8 @@ body.sub .n-head h1 { font-family: var(--serif); font-weight: 600; font-size: cl
 .n-stats > div { padding: 1rem 1.2rem 1.1rem 0; display: flex; flex-direction: column; gap: .35rem; }
 .n-stats > div + div { padding-left: 1.2rem; border-left: 1px solid var(--hair); }
 .n-stats b { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; line-height: 1; color: var(--fg); white-space: nowrap; }
-.n-stats > div:nth-child(1) b { color: var(--cyan); }
-.n-stats > div:nth-child(2) b { color: var(--amber); }
+.n-stats > div:nth-child(1) b { color: var(--amber); }
+.n-stats > div:nth-child(2) b { color: var(--cyan); }
 .n-stats span { font-family: var(--serif); font-size: .9rem; line-height: 1.4; color: var(--fg-2); }
 .n-fig { margin: 0 0 2.2rem; }
 
@@ -338,3 +338,4 @@ body.sub .page-head .lede { font-family: var(--serif); color: var(--fg); max-wid
 .next-page a:hover .next-t { color: var(--cyan); }
 body.sub ul.howto { max-width: var(--measure); padding-left: 1.2rem; color: var(--fg-2); line-height: 1.6; margin: .4rem 0 1.2rem; }
 body.sub ul.howto li { margin: 0 0 .35rem; }
+body.sub p.note-ex { max-width: var(--measure); background: rgba(29, 79, 145, .05); border-left: 3px solid var(--cyan); padding: .7rem 1rem; color: var(--fg-2); }

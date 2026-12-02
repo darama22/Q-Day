@@ -418,7 +418,7 @@ circuits = [
       "arXiv:1706.06752, Table 2, ECC column, n = 256: 2330 qubits, 1.26 × 10¹¹ Toffoli gates"),
     C("litinski-2023", "litinski-2023", "Litinski 2023", "ECC-256", 2023, 6000, 1.09e8, 1,
       "arXiv:2306.08585, Sec. 2.1: 6000 logical qubits and 109 million Toffoli gates per key"),
-    C("gu-2025", "gu-2025-p256", "Gu et al. 2025 (2D lattice)", "ECC-256", 2025, 4352, 1.33e9, 1,
+    C("gu-2025", "gu-2025-p256", "Gu et al. 2025", "ECC-256", 2025, 4352, 1.33e9, 1,
       "arXiv:2510.23212, Table II, input size 256: 4352 qubits, 1.33 × 10⁹ Toffoli gates"),
     C("babbush-2026", "babbush-2026", "Babbush et al. 2026", "ECC-256", 2026, 1200, 9.0e7, 1,
       "arXiv:2603.28846, abstract: at most 1200 logical qubits and 90 million Toffoli gates (upper bounds)"),
@@ -426,7 +426,7 @@ circuits = [
       "arXiv:2606.02235, Table 2, space-optimized secp256k1: 1208 qubits, 2^26.11 Toffoli gates (the circuit runs once)"),
     C("chevignard-2026", "chevignard-fouque-schrottenloher-2026", "Chevignard, Fouque, Schrottenloher 2026", "ECC-256", 2026, 1193, 2 ** 38.98, 22,
       "ePrint abstract: 1193 qubits, 22 independent runs of 2^38.98 Toffoli gates each"),
-    C("haner-2026", "haner-2026-ion", "Häner et al. 2026 (trapped ions)", "ECC-256", 2026, 1450, 4.0e7, 1,
+    C("haner-2026", "haner-2026-ion", "Häner et al. 2026", "ECC-256", 2026, 1450, 4.0e7, 1,
       "arXiv:2609.05625, abstract: about 1450 logical qubits and 40 × 10⁶ Toffoli gates",
       note="Published success probability 63 %."),
 ]

@@ -38,7 +38,7 @@ function sci(x: number): string {
 function duration(s: number): string {
   if (s < 3600) return `${(s / 60).toLocaleString(loc(), { maximumFractionDigits: 1 })} min`;
   if (s < 86400 * 2) return `${(s / 3600).toLocaleString(loc(), { maximumFractionDigits: 1 })} h`;
-  if (s < 86400 * 730) return `${(s / 86400).toLocaleString(loc(), { maximumFractionDigits: 1 })} ${L('days', 'días')}`;
+  if (s < 86400 * 730) { const d = s / 86400; return `${d.toLocaleString(loc(), { maximumFractionDigits: d < 10 ? 1 : 0 })} ${L('days', 'días')}`; }
   return `${(s / 86400 / 365).toLocaleString(loc(), { maximumFractionDigits: 1 })} ${L('years', 'años')}`;
 }
 const who = (r: Row) => {

@@ -57,8 +57,8 @@ function figure(ind: Indicators, hw: HwRow[]): void {
     xLabel: es ? 'Año' : 'Year', yLabel: es ? 'Qubits físicos' : 'Physical qubits',
     fmtX: String, fmtY: (v) => pow10(v), legend: 'right',
     series: [
-      { label: es ? 'Necesarios (RSA-2048)' : 'Needed (RSA-2048)', points: need, cls: 's1', dots: true },
-      { label: es ? 'Mayor procesador verificado' : 'Largest verified processor', points: have, cls: 's2' },
+      { label: es ? 'Necesarios (RSA-2048)' : 'Needed (RSA-2048)', points: need, cls: 's2', dots: true },
+      { label: es ? 'Mayor procesador verificado' : 'Largest verified processor', points: have, cls: 's1' },
     ],
     ariaLabel: es ? 'Qubits físicos necesarios para romper RSA-2048 frente al mayor procesador verificado, por año'
       : 'Physical qubits needed to break RSA-2048 against the largest verified processor, by year',
