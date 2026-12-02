@@ -1,0 +1,341 @@
+{
+  "name": "Q-Day: candidate papers awaiting verification",
+  "updated": "2026-12-02",
+  "notes": "Found automatically on arXiv. No value is taken from these papers until a person has verified it; verified estimates are in estimates.json.",
+  "query": "(abs:\"resource estimate\" OR abs:\"resource estimates\" OR abs:\"resource estimation\" OR abs:\"resource analysis\" OR abs:\"physical qubits\" OR abs:\"Toffoli gates\") AND (abs:RSA OR abs:\"elliptic curve\" OR abs:ECDLP OR abs:factoring OR abs:\"discrete logarithm\")",
+  "rows": [
+    {
+      "id": "2611.31158",
+      "title": "Reducing RSA-2048 Factoring Resources Below One Billion Toffolis via LLM-Driven Verifiable Quantum Compilation",
+      "authors": "Xiaodi Li, Yuqing Wang, Xue Chen, Yang-Yang Tang, Linghui Chen, Tao Zhang",
+      "date": "2026-11-23",
+      "url": "https://arxiv.org/abs/2611.31158",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2611.08907",
+      "title": "Shared Lookups and Lazy Residues: Fewer Toffoli Gates for Factoring RSA-2048",
+      "authors": "Monit Sharma, Hoong Chuin Lau",
+      "date": "2026-11-06",
+      "url": "https://arxiv.org/abs/2611.08907",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2610.37839",
+      "title": "Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days",
+      "authors": "Axel Pappalardo, Dahmun Goudarzi, Victor Hertz, Hugo Jacinto, Larissa Kroell, André Schrottenloher, Peter Shanahan, Élie Gouzien, Rémi de la Vieuville, Vivien Londe",
+      "date": "2026-10-27",
+      "url": "https://arxiv.org/abs/2610.37839",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2610.10490",
+      "title": "Standard estimators cannot represent fault-tolerant workloads at measured error rates: evaluated, evidence-based uncertainty for quantum resource estimation",
+      "authors": "Furqan Nasir, Sher Jeel Ahmad",
+      "date": "2026-10-07",
+      "url": "https://arxiv.org/abs/2610.10490",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2609.21249",
+      "title": "The Pinnacle Architecture with fixed connectivity of degree eight",
+      "authors": "Paul Webster, Tom Peham, Lawrence Z. Cohen",
+      "date": "2026-09-18",
+      "url": "https://arxiv.org/abs/2609.21249",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2609.09582",
+      "title": "ECDSA.Fail: Open Autoresearch for Optimizing Elliptic-Curve Point Addition in Shor's Algorithm",
+      "authors": "Jieyi Long, Theodore Pender, Zhao Huang, Manuel B. Santos, Samrendra Kumar Singh, Bartosz Naskręcki, Bit Wonka, Pierre-Luc Dallaire-Demers, Francesco Giannicola, Ruben M. L. Paschoarelli, Oli Freuler, Jackie Chia-Hsun Lee, Vasily Gnuchev, Gopi Kannappan, John Boyer, Xavier Butler, Akash Balasubramani, Jordan Newman, Bereket Dereje, Alexander Hertlein, Robert Kodra, Lucas Levy, Shaan Patel, JT Rose, Matt Zweil, Okechukwu Wisdom, Tarek El-Eter, Edison Lee, Michael Dong, Alan Li, Anto Joseph, Gajesh Naik, Gautham Anant, Soubhik Deb, Justin Drake",
+      "date": "2026-09-09",
+      "url": "https://arxiv.org/abs/2609.09582",
+      "status": "excluded",
+      "reason": "Counts one point-addition call, not a full run of Shor's algorithm (the abstract says so)."
+    },
+    {
+      "id": "2609.05625",
+      "title": "Computing 256-bit elliptic curve discrete logarithms in 26 days on a fault-tolerant trapped-ion quantum computer with 20,000 qubits",
+      "authors": "Thomas Häner, Felix Tripier, Jacob Young, Michael Naehrig, Andrii Maksymov, Safwan Alam, Dmitri Maslov, Matthew Parrott, Yvette de Sereville, Jordan Sullivan, Mark Webster, Nicolas Delfosse, John Gamble, Martin Roetteler",
+      "date": "2026-09-04",
+      "url": "https://arxiv.org/abs/2609.05625",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2608.23159",
+      "title": "Taming Spacetime Overhead and Design Complexity in Distributed Fault-Tolerant Superconducting Quantum Computation",
+      "authors": "Qinjing Yu, Ke Liu",
+      "date": "2026-08-24",
+      "url": "https://arxiv.org/abs/2608.23159",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2608.04780",
+      "title": "Demonstrating advantages of dynamic quantum circuits on a hybrid superconducting qubit-cavity processor",
+      "authors": "Hongbo Wu, Ling Hu, Jiasheng Mai, Munan Zhang, Libo Zhang, Yanyan Cai, Xiaowei Deng, Pan Zheng, Zhongchu Ni, Song Liu, Kun Fang, Dapeng Yu, Yuan Xu",
+      "date": "2026-08-05",
+      "url": "https://arxiv.org/abs/2608.04780",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2608.03188",
+      "title": "Factorization of Exclusive-Sum-Of-Products Expressions with Rectangle Covering to Reduce Quantum Circuit Cost",
+      "authors": "Audrey Hou, Lucia Zhang, Ali Al-Bayaty, Marek Perkowski",
+      "date": "2026-08-04",
+      "url": "https://arxiv.org/abs/2608.03188",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2607.13816",
+      "title": "Quantum Algorithm for Elliptic Curve Discrete Logarithms with Space-Efficient Point Addition",
+      "authors": "Han Luo, Ziyi Yang, Jingquan Luo, Ziruo Wang, Yuexin Su, Xiaoming Sun, Lvzhou Li, Tongyang Li",
+      "date": "2026-07-15",
+      "url": "https://arxiv.org/abs/2607.13816",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2606.04038",
+      "title": "Graphical and algebraic methods for Boolean factoring",
+      "authors": "Simon Martiel, Priyanka Mukhopadhyay",
+      "date": "2026-06-02",
+      "url": "https://arxiv.org/abs/2606.04038",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2606.02235",
+      "title": "Optimized Point Addition Circuits for Elliptic Curve Discrete Logarithms",
+      "authors": "André Schrottenloher",
+      "date": "2026-06-01",
+      "url": "https://arxiv.org/abs/2606.02235",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2605.28936",
+      "title": "Hardware-Tailored Resource Estimation for Magic-State Distillation on Silicon Spin Qubits",
+      "authors": "Songqinghao Yang, Christopher K. Long, Rubén M. Otxoa, Prakash Murali, Crispin H. W. Barnes, David R. M. Arvidsson-Shukur",
+      "date": "2026-05-27",
+      "url": "https://arxiv.org/abs/2605.28936",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2605.03951",
+      "title": "Factoring $2048$ bit RSA integers with a half-million-qubit modular atomic processor",
+      "authors": "Tian Xue, Jacob P. Covey",
+      "date": "2026-05-05",
+      "url": "https://arxiv.org/abs/2605.03951",
+      "status": "excluded",
+      "reason": "Distributed compilation; states a per-shot time relative to a single module but no total qubit count and run time that can be read without assumptions."
+    },
+    {
+      "id": "2604.06319",
+      "title": "Heterogeneous architectures enable a 138x reduction in physical qubit requirements for fault-tolerant quantum computing under detailed accounting",
+      "authors": "Pranav S. Mundada, Aleksei Khindanov, Yulun Wang, Claire L. Edmunds, Paul Coote, Michael J. Biercuk, Yuval Baum, Michael Hush",
+      "date": "2026-04-07",
+      "url": "https://arxiv.org/abs/2604.06319",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2604.02311",
+      "title": "Space-Efficient Quantum Algorithm for Elliptic Curve Discrete Logarithms with Resource Estimation",
+      "authors": "Han Luo, Ziyi Yang, Ziruo Wang, Yuexin Su, Tongyang Li",
+      "date": "2026-04-02",
+      "url": "https://arxiv.org/abs/2604.02311",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2603.28846",
+      "title": "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations",
+      "authors": "Ryan Babbush, Adam Zalcman, Craig Gidney, Michael Broughton, Tanuj Khattar, Hartmut Neven, Thiago Bergamaschi, Justin Drake, Dan Boneh",
+      "date": "2026-03-30",
+      "url": "https://arxiv.org/abs/2603.28846",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2603.28627",
+      "title": "Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits",
+      "authors": "Madelyn Cain, Qian Xu, Robbie King, Lewis R. B. Picard, Harry Levine, Manuel Endres, John Preskill, Hsin-Yuan Huang, Dolev Bluvstein",
+      "date": "2026-03-30",
+      "url": "https://arxiv.org/abs/2603.28627",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2603.25519",
+      "title": "Kardashev scale Quantum Computing for Bitcoin Mining",
+      "authors": "Pierre-Luc Dallaire-Demers, BTQ Technologies Team",
+      "date": "2026-03-26",
+      "url": "https://arxiv.org/abs/2603.25519",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2603.12917",
+      "title": "Asymptotically Optimal Quantum Circuits for Comparators and Incrementers",
+      "authors": "Vivien Vandaele",
+      "date": "2026-03-13",
+      "url": "https://arxiv.org/abs/2603.12917",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2602.15217",
+      "title": "Do we have a quantum computer? Expert perspectives on current status and future prospects",
+      "authors": "Liam Doyle, Fargol Seifollahi, Chandralekha Singh",
+      "date": "2026-02-16",
+      "url": "https://arxiv.org/abs/2602.15217",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2602.14273",
+      "title": "Spacetime-Efficient and Hardware-Compatible Complex Quantum Logic Units in qLDPC Codes",
+      "authors": "Willers Yang, Jason Chadwick, Mariesa H. Teo, Joshua Viszlai, Fred Chong",
+      "date": "2026-02-15",
+      "url": "https://arxiv.org/abs/2602.14273",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2602.11457",
+      "title": "The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes",
+      "authors": "Paul Webster, Lucas Berent, Omprakash Chandra, Evan T. Hockings, Nouédyn Baspin, Felix Thomsen, Samuel C. Smith, Lawrence Z. Cohen",
+      "date": "2026-02-12",
+      "url": "https://arxiv.org/abs/2602.11457",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2512.15330",
+      "title": "Practical Challenges in Executing Shor's Algorithm on Existing Quantum Platforms",
+      "authors": "Paul Bagourd, Julian Jang-Jaccard, Vincent Lenders, Alain Mermoud, Torsten Hoefler, Cornelius Hempel",
+      "date": "2025-12-17",
+      "url": "https://arxiv.org/abs/2512.15330",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2512.02890",
+      "title": "SDQC: Distributed Quantum Computing Architecture Utilizing Entangled Ion Qubit Shuttling",
+      "authors": "Seunghyun Baek, Seok-Hyung Lee, Dongmoon Min, Junki Kim",
+      "date": "2025-12-02",
+      "url": "https://arxiv.org/abs/2512.02890",
+      "status": "excluded",
+      "reason": "Architecture study; reuses a known logical circuit (2871 logical qubits) and reports relative error rates."
+    },
+    {
+      "id": "2510.23212",
+      "title": "Resource analysis of Shor's elliptic curve algorithm with an improved quantum adder on a two-dimensional lattice",
+      "authors": "Quan Gu, Han Ye, Junjie Chen, Xiongfeng Ma",
+      "date": "2025-10-27",
+      "url": "https://arxiv.org/abs/2510.23212",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2510.10967",
+      "title": "Verifiable Quantum Advantage via Optimized DQI Circuits",
+      "authors": "Tanuj Khattar, Noah Shutty, Craig Gidney, Adam Zalcman, Noureldin Yosri, Dmitri Maslov, Ryan Babbush, Stephen P. Jordan",
+      "date": "2025-10-13",
+      "url": "https://arxiv.org/abs/2510.10967",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2505.15917",
+      "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits",
+      "authors": "Craig Gidney",
+      "date": "2025-05-21",
+      "url": "https://arxiv.org/abs/2505.15917",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2505.15907",
+      "title": "Resource Analysis of Low-Overhead Transversal Architectures for Reconfigurable Atom Arrays",
+      "authors": "Hengyun Zhou, Casey Duckering, Chen Zhao, Dolev Bluvstein, Madelyn Cain, Aleksander Kubica, Sheng-Tao Wang, Mikhail D. Lukin",
+      "date": "2025-05-21",
+      "url": "https://arxiv.org/abs/2505.15907",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2504.08891",
+      "title": "Network Requirements for Distributed Quantum Computation",
+      "authors": "Hugo Jacinto, Élie Gouzien, Nicolas Sangouard",
+      "date": "2025-04-11",
+      "url": "https://arxiv.org/abs/2504.08891",
+      "status": "in-dataset",
+      "reason": null
+    },
+    {
+      "id": "2503.02984",
+      "title": "Quantum resource estimates for computing binary elliptic curve discrete logarithms",
+      "authors": "Michael Garn, Angus Kan",
+      "date": "2025-03-04",
+      "url": "https://arxiv.org/abs/2503.02984",
+      "status": "excluded",
+      "reason": "Binary-field elliptic curves, outside the dataset's scope (prime-field curves)."
+    },
+    {
+      "id": "2502.17325",
+      "title": "Optimized circuits for windowed modular arithmetic with applications to quantum attacks against RSA",
+      "authors": "Alessandro Luongo, Varun Narasimhachar, Adithya Sireesh",
+      "date": "2025-02-24",
+      "url": "https://arxiv.org/abs/2502.17325",
+      "status": "excluded",
+      "reason": "Reports relative savings (2–6 % run time) on Gidney & Ekerå 2021, not a new absolute count."
+    },
+    {
+      "id": "2501.16136",
+      "title": "Quantum binary field multiplication with subquadratic Toffoli gate count and low space-time cost",
+      "authors": "Vivien Vandaele",
+      "date": "2025-01-27",
+      "url": "https://arxiv.org/abs/2501.16136",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2410.00899",
+      "title": "Quantum schoolbook multiplication with fewer Toffoli gates",
+      "authors": "Daniel Litinski",
+      "date": "2024-10-01",
+      "url": "https://arxiv.org/abs/2410.00899",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2409.18534",
+      "title": "Transformation of the discrete logarithm problem over $\\mathbb F_{2^n}$ to the QUBO problem using normal bases",
+      "authors": "Michał Wroński, Mateusz Leśniak",
+      "date": "2024-09-27",
+      "url": "https://arxiv.org/abs/2409.18534",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2407.07758",
+      "title": "Scalable improvement of the generalized Toffoli gate realization using trapped-ion-based qutrits",
+      "authors": "Anastasiia S. Nikolaeva, Ilia V. Zalivako, Alexander S. Borisenko, Nikita V. Semenin, Kristina P. Galstyan, Andrey E. Korolkov, Evgeniy O. Kiktenko, Ksenia Yu. Khabarova, Ilya A. Semerikov, Aleksey K. Fedorov, Nikolay N. Kolachevsky",
+      "date": "2024-07-10",
+      "url": "https://arxiv.org/abs/2407.07758",
+      "status": "to-verify",
+      "reason": null
+    }
+  ]
+}

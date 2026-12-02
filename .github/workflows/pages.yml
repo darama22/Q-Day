@@ -28,6 +28,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Dataset is in sync with its generator
+        run: python3 scripts/make_estimates.py --check
       - run: npm ci
       - run: npm test
       - run: npm run build

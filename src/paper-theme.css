@@ -248,3 +248,5 @@ body.sub .calc .calc-wide { grid-column: 1 / -1; }
 body.sub .calc input, body.sub .calc select { font: inherit; font-size: .95rem; color: var(--fg); background: #fff; border: 1px solid var(--hair); border-radius: 2px; padding: .35rem .45rem; max-width: 100%; }
 body.sub .calc input:focus, body.sub .calc select:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
 body.sub .calc-out td:nth-child(3) { font-family: var(--mono, monospace); font-size: .82rem; }
+body.sub ul.cand { padding-left: 1.2rem; max-width: 52rem; }
+body.sub ul.cand li { margin: .35rem 0; line-height: 1.45; }

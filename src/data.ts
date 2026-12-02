@@ -52,6 +52,29 @@ async function load(name: string): Promise<Dataset> {
 
 interface Column { key: string; en: string; es: string; num?: boolean; cell?: (r: Row) => Node | string }
 
+/** Papers found automatically on arXiv that nobody has verified yet: titles and links only, never numbers. */
+interface Candidate { id: string; title: string; authors: string; date: string; url: string; status: string; reason: string | null }
+async function drawCandidates(): Promise<void> {
+  const host = document.getElementById('cand-list');
+  if (!host) return;
+  try {
+    const d = (await (await fetch('./data/candidates.json', { cache: 'no-cache' })).json()) as { updated: string; rows: Candidate[] };
+    const todo = d.rows.filter((c) => c.status === 'to-verify');
+    const out = d.rows.filter((c) => c.status === 'excluded');
+    const item = (c: Candidate) => h('li', {},
+      h('a', { href: c.url, rel: 'noopener', target: '_blank' }, c.title), ' ',
+      h('span', { class: 'dim' }, `· ${c.authors.split(',')[0]}${c.authors.includes(',') ? ' et al.' : ''} · ${c.date}`),
+      ...(c.reason ? [h('br'), h('span', { class: 'dim' }, `${L('Left out', 'Excluido')}: ${c.reason}`)] : []));
+    host.replaceChildren(
+      h('p', { class: 'meta mono' }, `${todo.length} ${L('to verify', 'por verificar')} · ${L('list updated', 'lista actualizada')} ${d.updated} · `,
+        h('a', { href: 'data/candidates.json' }, 'JSON')),
+      h('ul', { class: 'cand' }, ...todo.map(item)),
+      ...(out.length ? [h('details', {}, h('summary', {}, L(`Reviewed and left out (${out.length})`, `Revisados y excluidos (${out.length})`)), h('ul', { class: 'cand' }, ...out.map(item)))] : []));
+  } catch {
+    host.textContent = L('The list of candidates could not be loaded.', 'No se pudo cargar la lista de candidatos.');
+  }
+}
+
 /** Sortable table with JSON/CSV download buttons. */
 function table(el: HTMLTableElement, tools: HTMLElement, file: string, ds: Dataset, cols: Column[], filterKey?: string): void {
   let sortKey = '', dir = 1, filter = 'all';
@@ -207,6 +230,8 @@ async function main(): Promise<void> {
     ], 'use');
     roadChart(hw, rsa);
     onLangChange(() => roadChart(hw, rsa));
+    void drawCandidates();
+    onLangChange(() => void drawCandidates());
   } catch (err) {
     console.error(err);
     document.getElementById('road-chart')!.textContent = L('Could not load the datasets.', 'No se pudieron cargar los datasets.');

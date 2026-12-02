@@ -25,14 +25,19 @@ jobs:
       - name: Fetch papers
         # if arXiv is unreachable the script exits non-zero and leaves the previous papers.json untouched
         run: python scripts/fetch_arxiv.py --max 80 --out public/data/papers.json
+      - name: Find candidate estimates
+        # a second, separate request (arXiv asks for at least 3 s between calls); only lists papers to verify
+        run: |
+          sleep 5
+          python scripts/find_candidates.py || echo "candidates: arXiv unavailable, keeping the previous list"
       - name: Commit if changed
         run: |
-          if git diff --quiet -- public/data/papers.json; then
+          if git diff --quiet -- public/data/papers.json public/data/candidates.json; then
             echo "No changes."
             exit 0
           fi
           git config user.name "q-day-bot"
           git config user.email "q-day-bot@users.noreply.github.com"
-          git add public/data/papers.json
-          git commit -m "data: update arXiv literature panel"
+          git add public/data/papers.json public/data/candidates.json
+          git commit -m "data: update arXiv literature panel and candidate estimates"
           git push

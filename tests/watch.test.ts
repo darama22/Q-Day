@@ -9,11 +9,11 @@ describe('Q-Day Watch indicators', () => {
 
   it('takes the most recent RSA-2048 estimate of the Watch series', () => {
     expect(ind.needed.id).toBe('gidney-2025');
-    expect(ind.previous?.id).toBe('gidney-ekera-2019');
+    expect(ind.previous?.id).toBe('jacinto-2025');
   });
 
   it('keeps non-comparable estimates (other targets, logical counts, other hardware) out of the series', () => {
-    expect(ind.estimates.map((e) => e.id)).toEqual(['fowler-2012', 'gheorghiu-mosca-2019-rsa-e3', 'gidney-ekera-2019', 'gidney-2025']);
+    expect(ind.estimates.map((e) => e.id)).toEqual(['fowler-2012', 'gheorghiu-mosca-2019-rsa-e3', 'gidney-ekera-2019', 'jacinto-2025', 'gidney-2025']);
     expect(ind.estimates.every((e) => e.target === 'RSA-2048' && e.level === 'physical')).toBe(true);
   });
 

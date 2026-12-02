@@ -7,9 +7,9 @@ const s = synthesize(rows);
 
 describe('what the estimates show (paper §3)', () => {
   it('counts the dataset', () => {
-    expect(s.rows).toBe(46);
-    expect(s.rsa + s.ecc).toBe(46);
-    expect(s.papers).toBe(21);
+    expect(s.rows).toBe(57);
+    expect(s.rsa + s.ecc).toBe(57);
+    expect(s.papers).toBe(30);
   });
 
   it('measures the drop along the comparable Watch series', () => {
