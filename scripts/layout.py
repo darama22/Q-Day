@@ -97,6 +97,25 @@ FOOTER = f'''<footer class="site-foot">
 </footer>'''
 
 
+SITE = 'https://darama22.github.io/Q-Day/'
+
+
+def og(name: str, page: str) -> str:
+    """Link-preview tags (Open Graph / Twitter) from the page's own English title and description."""
+    title = re.search(r'<meta name="title-en" content="([^"]*)"', page)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', page)
+    url = SITE + ('' if name == 'index.html' else name)
+    t = title.group(1) if title else 'Q-Day'
+    d = desc.group(1) if desc else ''
+    return (f'  <!--og--><link rel="canonical" href="{url}" />\n'
+            f'  <meta property="og:type" content="website" />\n'
+            f'  <meta property="og:site_name" content="Q-Day" />\n'
+            f'  <meta property="og:title" content="{t}" />\n'
+            f'  <meta property="og:description" content="{d}" />\n'
+            f'  <meta property="og:url" content="{url}" />\n'
+            f'  <meta name="twitter:card" content="summary" /><!--/og-->')
+
+
 # reading order of the main sections: each page ends with a link to the next one
 NEXT = {
     'watch': ('data.html', 'Data', 'Datos', 'Every estimate behind these numbers, each with its source', 'Todas las estimaciones detrás de estas cifras, cada una con su fuente'),
@@ -131,6 +150,8 @@ def main() -> int:
             s = re.sub(r'<!--boot-->.*?<!--/boot-->', lambda _: boot(key == 'lab'), s, count=1, flags=re.S)
         else:
             s = s.replace('</head>', '  ' + BOOT + '\n</head>', 1)
+        s = re.sub(r'\n?  <!--og-->.*?<!--/og-->', '', s, flags=re.S)
+        s = s.replace('\n  <!--boot-->', '\n' + og(name, s) + '\n  <!--boot-->', 1)
         s = re.sub(r'\n?<!--next-->.*?<!--/next-->', '', s, flags=re.S)
         if key in NEXT:
             s = s.replace('\n</main>', '\n' + next_link(key) + '\n</main>', 1)

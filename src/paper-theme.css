@@ -318,7 +318,7 @@ body.sub .n-box h2 { font-family: var(--mono); font-size: .72rem; letter-spacing
   .n-map { grid-template-columns: 1fr; gap: .2rem; }
   .n-map dd { margin-bottom: .6rem; }
 }
-.n-page [id] { scroll-margin-top: 7rem; }
+.n-page [id], body.sub main [id] { scroll-margin-top: 7rem; }
 
 /* ---------- secondary pages: journal-style head, "on this page", "next" ---------- */
 body.sub .page-head .kicker { font-family: var(--mono); font-style: normal; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); font-weight: 600; }
@@ -339,3 +339,10 @@ body.sub .page-head .lede { font-family: var(--serif); color: var(--fg); max-wid
 body.sub ul.howto { max-width: var(--measure); padding-left: 1.2rem; color: var(--fg-2); line-height: 1.6; margin: .4rem 0 1.2rem; }
 body.sub ul.howto li { margin: 0 0 .35rem; }
 body.sub p.note-ex { max-width: var(--measure); background: rgba(29, 79, 145, .05); border-left: 3px solid var(--cyan); padding: .7rem 1rem; color: var(--fg-2); }
+
+/* small screens: keep chart labels readable; the chart scrolls sideways instead of shrinking */
+@media (max-width: 640px) {
+  /* direction: rtl starts the scroll at the right end, where the most recent data are */
+  body.sub figure.fig > div:has(> svg.chart) { overflow-x: auto; -webkit-overflow-scrolling: touch; direction: rtl; }
+  body.sub figure.fig svg.chart { min-width: 560px; direction: ltr; }
+}

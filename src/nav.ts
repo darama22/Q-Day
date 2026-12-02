@@ -83,7 +83,26 @@ function mountOnPage(): void {
   head.after(nav);
 }
 
+/**
+ * Links to a section (page.html#id) land on it even when figures and tables drawn after loading
+ * push it down: once they are in place, scroll to the target again unless the reader has moved.
+ */
+function keepAnchor(): void {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id || id.includes('=')) return;
+  let y = -1;
+  const fix = () => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (y >= 0 && Math.abs(window.scrollY - y) > 4) return; // the reader scrolled: leave it
+    el.scrollIntoView();
+    y = window.scrollY;
+  };
+  window.addEventListener('load', () => { fix(); setTimeout(fix, 600); setTimeout(fix, 1500); }, { once: true });
+}
+
 mountNav();
 mountOnPage();
+keepAnchor();
 // styles are applied by now (this module is imported after the CSS): reveal the page
 document.body.classList.add('ready');
