@@ -25,19 +25,21 @@ See [`CITATION.cff`](CITATION.cff). Each release is archived on Zenodo with its 
 
 ## Pages
 
-| Page | File | What it is |
-|---|---|---|
-| Home | `index.html` | The research question, Q-Day Watch indicators, the dataset and the paper |
-| Q-Day Watch | `watch.html` | How close is Q-Day: indicators computed from the datasets (`src/watch/indicators.ts`) + monthly bulletin (`public/data/watch.json`, RSS `public/watch.xml` via `python scripts/build_feed.py`) |
-| Paper | `paper.html` | Working paper: the dataset, what the estimates show, the gap to hardware, the migration deadline; appendices with the noisy simulator |
-| Physics | `physics.html` | The surface-code model behind the numbers (`src/physics/surface.ts`), a calculator, the space–time volume of every estimate, and every circuit re-costed on the same machine |
-| Data | `data.html` | Open datasets (`public/data/*.json`): estimates (with method), hardware, PQC standards |
-| 3D lab | `lab.html` | Illustrated descent through a cryostat, Mosca calculator, simulated 5-qubit chip |
-| Experiments | `experiments.html` | A: Grover under noise; B: BB84 with an eavesdropper; C: CPU vs GPU state-vector simulation (WebGPU) |
-| Timeline | `timeline.html` | Key researchers and milestones (`public/data/researchers.json`) |
-| Literature | `literature.html` | Recent arXiv papers (quant-ph, quantum-related cs.CR), updated daily |
-| Forum | `forum.html` | Discussion (Supabase; sign-in by email link) |
-| Contribute | `contribute.html` | How to report errors and propose additions |
+The menu has five sections, in reading order: **Results · Data · Method · Paper · About**. Every page
+ends with a "Next" link to the following section (written by `python scripts/layout.py`, which also
+writes the shared top bar, footer and link-preview tags).
+
+| Section | Page | File | What it is |
+|---|---|---|---|
+| — | Home | `index.html` | The question in plain words, three key numbers, Figure 1 (needed vs existing qubits), key points |
+| Results | Q-Day Watch | `watch.html` | How close is Q-Day: indicators (`src/watch/indicators.ts`), other results, monthly bulletin (`public/data/watch.json`, RSS `public/watch.xml` via `python scripts/build_feed.py`) |
+| Data | Data | `data.html` | Every estimate with its source, papers awaiting verification, hardware, post-quantum standards, method |
+| Data | Literature | `literature.html` | Recent arXiv papers (quant-ph, quantum-related cs.CR), updated daily |
+| Method | Physics | `physics.html` | The surface-code model (`src/physics/surface.ts`), a calculator, space–time volume, every circuit on the same machine |
+| Paper | Paper | `paper.html` | The paper: dataset, findings, gap to hardware, migration deadline; appendices with the noisy simulator |
+| About | About | `about.html` | Author, site map, how the data are kept up to date, how to take part, citation |
+| About | Contribute · Forum | `contribute.html`, `forum.html` | Report errors and missing estimates; discussion (Supabase, sign-in by email link) |
+| About | Outreach | `lab.html`, `experiments.html`, `timeline.html` | 3D descent and simulated chip; Grover/BB84/CPU-vs-GPU experiments; timeline of researchers |
 
 ## Deploy
 

@@ -12,7 +12,7 @@ import { lang, onLangChange } from '../i18n';
 import { download, h, lineChart, toCsv, type Series } from '../ui/svg';
 import { computeIndicators, formatGap, type HwRow, type Indicators, type RsaRow, type PqcRow } from '../watch/indicators';
 import { advantage, noiseThreshold } from '../sim/groverNoise';
-import { synthesize, times, type EstimateRow } from '../watch/synthesis';
+import { runtimeIn, synthesize, times, type EstimateRow } from '../watch/synthesis';
 
 const L = (en: string, es: string) => (lang() === 'es' ? es : en);
 const loc = () => (lang() === 'es' ? 'es-ES' : 'en-GB');
@@ -64,7 +64,7 @@ async function loadGap(): Promise<GapData> {
 const tr = (r: string | null) => {
   if (!r) return '—';
   if (lang() !== 'es') return r;
-  return r.replace(/\bhours?\b/, (m) => (m === 'hour' ? 'hora' : 'horas')).replace(/\bweeks?\b/, (m) => (m === 'week' ? 'semana' : 'semanas')).replace(/\bdays?\b/, (m) => (m === 'day' ? 'día' : 'días'));
+  return runtimeIn(r, 'es').replace(/\bhours?\b/, (m) => (m === 'hour' ? 'hora' : 'horas')).replace(/\bweeks?\b/, (m) => (m === 'week' ? 'semana' : 'semanas')).replace(/\bdays?\b/, (m) => (m === 'day' ? 'día' : 'días'));
 };
 
 function errValues({ procs }: GapData): Record<string, string> {

@@ -4,6 +4,11 @@ import './paper-theme.css';
 import './nav';
 import { initI18n, lang, onLangChange } from './i18n';
 import { download, h, svg, toCsv } from './ui/svg';
+import { runtimeIn } from './watch/synthesis';
+
+/** Spanish labels for the category values of the datasets (filters and cells) */
+const ES_TERMS: Record<string, string> = { superconducting: 'superconductores', 'trapped-ion': 'iones atrapados', 'neutral-atom': 'átomos neutros', signature: 'firma' };
+const term = (v: string) => (lang() === 'es' ? ES_TERMS[v] ?? v : v);
 
 /* ------------------------------------------------------------------ */
 /* Types and helpers                                                    */
@@ -113,7 +118,7 @@ function table(el: HTMLTableElement, tools: HTMLElement, file: string, ds: Datas
   if (filterKey) {
     const values = ['all', ...new Set(ds.rows.map((r) => String(r[filterKey])))];
     for (const v of values) {
-      const b = h('button', { type: 'button', class: 'pill mono', 'aria-pressed': String(v === 'all') }, v);
+      const b = h('button', { type: 'button', class: 'pill mono', 'aria-pressed': String(v === 'all'), 'data-v': v }, v === 'all' ? v : term(v));
       b.addEventListener('click', () => {
         filter = v;
         chips.forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
@@ -130,7 +135,7 @@ function table(el: HTMLTableElement, tools: HTMLElement, file: string, ds: Datas
     download(`q-day-${file}.csv`, toCsv(keys, flatRows.map((r) => keys.map((k) => (r[k] == null ? '' : `"${String(r[k]).replace(/"/g, '""')}"`)))), 'text/csv');
   });
   tools.replaceChildren(...chips, jsonBtn, csvBtn, count);
-  const relabel = () => chips[0] && (chips[0].textContent = L('all', 'todas'));
+  const relabel = () => chips.forEach((c) => (c.textContent = c.dataset.v === 'all' ? L('all', 'todas') : term(c.dataset.v!)));
   relabel();
   onLangChange(() => {
     relabel();
@@ -194,7 +199,7 @@ async function main(): Promise<void> {
     const $ = (id: string) => document.getElementById(id)!;
     table($('hw-table') as HTMLTableElement, $('hw-tools'), 'hardware', hw, [
       { key: 'system', en: 'System', es: 'Sistema', cell: (r) => `${r.system} · ${r.org}` },
-      { key: 'technology', en: 'Technology', es: 'Tecnología' },
+      { key: 'technology', en: 'Technology', es: 'Tecnología', cell: (r) => term(String(r.technology)) },
       { key: 'year', en: 'Year', es: 'Año', num: true },
       { key: 'qubits', en: 'Qubits', es: 'Qubits', num: true, cell: (r) => Number(r.qubits).toLocaleString(lang() === 'es' ? 'es-ES' : 'en-GB') },
       { key: 'err2q', en: '2q error', es: 'Error 2q', num: true, cell: (r) => (typeof r.err2q === 'number' ? sci(r.err2q) : '—') },
@@ -211,8 +216,8 @@ async function main(): Promise<void> {
       { key: 'logicalQubits', en: 'Logical qubits', es: 'Qubits lógicos', num: true, cell: (r) => nf(r.logicalQubits as Cell) },
       { key: 'physicalQubits', en: 'Physical qubits', es: 'Qubits físicos', num: true, cell: (r) => (r.approx ? String(r.approx) : '—') },
       { key: 'toffoli', en: 'Toffoli', es: 'Toffoli', num: true, cell: (r) => (typeof r.toffoli === 'number' ? sci(r.toffoli) : '—') },
-      { key: 'runtimeHours', en: 'Run time', es: 'Tiempo', cell: (r) => (r.runtime ? String(r.runtime) : '—') },
-      { key: 'error', en: 'Physical error', es: 'Error físico', cell: (r) => { const e = asm(r, 'physicalError'); return typeof e === 'number' ? sci(e) : e == null ? '—' : String(e); } },
+      { key: 'runtimeHours', en: 'Run time', es: 'Tiempo', cell: (r) => (r.runtime ? runtimeIn(String(r.runtime), lang()) : '—') },
+      { key: 'error', en: 'Physical error', es: 'Error físico', cell: (r) => { const e = asm(r, 'physicalError'); return typeof e === 'number' ? sci(e) : e == null ? '—' : lang() === 'es' ? String(e).replace('10 % of the surface-code threshold', '10 % del umbral del código de superficie') : String(e); } },
       { key: 'code', en: 'Code · cycle', es: 'Código · ciclo', cell: (r) => [asm(r, 'code'), asm(r, 'cycle')].filter((x) => x != null).join(' · ') || '—' },
       { key: 'source', en: 'Source', es: 'Fuente', cell: (r) => sourceLink(r.source as string | null) },
       { key: 'status', en: 'Status', es: 'Estado', cell: (r) => statusTag(r) },
