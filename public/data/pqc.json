@@ -1,0 +1,74 @@
+{
+  "name": "Q-Day post-quantum standards tracker",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "updated": "2026-12-02",
+  "notes": "Status of NIST post-quantum cryptography standards. FIPS 203/204/205 were approved in August 2024 (Federal Register 89 FR, 14 Aug 2024). HQC was selected on 11 March 2025 (NIST IR 8545). The publication state of the FN-DSA (FIPS 206) and HQC drafts could not be confirmed on the check date and is marked pending.",
+  "rows": [
+    {
+      "id": "fips-203",
+      "scheme": "ML-KEM",
+      "basedOn": "CRYSTALS-Kyber",
+      "use": "kem",
+      "family": "lattice",
+      "document": "FIPS 203",
+      "state": "standard",
+      "year": 2024,
+      "source": "doi:10.6028/NIST.FIPS.203",
+      "status": "verified",
+      "checked": "2026-12-02 · Federal Register notice and NIST announcement"
+    },
+    {
+      "id": "fips-204",
+      "scheme": "ML-DSA",
+      "basedOn": "CRYSTALS-Dilithium",
+      "use": "signature",
+      "family": "lattice",
+      "document": "FIPS 204",
+      "state": "standard",
+      "year": 2024,
+      "source": "doi:10.6028/NIST.FIPS.204",
+      "status": "verified",
+      "checked": "2026-12-02 · Federal Register notice and NIST announcement"
+    },
+    {
+      "id": "fips-205",
+      "scheme": "SLH-DSA",
+      "basedOn": "SPHINCS+",
+      "use": "signature",
+      "family": "hash",
+      "document": "FIPS 205",
+      "state": "standard",
+      "year": 2024,
+      "source": "doi:10.6028/NIST.FIPS.205",
+      "status": "verified",
+      "checked": "2026-12-02 · Federal Register notice and NIST announcement"
+    },
+    {
+      "id": "hqc",
+      "scheme": "HQC",
+      "basedOn": "HQC",
+      "use": "kem",
+      "family": "code",
+      "document": "Selected 11 Mar 2025 (NIST IR 8545); draft standard expected",
+      "state": "selected",
+      "year": 2025,
+      "source": "url:https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+      "status": "verified",
+      "checked": "2026-12-02 · NIST news release (selection only)"
+    },
+    {
+      "id": "fn-dsa",
+      "scheme": "FN-DSA",
+      "basedOn": "Falcon",
+      "use": "signature",
+      "family": "lattice",
+      "document": "FIPS 206 (in development; no draft published yet)",
+      "state": "draft",
+      "year": null,
+      "source": "url:https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization",
+      "status": "verified",
+      "checked": "2026-12-02 · CSRC FIPS list (drafts and finals): no FIPS 206 listed"
+    }
+  ]
+}

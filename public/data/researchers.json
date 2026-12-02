@@ -1,0 +1,512 @@
+{
+  "name": "Q-Day timeline of key researchers and milestones",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "updated": "2026-12-02",
+  "notes": "Each milestone cites its primary publication. 'verified' means the citation (journal, volume, pages or arXiv identifier) was checked by search on 2026-12-02; 'pending-verification' means it is given from the literature but could not be confirmed that day. No birth dates or biographical claims are included.",
+  "milestones": [
+    {
+      "id": "feynman-1982",
+      "year": 1982,
+      "people": [
+        "Richard Feynman"
+      ],
+      "search": [
+        "Feynman, R"
+      ],
+      "topics": [
+        "algorithms"
+      ],
+      "title": {
+        "en": "Simulating physics with computers",
+        "es": "Simular la física con ordenadores"
+      },
+      "why": {
+        "en": "Argued that simulating quantum physics on classical computers seems to need exponential resources, and proposed computers made of quantum systems — the founding idea of the field.",
+        "es": "Argumentó que simular la física cuántica en ordenadores clásicos parece requerir recursos exponenciales y propuso ordenadores hechos de sistemas cuánticos: la idea fundacional del campo."
+      },
+      "ref": "Int. J. Theor. Phys. 21, 467–488 (1982)",
+      "source": null,
+      "status": "verified"
+    },
+    {
+      "id": "bb84-1984",
+      "year": 1984,
+      "people": [
+        "Charles H. Bennett",
+        "Gilles Brassard"
+      ],
+      "search": [
+        "Bennett, C",
+        "Brassard, G"
+      ],
+      "topics": [
+        "cryptography"
+      ],
+      "title": {
+        "en": "BB84: quantum key distribution",
+        "es": "BB84: distribución cuántica de claves"
+      },
+      "why": {
+        "en": "The first quantum cryptography protocol: any eavesdropper disturbs the photons and can be detected. It is Experiment B on this site.",
+        "es": "El primer protocolo de criptografía cuántica: cualquier espía perturba los fotones y puede ser detectado. Es el Experimento B de esta web."
+      },
+      "ref": "Proc. IEEE ICCSSP, Bangalore, 175–179 (1984); reprinted in Theor. Comput. Sci. 560, 7–11 (2014)",
+      "source": "doi:10.1016/j.tcs.2014.05.025",
+      "status": "verified",
+      "checked": "2026-12-02 · Crossref: Theor. Comput. Sci. 560, 7–11 (2014), reprint of the 1984 proceedings paper"
+    },
+    {
+      "id": "deutsch-1985",
+      "year": 1985,
+      "people": [
+        "David Deutsch"
+      ],
+      "search": [
+        "Deutsch, D"
+      ],
+      "topics": [
+        "algorithms"
+      ],
+      "title": {
+        "en": "The universal quantum computer",
+        "es": "El ordenador cuántico universal"
+      },
+      "why": {
+        "en": "Defined a universal quantum computer and showed it is compatible with the Church–Turing principle, giving quantum computation a precise theoretical model.",
+        "es": "Definió un ordenador cuántico universal y mostró que es compatible con el principio de Church–Turing, dando a la computación cuántica un modelo teórico preciso."
+      },
+      "ref": "Proc. R. Soc. Lond. A 400, 97–117 (1985)",
+      "source": "url:https://www.daviddeutsch.org.uk/wp-content/deutsch85.pdf",
+      "status": "verified"
+    },
+    {
+      "id": "mdc-1985",
+      "year": 1985,
+      "people": [
+        "John M. Martinis",
+        "Michel H. Devoret",
+        "John Clarke"
+      ],
+      "search": [
+        "Martinis, J",
+        "Devoret, M",
+        "Clarke, J"
+      ],
+      "topics": [
+        "hardware"
+      ],
+      "title": {
+        "en": "Quantum energy levels in a superconducting circuit",
+        "es": "Niveles de energía cuánticos en un circuito superconductor"
+      },
+      "why": {
+        "en": "Showed quantised energy levels and tunnelling in a circuit you can hold in your hand — the physics behind today's superconducting qubits. Nobel Prize in Physics 2025.",
+        "es": "Mostraron niveles de energía cuantizados y efecto túnel en un circuito que cabe en la mano: la física de los qubits superconductores actuales. Premio Nobel de Física 2025."
+      },
+      "ref": "Phys. Rev. Lett. 55, 1543 (1985) · Nobel Prize in Physics 2025",
+      "source": "url:https://www.nobelprize.org/prizes/physics/2025/summary/",
+      "status": "verified"
+    },
+    {
+      "id": "ekert-1991",
+      "year": 1991,
+      "people": [
+        "Artur Ekert"
+      ],
+      "search": [
+        "Ekert, A"
+      ],
+      "topics": [
+        "cryptography"
+      ],
+      "title": {
+        "en": "E91: cryptography from entanglement",
+        "es": "E91: criptografía a partir del entrelazamiento"
+      },
+      "why": {
+        "en": "Based key distribution on entangled pairs and Bell's theorem: a violation of Bell's inequality certifies that nobody has listened in.",
+        "es": "Basó la distribución de claves en pares entrelazados y el teorema de Bell: violar la desigualdad de Bell certifica que nadie ha escuchado."
+      },
+      "ref": "Phys. Rev. Lett. 67, 661 (1991)",
+      "source": null,
+      "status": "verified"
+    },
+    {
+      "id": "teleportation-1993",
+      "year": 1993,
+      "people": [
+        "Charles H. Bennett",
+        "Gilles Brassard",
+        "Claude Crépeau",
+        "Richard Jozsa",
+        "Asher Peres",
+        "William K. Wootters"
+      ],
+      "search": [
+        "Bennett, C",
+        "Brassard, G"
+      ],
+      "topics": [
+        "cryptography"
+      ],
+      "title": {
+        "en": "Quantum teleportation",
+        "es": "Teletransporte cuántico"
+      },
+      "why": {
+        "en": "An unknown quantum state can be sent using shared entanglement plus two classical bits — a building block of quantum networks.",
+        "es": "Un estado cuántico desconocido se puede enviar usando entrelazamiento compartido y dos bits clásicos: una pieza básica de las redes cuánticas."
+      },
+      "ref": "Phys. Rev. Lett. 70, 1895–1899 (1993)",
+      "source": "doi:10.1103/PhysRevLett.70.1895",
+      "status": "verified"
+    },
+    {
+      "id": "bv-1993",
+      "year": 1993,
+      "people": [
+        "Ethan Bernstein",
+        "Umesh Vazirani"
+      ],
+      "search": [
+        "Vazirani, U",
+        "Bernstein, E"
+      ],
+      "topics": [
+        "algorithms"
+      ],
+      "title": {
+        "en": "Quantum complexity theory",
+        "es": "Teoría de la complejidad cuántica"
+      },
+      "why": {
+        "en": "Put quantum computing on a complexity-theory footing (the class BQP) and gave early evidence that quantum computers can outperform classical ones.",
+        "es": "Situó la computación cuántica en el marco de la teoría de la complejidad (la clase BQP) y dio las primeras pruebas de que puede superar a la clásica."
+      },
+      "ref": "Proc. 25th ACM STOC, 11–20 (1993); SIAM J. Comput. 26, 1411–1473 (1997)",
+      "source": "doi:10.1137/S0097539796300921",
+      "status": "verified",
+      "checked": "2026-12-02 · Crossref: STOC doi:10.1145/167088.167097 and SIAM J. Comput. record"
+    },
+    {
+      "id": "shor-1994",
+      "year": 1994,
+      "people": [
+        "Peter Shor"
+      ],
+      "search": [
+        "Shor, P"
+      ],
+      "topics": [
+        "algorithms",
+        "cryptography"
+      ],
+      "title": {
+        "en": "Factoring in polynomial time",
+        "es": "Factorizar en tiempo polinómico"
+      },
+      "why": {
+        "en": "A quantum algorithm for factoring and discrete logarithms: the reason RSA and elliptic-curve cryptography have an expiry date, and the reason this site exists.",
+        "es": "Un algoritmo cuántico para factorizar y calcular logaritmos discretos: la razón por la que RSA y las curvas elípticas tienen fecha de caducidad, y la razón de que exista esta web."
+      },
+      "ref": "SIAM J. Comput. 26, 1484–1509 (1997); first presented 1994",
+      "source": "arXiv:quant-ph/9508027",
+      "status": "verified"
+    },
+    {
+      "id": "shor-1995",
+      "year": 1995,
+      "people": [
+        "Peter Shor"
+      ],
+      "search": [
+        "Shor, P"
+      ],
+      "topics": [
+        "error-correction"
+      ],
+      "title": {
+        "en": "The first quantum error-correcting code",
+        "es": "El primer código cuántico de corrección de errores"
+      },
+      "why": {
+        "en": "Showed that quantum information can be protected from decoherence by spreading one qubit over nine, against the belief that errors made quantum computing hopeless.",
+        "es": "Mostró que la información cuántica se puede proteger de la decoherencia repartiendo un qubit entre nueve, contra la creencia de que los errores hacían imposible la computación cuántica."
+      },
+      "ref": "Phys. Rev. A 52, R2493 (1995)",
+      "source": null,
+      "status": "verified"
+    },
+    {
+      "id": "cirac-zoller-1995",
+      "year": 1995,
+      "people": [
+        "Ignacio Cirac",
+        "Peter Zoller"
+      ],
+      "search": [
+        "Cirac, J",
+        "Zoller, P"
+      ],
+      "topics": [
+        "hardware"
+      ],
+      "title": {
+        "en": "A quantum computer with trapped ions",
+        "es": "Un ordenador cuántico con iones atrapados"
+      },
+      "why": {
+        "en": "The first concrete, physically realistic proposal for a quantum computer, using laser-controlled ions — the basis of today's trapped-ion machines.",
+        "es": "La primera propuesta concreta y físicamente realista de ordenador cuántico, con iones controlados por láser: la base de las máquinas de iones atrapados actuales."
+      },
+      "ref": "Phys. Rev. Lett. 74, 4091–4094 (1995)",
+      "source": "doi:10.1103/PhysRevLett.74.4091",
+      "status": "verified"
+    },
+    {
+      "id": "grover-1996",
+      "year": 1996,
+      "people": [
+        "Lov Grover"
+      ],
+      "search": [
+        "Grover, L"
+      ],
+      "topics": [
+        "algorithms"
+      ],
+      "title": {
+        "en": "Quantum search",
+        "es": "Búsqueda cuántica"
+      },
+      "why": {
+        "en": "Searches an unstructured list of N items in about √N steps. Against cryptography it halves the effective strength of symmetric keys. It is Experiment A on this site.",
+        "es": "Busca en una lista sin estructura de N elementos en unos √N pasos. Contra la criptografía, reduce a la mitad la fuerza efectiva de las claves simétricas. Es el Experimento A de esta web."
+      },
+      "ref": "Proc. 28th ACM STOC, 212–219 (1996)",
+      "source": "arXiv:quant-ph/9605043",
+      "status": "verified",
+      "checked": "2026-12-02 · arXiv abstract page (journal ref STOC 1996, 212–219) and Crossref doi:10.1145/237814.237866"
+    },
+    {
+      "id": "steane-1996",
+      "year": 1996,
+      "people": [
+        "Andrew Steane"
+      ],
+      "search": [
+        "Steane, A"
+      ],
+      "topics": [
+        "error-correction"
+      ],
+      "title": {
+        "en": "The 7-qubit code",
+        "es": "El código de 7 qubits"
+      },
+      "why": {
+        "en": "A more efficient error-correcting code built from classical coding theory, opening the family of CSS codes used throughout fault-tolerance research.",
+        "es": "Un código de corrección de errores más eficiente, construido a partir de la teoría clásica de códigos, que abrió la familia de códigos CSS usada en toda la investigación sobre tolerancia a fallos."
+      },
+      "ref": "Phys. Rev. Lett. 77, 793 (1996)",
+      "source": null,
+      "status": "verified"
+    },
+    {
+      "id": "kitaev-1997",
+      "year": 1997,
+      "people": [
+        "Alexei Kitaev"
+      ],
+      "search": [
+        "Kitaev, A"
+      ],
+      "topics": [
+        "error-correction"
+      ],
+      "title": {
+        "en": "Topological codes and anyons",
+        "es": "Códigos topológicos y anyones"
+      },
+      "why": {
+        "en": "Introduced the toric code: errors are detected by local checks on a lattice. Its descendant, the surface code, is what most error-correction experiments use today.",
+        "es": "Introdujo el código tórico: los errores se detectan con comprobaciones locales en una red. Su descendiente, el código de superficie, es el que usan hoy la mayoría de los experimentos de corrección de errores."
+      },
+      "ref": "Annals of Physics 303, 2–30 (2003); arXiv 1997",
+      "source": "arXiv:quant-ph/9707021",
+      "status": "verified"
+    },
+    {
+      "id": "nakamura-1999",
+      "year": 1999,
+      "people": [
+        "Yasunobu Nakamura",
+        "Yuri Pashkin",
+        "Jaw-Shen Tsai"
+      ],
+      "search": [
+        "Nakamura, Y"
+      ],
+      "topics": [
+        "hardware"
+      ],
+      "title": {
+        "en": "The first superconducting qubit",
+        "es": "El primer qubit superconductor"
+      },
+      "why": {
+        "en": "First coherent control of a superconducting circuit as a qubit, the starting point of the technology used by Google, IBM and others.",
+        "es": "Primer control coherente de un circuito superconductor como qubit: el punto de partida de la tecnología que usan Google, IBM y otros."
+      },
+      "ref": "Nature 398, 786–788 (1999)",
+      "source": "doi:10.1038/19718",
+      "status": "verified"
+    },
+    {
+      "id": "aaronson-2010",
+      "year": 2010,
+      "people": [
+        "Scott Aaronson",
+        "Alex Arkhipov"
+      ],
+      "search": [
+        "Aaronson, S"
+      ],
+      "topics": [
+        "algorithms"
+      ],
+      "title": {
+        "en": "BosonSampling",
+        "es": "BosonSampling"
+      },
+      "why": {
+        "en": "Proposed a task that a simple photonic device should do much faster than any classical computer, shaping the later quantum-advantage experiments.",
+        "es": "Propuso una tarea que un dispositivo fotónico sencillo debería hacer mucho más rápido que cualquier ordenador clásico, y marcó los experimentos posteriores de ventaja cuántica."
+      },
+      "ref": "Theory of Computing 9, 143–252 (2013); STOC 2011",
+      "source": "arXiv:1011.3245",
+      "status": "verified"
+    },
+    {
+      "id": "preskill-2018",
+      "year": 2018,
+      "people": [
+        "John Preskill"
+      ],
+      "search": [
+        "Preskill, J"
+      ],
+      "topics": [
+        "hardware",
+        "algorithms"
+      ],
+      "title": {
+        "en": "The NISQ era",
+        "es": "La era NISQ"
+      },
+      "why": {
+        "en": "Named the current period — noisy intermediate-scale quantum devices — and set out realistically what they can and cannot do before error correction.",
+        "es": "Puso nombre a la etapa actual —dispositivos cuánticos ruidosos de escala intermedia— y planteó con realismo qué pueden y qué no pueden hacer antes de la corrección de errores."
+      },
+      "ref": "Quantum 2, 79 (2018)",
+      "source": "arXiv:1801.00862",
+      "status": "verified"
+    },
+    {
+      "id": "gidney-ekera-2019",
+      "year": 2019,
+      "people": [
+        "Craig Gidney",
+        "Martin Ekerå"
+      ],
+      "search": [
+        "Gidney, C",
+        "Ekerå, M"
+      ],
+      "topics": [
+        "cryptography"
+      ],
+      "title": {
+        "en": "RSA-2048 with 20 million noisy qubits",
+        "es": "RSA-2048 con 20 millones de qubits ruidosos"
+      },
+      "why": {
+        "en": "A detailed engineering estimate — about 8 hours on 20 million noisy qubits — that turned Q-Day into a concrete hardware target.",
+        "es": "Una estimación de ingeniería detallada —unas 8 horas con 20 millones de qubits ruidosos— que convirtió el Q-Day en un objetivo de hardware concreto."
+      },
+      "ref": "Quantum 5, 433 (2021)",
+      "source": "arXiv:1905.09749",
+      "status": "verified"
+    },
+    {
+      "id": "nist-2024",
+      "year": 2024,
+      "people": [
+        "NIST"
+      ],
+      "search": [],
+      "topics": [
+        "cryptography"
+      ],
+      "title": {
+        "en": "First post-quantum standards",
+        "es": "Primeros estándares post-cuánticos"
+      },
+      "why": {
+        "en": "FIPS 203, 204 and 205 (ML-KEM, ML-DSA, SLH-DSA) start the world-wide migration away from RSA and elliptic curves.",
+        "es": "FIPS 203, 204 y 205 (ML-KEM, ML-DSA, SLH-DSA) inician la migración mundial para dejar RSA y las curvas elípticas."
+      },
+      "ref": "FIPS 203/204/205, August 2024",
+      "source": "doi:10.6028/NIST.FIPS.203",
+      "status": "verified"
+    },
+    {
+      "id": "willow-2024",
+      "year": 2024,
+      "people": [
+        "Google Quantum AI and collaborators"
+      ],
+      "search": [],
+      "topics": [
+        "error-correction",
+        "hardware"
+      ],
+      "title": {
+        "en": "Error correction below threshold",
+        "es": "Corrección de errores por debajo del umbral"
+      },
+      "why": {
+        "en": "A surface-code memory whose logical errors fall as the code grows — the behaviour error correction promises, shown on a 105-qubit chip.",
+        "es": "Una memoria con código de superficie cuyos errores lógicos bajan al crecer el código —el comportamiento que promete la corrección de errores—, mostrado en un chip de 105 qubits."
+      },
+      "ref": "Nature 638, 920–926 (2025)",
+      "source": "arXiv:2408.13687",
+      "status": "verified"
+    },
+    {
+      "id": "gidney-2025",
+      "year": 2025,
+      "people": [
+        "Craig Gidney"
+      ],
+      "search": [
+        "Gidney, C"
+      ],
+      "topics": [
+        "cryptography"
+      ],
+      "title": {
+        "en": "RSA-2048 with under a million qubits",
+        "es": "RSA-2048 con menos de un millón de qubits"
+      },
+      "why": {
+        "en": "Same hardware assumptions as 2019, twenty times fewer qubits: better algorithms move Q-Day closer without any new hardware. Paper of the week on this site.",
+        "es": "Las mismas hipótesis de hardware que en 2019 y veinte veces menos qubits: los mejores algoritmos acercan el Q-Day sin hardware nuevo. Paper de la semana en esta web."
+      },
+      "ref": "arXiv preprint (2025)",
+      "source": "arXiv:2505.15917",
+      "status": "verified"
+    }
+  ]
+}

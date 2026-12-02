@@ -1,0 +1,35 @@
+name: Cross-validate with Qiskit
+
+# On every push and pull request that touches the simulator, and weekly so a new Qiskit release
+# is also checked: regenerate the reference with the latest Qiskit, then run the test suite.
+on:
+  push:
+    paths: ["src/sim/**", "validation/**", "tests/**", ".github/workflows/qiskit.yml"]
+  pull_request:
+    paths: ["src/sim/**", "validation/**", "tests/**", ".github/workflows/qiskit.yml"]
+  schedule:
+    - cron: "41 5 * * 1" # Mondays 05:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qiskit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Qiskit
+        run: pip install -r validation/requirements.txt
+      - name: Regenerate the reference with the current Qiskit
+        run: python validation/qiskit_reference.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - name: Compare our simulator against it
+        run: npx vitest run tests/qiskit.test.ts

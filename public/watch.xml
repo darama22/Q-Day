@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Q-Day Watch</title>
+  <link>./watch.html</link>
+  <description>How close is Q-Day? A short monthly bulletin from the Q-Day open research lab. Every item links to its source.</description>
+  <language>en</language>
+  <item>
+    <title>Q-Day Watch #1 — Baseline: where Q-Day stands</title>
+    <link>./watch.html#issue-2026-12</link>
+    <guid isPermaLink="false">q-day-watch-2026-12</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+    <description>&lt;p&gt;The first issue sets the baseline that later issues will update: how many qubits breaking RSA-2048 is estimated to need, how many the largest processors have, and where the migration to post-quantum cryptography stands.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The most recent published estimate puts RSA-2048 within reach of fewer than one million noisy qubits running for under a week — about twenty times fewer than the 2019 estimate, with the same hardware assumptions. (&lt;a href="https://arxiv.org/abs/2505.15917"&gt;source&lt;/a&gt;)&lt;/li&gt;&lt;li&gt;The largest verified gate-based processor in our dataset has 280 physical qubits (neutral atoms, 2023). Superconducting and trapped-ion processors sit around 100. Qubit counts across technologies are not directly comparable. (&lt;a href="https://arxiv.org/abs/2312.03982"&gt;source&lt;/a&gt;)&lt;/li&gt;&lt;li&gt;Error correction below threshold has been demonstrated: a surface-code memory whose logical error falls as the code grows, on a 105-qubit chip. It is the behaviour that large fault-tolerant machines depend on. (&lt;a href="https://arxiv.org/abs/2408.13687"&gt;source&lt;/a&gt;)&lt;/li&gt;&lt;li&gt;Three post-quantum standards are in force since August 2024 (ML-KEM, ML-DSA, SLH-DSA), and HQC was selected in March 2025 as a second key-encapsulation scheme. (&lt;a href="https://doi.org/10.6028/NIST.FIPS.203"&gt;source&lt;/a&gt;)&lt;/li&gt;&lt;li&gt;What it means: the gap between the qubits needed and the qubits that exist is still more than three orders of magnitude, but it has been closing from both sides — and the algorithmic side moves without any new hardware.&lt;/li&gt;&lt;/ul&gt;</description>
+  </item>
+</channel>
+</rss>

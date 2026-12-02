@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-Day — Contribute</title>
+  <meta name="title-en" content="Q-Day — Contribute" />
+  <meta name="title-es" content="Q-Day — Contribuye" />
+  <meta name="description" content="Correct a data point, comment on the working paper or share an experiment built in the Q-Day simulator." />
+  <meta name="author" content="Daniel Ramirez Atienza" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='25' font-family='Georgia,serif' font-size='24'%3E%CF%88%3C/text%3E%3C/svg%3E" />
+  <!--boot-->
+  <style>
+    /* paint the dark background before any CSS/JS arrives, and keep the page hidden until
+       its styles are applied (avoids a flash of unstyled, blue-link content between pages) */
+    html { background: #050608; color-scheme: dark; }
+    body { margin: 0; background: #050608; }
+    body:not(.ready) { visibility: hidden; animation: qd-boot 0s 2.5s forwards; }
+    @keyframes qd-boot { to { visibility: visible; } }
+  </style>
+  <noscript><style>body { visibility: visible !important; }</style></noscript>
+  <!--/boot-->
+</head>
+<body class="sub paper">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+
+<header class="topbar mono">
+  <a href="./" class="brand">Q-DAY <span class="dim hide-sm">/ OPEN RESEARCH LAB</span></a>
+  <nav class="mainnav" aria-label="Main / Principal">
+    <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Lab 3D</span></a>
+    <a href="watch.html">Q-Day Watch</a>
+    <div class="navdrop">
+      <button type="button" class="navdrop-btn" aria-expanded="false" aria-haspopup="true" aria-controls="menu-research"><span lang="en">Research</span><span lang="es">Investigación</span> <span class="caret" aria-hidden="true">▾</span></button>
+      <div class="navdrop-menu" id="menu-research" role="menu" hidden>
+        <a href="paper.html" role="menuitem"><b><span lang="en">Paper</span><span lang="es">Artículo</span></b><small><span lang="en">Model, figures, validation</span><span lang="es">Modelo, figuras, validación</span></small></a>
+        <a href="experiments.html" role="menuitem"><b><span lang="en">Experiments</span><span lang="es">Experimentos</span></b><small><span lang="en">Grover · BB84 · CPU vs GPU</span><span lang="es">Grover · BB84 · CPU frente a GPU</span></small></a>
+        <a href="data.html" role="menuitem"><b><span lang="en">Data</span><span lang="es">Datos</span></b><small><span lang="en">Hardware, RSA-2048, PQC</span><span lang="es">Hardware, RSA-2048, PQC</span></small></a>
+        <a href="timeline.html" role="menuitem"><b><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></b><small><span lang="en">Key researchers and milestones</span><span lang="es">Investigadores e hitos clave</span></small></a>
+      </div>
+    </div>
+    <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+    <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+  </nav>
+  <a href="contribute.html" class="navcta" aria-current="page"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+  <nav aria-label="Language / Idioma" class="lang-switch">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+  </nav>
+</header>
+
+<main id="main">
+  <header class="page-head">
+    <p class="kicker mono"><span lang="en">Open review · moderated</span><span lang="es">Revisión abierta · moderada</span></p>
+    <h1><span lang="en">Contribute</span><span lang="es">Contribuye</span></h1>
+    <p class="lede">
+      <span lang="en">Q-Day improves when people who know the field point out what is wrong or missing. Every accepted contribution is published with credit to its author.</span>
+      <span lang="es">Q-Day mejora cuando quienes conocen el campo señalan lo que está mal o lo que falta. Cada contribución aceptada se publica con el nombre de su autor.</span>
+    </p>
+  </header>
+
+  <section class="sub-section">
+    <div class="contrib-grid">
+      <form class="cform" id="cform" novalidate>
+        <fieldset>
+          <legend><span lang="en">What would you like to send?</span><span lang="es">¿Qué quieres enviar?</span></legend>
+          <div class="ctype">
+            <input type="radio" name="type" id="t-data" value="data" checked />
+            <label for="t-data"><b><span lang="en">Data</span><span lang="es">Datos</span></b><span lang="en">Correct or add a value in the datasets</span><span lang="es">Corregir o añadir un valor de los datasets</span></label>
+            <input type="radio" name="type" id="t-letter" value="letter" />
+            <label for="t-letter"><b><span lang="en">Letter</span><span lang="es">Carta</span></b><span lang="en">A comment or critique of the paper</span><span lang="es">Un comentario o crítica del artículo</span></label>
+            <input type="radio" name="type" id="t-exp" value="experiment" />
+            <label for="t-exp"><b><span lang="en">Experiment</span><span lang="es">Experimento</span></b><span lang="en">Share a circuit built in the simulator</span><span lang="es">Comparte un circuito hecho en el simulador</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field2">
+          <div>
+            <label for="c-name"><span lang="en">Name</span><span lang="es">Nombre</span></label>
+            <input type="text" id="c-name" name="name" autocomplete="name" required maxlength="120" />
+          </div>
+          <div>
+            <label for="c-orcid">ORCID <span lang="en">(optional)</span><span lang="es">(opcional)</span></label>
+            <input type="text" id="c-orcid" name="orcid" placeholder="0000-0000-0000-0000" pattern="\d{4}-\d{4}-\d{4}-\d{3}[\dX]" maxlength="19" />
+          </div>
+        </div>
+        <div style="margin-top:.8rem">
+          <label for="c-email"><span lang="en">Email (never published)</span><span lang="es">Email (nunca se publica)</span></label>
+          <input type="email" id="c-email" name="email" autocomplete="email" required maxlength="200" />
+        </div>
+        <div style="margin-top:.8rem" id="ref-row">
+          <label for="c-ref"><span lang="en">Reference (row, section or circuit link)</span><span lang="es">Referencia (fila, sección o enlace del circuito)</span></label>
+          <input type="text" id="c-ref" name="ref" maxlength="500" />
+          <p class="hint2" id="ref-hint"></p>
+        </div>
+        <div style="margin-top:.8rem">
+          <label for="c-msg"><span lang="en">Message and source</span><span lang="es">Mensaje y fuente</span></label>
+          <textarea id="c-msg" name="message" required maxlength="5000"></textarea>
+          <p class="hint2"><span lang="en">For data, please include a DOI or arXiv link.</span><span lang="es">Para datos, incluye por favor un DOI o un enlace de arXiv.</span></p>
+        </div>
+        <label class="consent"><input type="checkbox" id="c-consent" required />
+          <span><span lang="en">I agree that, if accepted, my contribution and my name (and ORCID, if given) are published under CC BY 4.0. My email is only used to reply.</span><span lang="es">Acepto que, si se acepta, mi contribución y mi nombre (y ORCID, si lo doy) se publiquen bajo CC BY 4.0. Mi email solo se usa para responder.</span></span>
+        </label>
+        <div class="actions">
+          <button type="submit" class="cta mono" style="margin:0"><span lang="en">Send</span><span lang="es">Enviar</span> →</button>
+          <span class="status" id="c-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <aside class="cside">
+        <h3><span lang="en">How it works</span><span lang="es">Cómo funciona</span></h3>
+        <ol>
+          <li><span lang="en">You send a contribution with its source.</span><span lang="es">Envías una contribución con su fuente.</span></li>
+          <li><span lang="en">The author checks it against the source.</span><span lang="es">El autor la comprueba con la fuente.</span></li>
+          <li><span lang="en">If accepted, it is published below with your name, and the dataset or paper is updated in the next version.</span><span lang="es">Si se acepta, se publica abajo con tu nombre, y el dataset o el artículo se actualizan en la siguiente versión.</span></li>
+        </ol>
+        <p class="notice"><b>DEMO</b><span lang="en">This form is a design preview: nothing is sent yet.</span><span lang="es">Este formulario es una vista previa del diseño: todavía no se envía nada.</span></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sub-section" id="published">
+    <h2><span lang="en">Published contributions</span><span lang="es">Contribuciones publicadas</span></h2>
+    <div class="empty">
+      <span class="mono"><span lang="en">NONE YET</span><span lang="es">TODAVÍA NINGUNA</span></span>
+      <span lang="en">Accepted letters, corrections and experiments will appear here, credited to their authors.</span>
+      <span lang="es">Aquí aparecerán las cartas, correcciones y experimentos aceptados, con el nombre de sus autores.</span>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <p class="mono foot-logo">Q-DAY</p>
+      <p><span lang="en">An open research lab on quantum computing and the post-quantum transition.</span><span lang="es">Un laboratorio abierto sobre computación cuántica y la transición post-cuántica.</span></p>
+      <p class="dim"><span lang="en">Independent student project by Daniel Ramirez Atienza. Not affiliated with, reviewed or endorsed by any university or company.</span><span lang="es">Proyecto independiente de estudiante de Daniel Ramirez Atienza. Sin afiliación, revisión ni aval de ninguna universidad o empresa.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Lab">
+      <p class="mono foot-h"><span lang="en">Explore</span><span lang="es">Explorar</span></p>
+      <a href="./"><span lang="en">Home</span><span lang="es">Inicio</span></a>
+      <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Laboratorio 3D</span></a>
+      <a href="watch.html">Q-Day Watch</a>
+      <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+      <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+      <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+    </nav>
+    <nav class="foot-col" aria-label="Research">
+      <p class="mono foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
+      <a href="paper.html"><span lang="en">Working paper</span><span lang="es">Documento de trabajo</span></a>
+      <a href="experiments.html"><span lang="en">Experiments</span><span lang="es">Experimentos</span></a>
+      <a href="data.html"><span lang="en">Open data</span><span lang="es">Datos abiertos</span></a>
+      <a href="timeline.html"><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></a>
+    </nav>
+    <div class="foot-col">
+      <p class="mono foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
+      <p class="mono foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day</i> (v0.3.0). <span lang="en">DOI pending.</span><span lang="es">DOI pendiente.</span></p>
+      <p class="dim"><span lang="en">Code MIT · Text and data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
+    </div>
+  </div>
+  <p class="foot-base mono"><span>v0.3.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
+</footer>
+
+<script type="module" src="/src/contribute.ts"></script>
+</body>
+</html>

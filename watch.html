@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-Day Watch — how close is Q-Day?</title>
+  <meta name="title-en" content="Q-Day Watch — how close is Q-Day?" />
+  <meta name="title-es" content="Q-Day Watch — ¿cuánto falta para el Q-Day?" />
+  <meta name="description" content="Live indicators of how close a quantum computer is to breaking RSA-2048, computed from open, sourced data, plus a short monthly bulletin." />
+  <meta name="author" content="Daniel Ramirez Atienza" />
+  <link rel="alternate" type="application/rss+xml" title="Q-Day Watch" href="watch.xml" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='25' font-family='Georgia,serif' font-size='24'%3E%CF%88%3C/text%3E%3C/svg%3E" />
+  <!--boot-->
+  <style>
+    /* paint the dark background before any CSS/JS arrives, and keep the page hidden until
+       its styles are applied (avoids a flash of unstyled, blue-link content between pages) */
+    html { background: #050608; color-scheme: dark; }
+    body { margin: 0; background: #050608; }
+    body:not(.ready) { visibility: hidden; animation: qd-boot 0s 2.5s forwards; }
+    @keyframes qd-boot { to { visibility: visible; } }
+  </style>
+  <noscript><style>body { visibility: visible !important; }</style></noscript>
+  <!--/boot-->
+</head>
+<body class="sub paper">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+
+<header class="topbar mono">
+  <a href="./" class="brand">Q-DAY <span class="dim hide-sm">/ OPEN RESEARCH LAB</span></a>
+  <nav class="mainnav" aria-label="Main / Principal">
+    <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Lab 3D</span></a>
+    <a href="watch.html" aria-current="page">Q-Day Watch</a>
+    <div class="navdrop">
+      <button type="button" class="navdrop-btn" aria-expanded="false" aria-haspopup="true" aria-controls="menu-research"><span lang="en">Research</span><span lang="es">Investigación</span> <span class="caret" aria-hidden="true">▾</span></button>
+      <div class="navdrop-menu" id="menu-research" role="menu" hidden>
+        <a href="paper.html" role="menuitem"><b><span lang="en">Paper</span><span lang="es">Artículo</span></b><small><span lang="en">Model, figures, validation</span><span lang="es">Modelo, figuras, validación</span></small></a>
+        <a href="experiments.html" role="menuitem"><b><span lang="en">Experiments</span><span lang="es">Experimentos</span></b><small><span lang="en">Grover · BB84 · CPU vs GPU</span><span lang="es">Grover · BB84 · CPU frente a GPU</span></small></a>
+        <a href="data.html" role="menuitem"><b><span lang="en">Data</span><span lang="es">Datos</span></b><small><span lang="en">Hardware, RSA-2048, PQC</span><span lang="es">Hardware, RSA-2048, PQC</span></small></a>
+        <a href="timeline.html" role="menuitem"><b><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></b><small><span lang="en">Key researchers and milestones</span><span lang="es">Investigadores e hitos clave</span></small></a>
+      </div>
+    </div>
+    <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+    <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+  </nav>
+  <a href="contribute.html" class="navcta"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+  <nav aria-label="Language / Idioma" class="lang-switch">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+  </nav>
+</header>
+
+<main id="main">
+  <header class="page-head">
+    <p class="kicker mono"><span lang="en">Q-Day Watch · how close is it?</span><span lang="es">Q-Day Watch · ¿cuánto falta?</span></p>
+    <h1>Q-Day Watch</h1>
+    <p class="lede">
+      <span lang="en">How far are we from a quantum computer that breaks RSA-2048? Four indicators computed from open, sourced data — and a short monthly bulletin on what moved.</span>
+      <span lang="es">¿Cuánto falta para un ordenador cuántico que rompa RSA-2048? Cuatro indicadores calculados a partir de datos abiertos con fuente, y un boletín mensual corto sobre lo que se ha movido.</span>
+    </p>
+    <p class="meta mono" id="w-meta"></p>
+  </header>
+
+  <section class="sub-section">
+    <div class="w-grid" id="w-indicators"></div>
+    <figure class="fig wide" id="w-gap">
+      <div class="fig-head mono"><span>FIG. W1</span><span class="fig-title"><span lang="en">THE GAP, IN ORDERS OF MAGNITUDE</span><span lang="es">LA DISTANCIA, EN ÓRDENES DE MAGNITUD</span></span><span class="live">DATA</span></div>
+      <div id="w-gap-chart" class="chart-wrap"></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure W1.</span><span lang="es">Figura W1.</span></span>
+        <span lang="en">Physical qubits on a logarithmic scale: the largest verified gate-based processor (cyan) and the published estimates for RSA-2048 (amber, newest highlighted). The estimates assume 0.1 % gate errors; today's processors have different error rates, so the gap is indicative, not exact.</span>
+        <span lang="es">Qubits físicos en escala logarítmica: el mayor procesador de puertas verificado (cian) y las estimaciones publicadas para RSA-2048 (ámbar, la más reciente resaltada). Las estimaciones suponen errores de puerta del 0,1 %; los procesadores actuales tienen tasas de error distintas, así que la distancia es orientativa, no exacta.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="sub-section" id="bulletin">
+    <h2><span lang="en">Bulletin</span><span lang="es">Boletín</span></h2>
+    <p class="w-sub mono">
+      <a href="watch.xml">RSS</a> ·
+      <a href="forum.html?t=qday-z"><span lang="en">Discuss in the forum</span><span lang="es">Debátelo en el foro</span> →</a>
+    </p>
+    <div id="w-issues"></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <p class="mono foot-logo">Q-DAY</p>
+      <p><span lang="en">An open research lab on quantum computing and the post-quantum transition.</span><span lang="es">Un laboratorio abierto sobre computación cuántica y la transición post-cuántica.</span></p>
+      <p class="dim"><span lang="en">Independent student project by Daniel Ramirez Atienza. Not affiliated with, reviewed or endorsed by any university or company.</span><span lang="es">Proyecto independiente de estudiante de Daniel Ramirez Atienza. Sin afiliación, revisión ni aval de ninguna universidad o empresa.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Lab">
+      <p class="mono foot-h"><span lang="en">Explore</span><span lang="es">Explorar</span></p>
+      <a href="./"><span lang="en">Home</span><span lang="es">Inicio</span></a>
+      <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Laboratorio 3D</span></a>
+      <a href="watch.html">Q-Day Watch</a>
+      <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+      <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+      <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+    </nav>
+    <nav class="foot-col" aria-label="Research">
+      <p class="mono foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
+      <a href="paper.html"><span lang="en">Working paper</span><span lang="es">Documento de trabajo</span></a>
+      <a href="experiments.html"><span lang="en">Experiments</span><span lang="es">Experimentos</span></a>
+      <a href="data.html"><span lang="en">Open data</span><span lang="es">Datos abiertos</span></a>
+      <a href="timeline.html"><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></a>
+    </nav>
+    <div class="foot-col">
+      <p class="mono foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
+      <p class="mono foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day</i> (v0.3.0). <span lang="en">DOI pending.</span><span lang="es">DOI pendiente.</span></p>
+      <p class="dim"><span lang="en">Code MIT · Text and data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
+    </div>
+  </div>
+  <p class="foot-base mono"><span>v0.3.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
+</footer>
+
+<script type="module" src="/src/watch.ts"></script>
+</body>
+</html>

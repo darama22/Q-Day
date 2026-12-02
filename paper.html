@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-Day — An open research lab on quantum computing and the post-quantum transition</title>
+  <meta name="title-en" content="Q-Day — An open research lab on quantum computing and the post-quantum transition" />
+  <meta name="title-es" content="Q-Day — Un laboratorio abierto sobre computación cuántica y la transición post-cuántica" />
+  <meta name="description" content="Independent student project: a quantum simulator written from scratch, open data with sources and reproducible figures on quantum computing and post-quantum cryptography." />
+  <meta name="author" content="Daniel Ramirez Atienza" />
+  <meta name="citation_title" content="Q-Day: An open research lab on quantum computing and the post-quantum transition" />
+  <meta name="citation_author" content="Ramirez Atienza, Daniel" />
+  <meta name="citation_publication_date" content="2026/12/02" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='25' font-family='Georgia,serif' font-size='24'%3E%CF%88%3C/text%3E%3C/svg%3E" />
+  <!--boot-->
+  <style>
+    /* paint the dark background before any CSS/JS arrives, and keep the page hidden until
+       its styles are applied (avoids a flash of unstyled, blue-link content between pages) */
+    html { background: #050608; color-scheme: dark; }
+    body { margin: 0; background: #050608; }
+    body:not(.ready) { visibility: hidden; animation: qd-boot 0s 2.5s forwards; }
+    @keyframes qd-boot { to { visibility: visible; } }
+  </style>
+  <noscript><style>body { visibility: visible !important; }</style></noscript>
+  <!--/boot-->
+</head>
+<body class="paper">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+
+<header class="topbar mono">
+  <a href="./" class="brand">Q-DAY <span class="dim hide-sm">/ OPEN RESEARCH LAB</span></a>
+  <nav class="mainnav" aria-label="Main / Principal">
+    <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Lab 3D</span></a>
+    <a href="watch.html">Q-Day Watch</a>
+    <div class="navdrop is-current">
+      <button type="button" class="navdrop-btn" aria-expanded="false" aria-haspopup="true" aria-controls="menu-research"><span lang="en">Research</span><span lang="es">Investigación</span> <span class="caret" aria-hidden="true">▾</span></button>
+      <div class="navdrop-menu" id="menu-research" role="menu" hidden>
+        <a href="paper.html" role="menuitem" aria-current="page"><b><span lang="en">Paper</span><span lang="es">Artículo</span></b><small><span lang="en">Model, figures, validation</span><span lang="es">Modelo, figuras, validación</span></small></a>
+        <a href="experiments.html" role="menuitem"><b><span lang="en">Experiments</span><span lang="es">Experimentos</span></b><small><span lang="en">Grover · BB84 · CPU vs GPU</span><span lang="es">Grover · BB84 · CPU frente a GPU</span></small></a>
+        <a href="data.html" role="menuitem"><b><span lang="en">Data</span><span lang="es">Datos</span></b><small><span lang="en">Hardware, RSA-2048, PQC</span><span lang="es">Hardware, RSA-2048, PQC</span></small></a>
+        <a href="timeline.html" role="menuitem"><b><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></b><small><span lang="en">Key researchers and milestones</span><span lang="es">Investigadores e hitos clave</span></small></a>
+      </div>
+    </div>
+    <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+    <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+  </nav>
+  <a href="contribute.html" class="navcta"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+  <nav aria-label="Language / Idioma" class="lang-switch">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+  </nav>
+</header>
+
+<header class="paper-hero">
+  <canvas id="paper-qpu" role="img" aria-label="Live render of the simulated five-qubit chip / Render en vivo del chip simulado de cinco qubits"></canvas>
+  <div class="paper-hero-shade" aria-hidden="true"></div>
+  <div class="paper-title">
+    <p class="kicker mono"><span lang="en">Independent student project · Working paper</span><span lang="es">Proyecto independiente de estudiante · Documento de trabajo</span></p>
+    <h1>Q-Day</h1>
+    <p class="subtitle">
+      <span lang="en">An open research lab on quantum computing and the post-quantum transition</span>
+      <span lang="es">Un laboratorio abierto sobre computación cuántica y la transición post-cuántica</span>
+    </p>
+    <p class="byline">Daniel Ramirez Atienza
+      <span class="affil"><span lang="en">Computer Engineering student (cybersecurity). Not affiliated with any institution.</span><span lang="es">Estudiante de Ingeniería Informática (ciberseguridad). Sin afiliación institucional.</span></span>
+    </p>
+  </div>
+  <p class="fig0 mono">
+    <span class="fig0-k">FIG. 0</span>
+    <span lang="en">Live render · GHZ state on the simulated 5-qubit chip · illustrative model · drag to rotate</span>
+    <span lang="es">Render en vivo · estado GHZ en el chip simulado de 5 qubits · modelo ilustrativo · arrastra para girar</span>
+  </p>
+</header>
+
+<nav class="depth mono" aria-label="Reading depth / Profundidad de lectura">
+  <p class="depth-title"><span lang="en">READING DEPTH</span><span lang="es">PROFUNDIDAD</span></p>
+  <ol>
+    <li data-sec="s1"><a href="#s1"><span class="d-t">300 K</span><span class="d-n">§ 01</span></a><a class="d-3d" href="lab.html#ch-1" title="3D"><span lang="en">view in 3D</span><span lang="es">ver en 3D</span> ↗</a></li>
+    <li data-sec="s2"><a href="#s2"><span class="d-t">50 K</span><span class="d-n">§ 02</span></a><a class="d-3d" href="lab.html#ch-2" title="3D"><span lang="en">view in 3D</span><span lang="es">ver en 3D</span> ↗</a></li>
+    <li data-sec="s3"><a href="#s3"><span class="d-t">4 K</span><span class="d-n">§ 03</span></a><a class="d-3d" href="lab.html#ch-3" title="3D"><span lang="en">view in 3D</span><span lang="es">ver en 3D</span> ↗</a></li>
+    <li data-sec="s4"><a href="#s4"><span class="d-t">1 K</span><span class="d-n">§ 04</span></a><a class="d-3d" href="lab.html#ch-4" title="3D"><span lang="en">view in 3D</span><span lang="es">ver en 3D</span> ↗</a></li>
+    <li data-sec="s5"><a href="#s5"><span class="d-t">100 mK</span><span class="d-n">§ 05</span></a><a class="d-3d" href="lab.html#ch-5" title="3D"><span lang="en">view in 3D</span><span lang="es">ver en 3D</span> ↗</a></li>
+    <li data-sec="s6"><a href="#s6"><span class="d-t">10 mK</span><span class="d-n">§ 06</span></a><a class="d-3d" href="lab.html#ch-6" title="3D"><span lang="en">view in 3D</span><span lang="es">ver en 3D</span> ↗</a></li>
+    <li data-sec="s7"><a href="#s7"><span class="d-t">QPU</span><span class="d-n">§ 07</span></a><a class="d-3d" href="lab.html#ch-7" title="3D"><span lang="en">view in 3D</span><span lang="es">ver en 3D</span> ↗</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+<article>
+
+  <section class="abstract" aria-labelledby="abstract-h">
+    <p class="meta mono">
+      <span lang="en">First published 2 Dec 2026 · Last revised 2 Dec 2026 · v0.3.0</span>
+      <span lang="es">Publicado el 2 dic 2026 · Última revisión: 2 dic 2026 · v0.3.0</span>
+    </p>
+    <p class="paper-name"><span lang="en">Breaking RSA and elliptic curves with a quantum computer: an open, sourced dataset of resource estimates</span><span lang="es">Romper RSA y las curvas elípticas con un ordenador cuántico: un dataset abierto y con fuentes de estimaciones de recursos</span></p>
+    <h2 id="abstract-h"><span lang="en">Abstract</span><span lang="es">Resumen</span></h2>
+    <p lang="en">
+      Public-key cryptography as deployed today (RSA, elliptic curves) would be broken by a large, fault-tolerant quantum
+      computer running Shor's algorithm [<a href="#ref-2">2</a>]. How large is answered by resource estimates, which are
+      scattered over two decades and rest on different assumptions. We present an open, versioned dataset of
+      <b class="qv" data-q="dsRows">…</b> published estimates from <b class="qv" data-q="dsPapers">…</b> papers for RSA-2048 and 256-bit elliptic curves, in
+      which every value is checked against the paper's text, the place is recorded, and the assumptions (error rate, code,
+      cycle time, hardware) sit next to the numbers. Read on equal terms, the data show three things. On the hardware the
+      literature assumes, the physical qubits needed for RSA-2048 fell <b class="qv" data-q="dropFactor">…</b> in <b class="qv" data-q="dropYears">…</b>
+      years, to <b class="qv" data-q="needed">…</b>, through algorithms rather than better qubits. Under identical assumptions a 256-bit
+      curve needs <b class="qv" data-q="eccFactor">…</b> fewer qubits than RSA-2048. And the assumptions move the answer more than
+      the algorithm: a lower error rate alone saves <b class="qv" data-q="errFactor">…</b>, and other hardware changes the count by
+      orders of magnitude. Set against the largest verified gate-based processor we could find (<b class="qv" data-q="largest">…</b>
+      qubits), the distance is about <b class="qv" data-q="orders">…</b> orders of magnitude, and errors matter as much as size; an
+      exact noisy simulator, in the appendices, shows why. Mosca's inequality turns this into a migration deadline. All
+      numbers in the text are computed live from the dataset by tested code.
+    </p>
+    <p lang="es">
+      La criptografía de clave pública que se usa hoy (RSA, curvas elípticas) quedaría rota por un ordenador cuántico grande
+      y tolerante a fallos que ejecutase el algoritmo de Shor [<a href="#ref-2">2</a>]. Cuánto de grande lo dicen las
+      estimaciones de recursos, que están dispersas en dos décadas y parten de supuestos distintos. Presentamos un dataset
+      abierto y versionado de <b class="qv" data-q="dsRows">…</b> estimaciones publicadas en <b class="qv" data-q="dsPapers">…</b> artículos para RSA-2048 y
+      curvas elípticas de 256 bits, en el que cada valor se ha comprobado en el texto del artículo, se anota dónde y los
+      supuestos (tasa de error, código, tiempo de ciclo, hardware) están junto a las cifras. Leídos en igualdad de
+      condiciones, los datos muestran tres cosas. Con el hardware que supone la literatura, los qubits físicos necesarios
+      para RSA-2048 bajaron <b class="qv" data-q="dropFactor">…</b> en <b class="qv" data-q="dropYears">…</b> años, hasta <b class="qv" data-q="needed">…</b>, gracias a los
+      algoritmos y no a qubits mejores. Con supuestos idénticos, una curva de 256 bits necesita <b class="qv" data-q="eccFactor">…</b>
+      menos qubits que RSA-2048. Y los supuestos mueven la respuesta más que el algoritmo: solo bajar la tasa de error ahorra
+      <b class="qv" data-q="errFactor">…</b>, y otro hardware cambia la cifra en órdenes de magnitud. Frente al mayor procesador de
+      puertas verificado que hemos encontrado (<b class="qv" data-q="largest">…</b> qubits), la distancia es de unos
+      <b class="qv" data-q="orders">…</b> órdenes de magnitud, y los errores importan tanto como el tamaño; un simulador exacto con
+      ruido, en los apéndices, muestra por qué. La desigualdad de Mosca lo convierte en un plazo de migración. Todas las
+      cifras del texto se calculan en vivo a partir del dataset con código con tests.
+    </p>
+  </section>
+
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h"><span lang="en">Contents</span><span lang="es">Índice</span></h2>
+    <ol>
+      <li><a href="#s1"><span lang="en">Introduction</span><span lang="es">Introducción</span></a></li>
+      <li><a href="#s2"><span lang="en">The dataset</span><span lang="es">El dataset</span></a></li>
+      <li><a href="#s3"><span lang="en">What the estimates show</span><span lang="es">Qué muestran las estimaciones</span></a></li>
+      <li><a href="#s4"><span lang="en">The distance to verified hardware</span><span lang="es">La distancia al hardware verificado</span></a></li>
+      <li><a href="#s5"><span lang="en">From a distance to a deadline</span><span lang="es">De una distancia a un plazo</span></a></li>
+      <li><a href="#s6"><span lang="en">Discussion and limitations</span><span lang="es">Discusión y limitaciones</span></a></li>
+      <li><a href="#s7"><span lang="en">Data, code and validation</span><span lang="es">Datos, código y validación</span></a></li>
+      <li><a href="#s8"><span lang="en">Roadmap</span><span lang="es">Hoja de ruta</span></a></li>
+      <li><a href="#appA"><span lang="en">Appendix A · Why errors set the pace</span><span lang="es">Apéndice A · Por qué los errores marcan el ritmo</span></a></li>
+      <li><a href="#appB"><span lang="en">Appendix B · Why it cannot be simulated away</span><span lang="es">Apéndice B · Por qué no se resuelve simulando</span></a></li>
+      <li><a href="#refs"><span lang="en">References</span><span lang="es">Referencias</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- ============================================================ -->
+  <section id="s1">
+    <h2><span class="num mono">§ 01</span><span lang="en">Introduction</span><span lang="es">Introducción</span></h2>
+    <p lang="en">
+      The idea of computing with quantum systems goes back to Feynman's observation that simulating quantum physics on
+      a classical computer appears to require exponential resources [<a href="#ref-1">1</a>]. Shor later showed that a
+      quantum computer could factor integers and compute discrete logarithms in polynomial time
+      [<a href="#ref-2">2</a>], which is exactly what the security of RSA and elliptic-curve cryptography relies on
+      being hard. Because encrypted traffic can be recorded today and decrypted later, the relevant deadline is not
+      the day such a machine exists, but that day minus the time our data must stay secret and the time it takes to
+      migrate our systems [<a href="#ref-3">3</a>]. This is why standards for post-quantum cryptography already exist
+      [<a href="#ref-4">4</a>].
+    </p>
+    <p lang="es">
+      La idea de calcular con sistemas cuánticos se remonta a la observación de Feynman de que simular física cuántica en
+      un ordenador clásico parece requerir recursos exponenciales [<a href="#ref-1">1</a>]. Más tarde, Shor demostró que
+      un ordenador cuántico podría factorizar enteros y calcular logaritmos discretos en tiempo polinómico
+      [<a href="#ref-2">2</a>], que es justo lo que la seguridad de RSA y de la criptografía de curva elíptica necesita
+      que sea difícil. Como el tráfico cifrado se puede guardar hoy y descifrar mañana (<i>harvest now, decrypt
+      later</i>), el plazo que importa no es el día en que exista esa máquina, sino ese día menos el tiempo que nuestros
+      datos deben seguir siendo secretos y el tiempo que tardamos en migrar nuestros sistemas [<a href="#ref-3">3</a>].
+      Por eso ya existen estándares de criptografía post-cuántica (<i>post-quantum cryptography</i>)
+      [<a href="#ref-4">4</a>].
+    </p>
+    <p lang="en">
+      How large that machine has to be is answered by <em>resource estimates</em>: papers that compile the attack into a
+      circuit and count the qubits, gates and time it needs. There are now more than a dozen for RSA-2048 and 256-bit
+      elliptic curves, spread over two decades, and they are hard to compare. Some count only the ideal qubits of the
+      algorithm, others the physical qubits of an error-corrected machine; they assume different error rates, codes, cycle
+      times and even different hardware. Quoting the latest number next to the qubit count of a new processor, as headlines
+      do, mixes all of that. We are not aware of an open record that keeps each number next to its assumptions and to the
+      place in the paper it comes from. This paper provides one and asks what it shows:
+    </p>
+    <p lang="es">
+      Cómo de grande tiene que ser esa máquina lo responden las <em>estimaciones de recursos</em>: artículos que compilan el
+      ataque en un circuito y cuentan los qubits, las puertas y el tiempo que necesita. Ya hay más de una docena para RSA-2048 y
+      curvas elípticas de 256 bits, repartidas en dos décadas, y son difíciles de comparar. Unas cuentan solo los qubits ideales
+      del algoritmo y otras los qubits físicos de una máquina con corrección de errores; suponen distintas tasas de error,
+      códigos, tiempos de ciclo e incluso hardware distinto. Citar el último número junto a los qubits de un procesador nuevo,
+      como hacen los titulares, mezcla todo eso. No conocemos un registro abierto que guarde cada número junto a sus supuestos
+      y al lugar del artículo del que sale. Este artículo ofrece uno y se pregunta qué muestra:
+    </p>
+    <blockquote class="question">
+      <p lang="en">What do the published estimates say about the cost of breaking RSA-2048 and 256-bit elliptic curves, how has
+        that cost changed, and how much of it depends on the assumed hardware rather than on the algorithm?</p>
+      <p lang="es">¿Qué dicen las estimaciones publicadas sobre el coste de romper RSA-2048 y las curvas elípticas de 256 bits,
+        cómo ha cambiado ese coste y cuánto depende del hardware supuesto y no del algoritmo?</p>
+    </blockquote>
+    <p lang="en">Our contributions:</p>
+    <p lang="es">Nuestras aportaciones:</p>
+    <ol class="contrib" lang="en">
+      <li><a href="#s2">§2</a> describes an open, versioned dataset of <b class="qv" data-q="dsRows">…</b> estimates from
+        <b class="qv" data-q="dsPapers">…</b> papers, each value checked against the paper's text with the exact location recorded;</li>
+      <li><a href="#s3">§3</a> reads it: how much the cost has fallen on comparable assumptions, how elliptic curves compare
+        with RSA, and how much the assumptions move the answer;</li>
+      <li><a href="#s4">§4</a> sets the estimates against verified processors, in qubits and in errors, and
+        <a href="#s5">§5</a> turns the distance into a migration deadline;</li>
+      <li><a href="#s6">§6</a> answers the question and states the limitations; <a href="#s7">§7</a> explains how every
+        number in the text is computed and checked;</li>
+      <li>Appendices <a href="#appA">A</a> and <a href="#appB">B</a> show, with an exact noisy simulator written from scratch,
+        why errors and not only qubit counts set the pace.</li>
+    </ol>
+    <ol class="contrib" lang="es">
+      <li>el <a href="#s2">§2</a> describe un dataset abierto y versionado de <b class="qv" data-q="dsRows">…</b> estimaciones de
+        <b class="qv" data-q="dsPapers">…</b> artículos, con cada valor comprobado en el texto del artículo y el lugar exacto anotado;</li>
+      <li>el <a href="#s3">§3</a> lo lee: cuánto ha bajado el coste con supuestos comparables, cómo se comparan las curvas
+        elípticas con RSA y cuánto cambian la respuesta los supuestos;</li>
+      <li>el <a href="#s4">§4</a> enfrenta las estimaciones a los procesadores verificados, en qubits y en errores, y el
+        <a href="#s5">§5</a> convierte la distancia en un plazo de migración;</li>
+      <li>el <a href="#s6">§6</a> responde a la pregunta y enumera las limitaciones; el <a href="#s7">§7</a> explica cómo se
+        calcula y comprueba cada número del texto;</li>
+      <li>los apéndices <a href="#appA">A</a> y <a href="#appB">B</a> muestran, con un simulador exacto con ruido escrito desde
+        cero, por qué los errores, y no solo el número de qubits, marcan el ritmo.</li>
+    </ol>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s2">
+    <h2><span class="num mono">§ 02</span><span lang="en">The dataset</span><span lang="es">El dataset</span></h2>
+    <h3><span class="num mono">2.1</span><span lang="en">Scope and inclusion</span><span lang="es">Alcance e inclusión</span></h3>
+    <p lang="en">
+      The dataset records published estimates of the quantum resources needed to break RSA-2048 (factoring) and 256-bit
+      elliptic-curve cryptography (the discrete logarithm on P-256, secp256k1 or a generic 256-bit prime-field curve). A paper
+      enters when it is public (journal, conference, arXiv or IACR ePrint) and states a concrete count for one of these
+      targets. Papers that only give asymptotic bounds, such as Regev's algorithm [<a href="#ref-27">27</a>] and its
+      space-efficient variant [<a href="#ref-28">28</a>], are listed as excluded rather than dropped silently. When a paper
+      gives several scenarios, each becomes its own row. Version 0.3.0 holds <b class="qv" data-q="dsRows">…</b> rows from
+      <b class="qv" data-q="dsPapers">…</b> papers: <b class="qv" data-q="dsRsa">…</b> for RSA-2048 and <b class="qv" data-q="dsEcc">…</b> for 256-bit curves
+      [<a href="#ref-2">2</a>, <a href="#ref-14">14</a>–<a href="#ref-16">16</a>, <a href="#ref-18">18</a>–<a href="#ref-26">26</a>].
+    </p>
+    <p lang="es">
+      El dataset recoge estimaciones publicadas de los recursos cuánticos necesarios para romper RSA-2048 (factorización) y la
+      criptografía de curva elíptica de 256 bits (el logaritmo discreto en P-256, secp256k1 o una curva genérica de 256 bits sobre
+      un cuerpo primo). Un artículo entra cuando es público (revista, congreso, arXiv o IACR ePrint) y da una cifra concreta para
+      uno de estos objetivos. Los artículos que solo dan cotas asintóticas, como el algoritmo de Regev [<a href="#ref-27">27</a>] y
+      su variante con menos memoria [<a href="#ref-28">28</a>], aparecen como excluidos en lugar de descartarse en silencio. Cuando
+      un artículo da varios escenarios, cada uno es una fila. La versión 0.3.0 tiene <b class="qv" data-q="dsRows">…</b> filas de
+      <b class="qv" data-q="dsPapers">…</b> artículos: <b class="qv" data-q="dsRsa">…</b> para RSA-2048 y <b class="qv" data-q="dsEcc">…</b> para curvas de 256 bits
+      [<a href="#ref-2">2</a>, <a href="#ref-14">14</a>–<a href="#ref-16">16</a>, <a href="#ref-18">18</a>–<a href="#ref-26">26</a>].
+    </p>
+    <h3><span class="num mono">2.2</span><span lang="en">Fields</span><span lang="es">Campos</span></h3>
+    <p lang="en">
+      Each row has a <em>level</em>. <em>Logical</em> rows count the error-corrected qubits the algorithm needs, as if they
+      were perfect; <em>physical</em> rows count the noisy qubits of a whole error-corrected machine, and are only meaningful
+      together with their <em>assumptions</em>: physical error rate, error-correcting code, cycle time, reaction time, layout
+      and any extra hardware. Next to them the row stores logical and physical qubits, Toffoli gates and run time as the paper
+      states them (upper bounds at face value, and flagged), the exact modulus or curve, the date of the first public version,
+      the venue and DOI, and a free-text note.
+    </p>
+    <p lang="es">
+      Cada fila tiene un <em>nivel</em>. Las filas <em>lógicas</em> cuentan los qubits con corrección de errores que necesita el
+      algoritmo, como si fueran perfectos; las <em>físicas</em> cuentan los qubits con ruido de una máquina completa con corrección
+      de errores, y solo tienen sentido junto a sus <em>supuestos</em>: tasa de error física, código corrector, tiempo de ciclo,
+      tiempo de reacción, disposición y cualquier hardware adicional. Junto a ellos, la fila guarda los qubits lógicos y físicos,
+      las puertas Toffoli y el tiempo tal como los da el artículo (las cotas superiores tal cual, y marcadas), el módulo o la
+      curva exactos, la fecha de la primera versión pública, la publicación y el DOI, y una nota.
+    </p>
+    <h3><span class="num mono">2.3</span><span lang="en">Verification and comparability</span><span lang="es">Verificación y comparabilidad</span></h3>
+    <p lang="en">
+      A row is <em>verified</em> only when its values have been checked against the paper's own text; the <code>checked</code>
+      field records the date and the exact place (section, table, figure or appendix). Anything we cannot confirm stays
+      <em>pending</em> with empty numbers, never filled from memory. The only derived values are closed-form formulas
+      evaluated at n = 2048, and the note says so. To draw a trend we use one explicit <em>comparable series</em>
+      (<code>watch = true</code>): RSA-2048 at the physical level on a planar surface-code architecture with
+      <span class="tex" data-tex="10^{-3}"></span> physical error. Estimates that assume another error rate or other hardware
+      stay in the table but out of that series, because their qubit counts measure something different. The full method is in
+      the <a href="data.html#method">Data page</a>.
+    </p>
+    <p lang="es">
+      Una fila es <em>verificada</em> solo cuando sus valores se han comprobado en el propio texto del artículo; el campo
+      <code>checked</code> anota la fecha y el lugar exacto (sección, tabla, figura o apéndice). Lo que no podemos confirmar
+      queda <em>pendiente</em> con las cifras vacías, nunca se rellena de memoria. Los únicos valores derivados son fórmulas
+      cerradas evaluadas en n = 2048, y la nota lo dice. Para dibujar una tendencia usamos una única <em>serie comparable</em>
+      explícita (<code>watch = true</code>): RSA-2048 a nivel físico, con código de superficie plano y un error físico de
+      <span class="tex" data-tex="10^{-3}"></span>. Las estimaciones que suponen otra tasa de error u otro hardware siguen en la
+      tabla pero fuera de esa serie, porque sus qubits miden otra cosa. El método completo está en la
+      <a href="data.html#method">página de Datos</a>.
+    </p>
+    <figure class="wide fig" id="tab1">
+      <div class="fig-head mono"><span>TABLE 1</span><span class="fig-title"><span lang="en">THE ESTIMATES</span><span lang="es">LAS ESTIMACIONES</span></span><span class="live">DATA</span></div>
+      <div id="tab-estimates" class="table-wrap fig-table mono"></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Table 1.</span><span lang="es">Tabla 1.</span></span>
+        <span lang="en">Verified estimates, by target and date of first public version, rendered live from
+          <a href="data/estimates.json">data/estimates.json</a>. Highlighted rows form the comparable series. Hover over an
+          estimate for its title and over a target for the exact modulus or curve; assumptions, sources and the place each
+          value was checked are in the <a href="data.html#rsa">Data page</a>.</span>
+        <span lang="es">Estimaciones verificadas, por objetivo y fecha de la primera versión pública, generadas en vivo desde
+          <a href="data/estimates.json">data/estimates.json</a>. Las filas resaltadas forman la serie comparable. Pasa el cursor
+          por una estimación para ver su título y por un objetivo para ver el módulo o la curva exactos; los supuestos, las fuentes
+          y el lugar donde se comprobó cada valor están en la <a href="data.html#rsa">página de Datos</a>.</span>
+      </figcaption>
+    </figure>
+    <p lang="en">
+      <strong>Availability.</strong> The dataset is a single JSON file, also downloadable as CSV, released under CC BY 4.0
+      and versioned semantically; each published version will get its own DOI. Corrections and missing papers can be reported
+      from any row or from the <a href="contribute.html">Contribute page</a>.
+    </p>
+    <p lang="es">
+      <strong>Disponibilidad.</strong> El dataset es un único archivo JSON, que también se puede descargar en CSV, con licencia
+      CC BY 4.0 y versionado semántico; cada versión publicada tendrá su propio DOI. Los errores y los artículos que falten se
+      pueden comunicar desde cualquier fila o desde la página <a href="contribute.html">Contribuye</a>.
+    </p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s3">
+    <h2><span class="num mono">§ 03</span><span lang="en">What the estimates show</span><span lang="es">Qué muestran las estimaciones</span></h2>
+    <p lang="en">
+      Every figure in this section is computed from the dataset by tested functions (§<a href="#s7">7</a>); comparisons
+      are made only between rows that differ in one thing.
+    </p>
+    <p lang="es">
+      Todas las cifras de esta sección las calculan a partir del dataset funciones con tests (§<a href="#s7">7</a>); solo se
+      comparan filas que se diferencian en una sola cosa.
+    </p>
+    <h3><span class="num mono">3.1</span><span lang="en">The cost of RSA-2048 keeps falling</span><span lang="es">El coste de RSA-2048 sigue bajando</span></h3>
+    <p lang="en">
+      Along the comparable series, the physical qubits needed to factor RSA-2048 went from about
+      <b class="qv" data-q="dropFirst">…</b> (<b class="qv" data-q="dropFirstWho">…</b> [<a href="#ref-14">14</a>]) to fewer than
+      <b class="qv" data-q="dropLast">…</b> (<b class="qv" data-q="dropLastWho">…</b> [<a href="#ref-16">16</a>]): a reduction of
+      <b class="qv" data-q="dropFactor">…</b> in <b class="qv" data-q="dropYears">…</b> years, on the <em>same</em> assumed hardware.
+      None of it assumed better qubits; it came from better arithmetic, better use of the surface code and better layouts.
+      The logical side shows the same trend more slowly: the qubits of the algorithm itself went from
+      <b class="qv" data-q="logMax">…</b> (<b class="qv" data-q="logMaxWho">…</b> [<a href="#ref-20">20</a>]) to
+      <b class="qv" data-q="logMin">…</b> (<b class="qv" data-q="logMinWho">…</b> [<a href="#ref-16">16</a>]), traded against more gates.
+    </p>
+    <p lang="es">
+      En la serie comparable, los qubits físicos necesarios para factorizar RSA-2048 pasaron de unos
+      <b class="qv" data-q="dropFirst">…</b> (<b class="qv" data-q="dropFirstWho">…</b> [<a href="#ref-14">14</a>]) a menos de
+      <b class="qv" data-q="dropLast">…</b> (<b class="qv" data-q="dropLastWho">…</b> [<a href="#ref-16">16</a>]): una reducción de
+      <b class="qv" data-q="dropFactor">…</b> en <b class="qv" data-q="dropYears">…</b> años, con el <em>mismo</em> hardware supuesto.
+      Nada de eso supuso qubits mejores; vino de mejor aritmética, mejor uso del código de superficie y mejores disposiciones.
+      El lado lógico muestra la misma tendencia, más despacio: los qubits del propio algoritmo pasaron de
+      <b class="qv" data-q="logMax">…</b> (<b class="qv" data-q="logMaxWho">…</b> [<a href="#ref-20">20</a>]) a
+      <b class="qv" data-q="logMin">…</b> (<b class="qv" data-q="logMinWho">…</b> [<a href="#ref-16">16</a>]), a cambio de más puertas.
+    </p>
+    <h3><span class="num mono">3.2</span><span lang="en">Elliptic curves are a smaller target</span><span lang="es">Las curvas elípticas son un objetivo menor</span></h3>
+    <p lang="en">
+      Under identical assumptions (<span class="tex" data-tex="10^{-3}"></span> error, surface code, a one-day run),
+      <b class="qv" data-q="eccWho">…</b> [<a href="#ref-18">18</a>] need <b class="qv" data-q="eccRsa">…</b> physical qubits for RSA-2048 and
+      <b class="qv" data-q="eccEcc">…</b> for the P-256 curve: <b class="qv" data-q="eccFactor">…</b> fewer. The logical estimates for
+      256-bit curves [<a href="#ref-23">23</a>, <a href="#ref-24">24</a>] need about two thousand logical qubits, the same order as
+      RSA-2048; the comparison that matters is the one above, made on equal terms. Elliptic-curve keys are
+      what most of today's TLS handshakes, signatures and cryptocurrencies use, so in practice the first target may not be RSA.
+    </p>
+    <p lang="es">
+      Con supuestos idénticos (error de <span class="tex" data-tex="10^{-3}"></span>, código de superficie, un día de cálculo),
+      <b class="qv" data-q="eccWho">…</b> [<a href="#ref-18">18</a>] necesitan <b class="qv" data-q="eccRsa">…</b> qubits físicos para RSA-2048 y
+      <b class="qv" data-q="eccEcc">…</b> para la curva P-256: <b class="qv" data-q="eccFactor">…</b> menos. Las estimaciones lógicas para
+      curvas de 256 bits [<a href="#ref-23">23</a>, <a href="#ref-24">24</a>] necesitan unos dos mil qubits lógicos, el mismo orden
+      que RSA-2048; la comparación que cuenta es la anterior, hecha en igualdad de condiciones. Las claves de
+      curva elíptica son las que usan hoy la mayoría de los intercambios TLS, las firmas y las criptomonedas, así que en la práctica
+      el primer objetivo puede no ser RSA.
+    </p>
+    <h3><span class="num mono">3.3</span><span lang="en">The assumptions move the answer more than the algorithm</span><span lang="es">Los supuestos mueven la respuesta más que el algoritmo</span></h3>
+    <p lang="en">
+      Inside the same paper and target, lowering the physical error from <span class="tex" data-tex="10^{-3}"></span> to
+      <b class="qv" data-q="errLoRate">…</b> takes RSA-2048 from <b class="qv" data-q="errHi">…</b> to <b class="qv" data-q="errLo">…</b> physical
+      qubits, <b class="qv" data-q="errFactor">…</b> fewer [<a href="#ref-18">18</a>]. Error correction is where the qubits go: the
+      latest estimate uses about <b class="qv" data-q="ovPer">…</b> physical qubits per logical qubit (<b class="qv" data-q="ovPhys">…</b> for
+      <b class="qv" data-q="ovLogical">…</b>; an upper bound, as the paper states “less than a million”). Changing the hardware changes the
+      count even more: with a multimode quantum memory, RSA-2048 needs <b class="qv" data-q="phys:gouzien-sangouard-2021">…</b> processor qubits
+      but <b class="qv" data-q="rt:gouzien-sangouard-2021">…</b> [<a href="#ref-19">19</a>]; with cat qubits, whose bit-flip errors are
+      suppressed by design, a 256-bit curve needs <b class="qv" data-q="phys:gouzien-2023">…</b> [<a href="#ref-25">25</a>]. These numbers are
+      not points on the same trend: they answer the question for different machines. A single qubit count without its
+      assumptions is therefore not a measure of how close Q-Day is.
+    </p>
+    <p lang="es">
+      Dentro del mismo artículo y objetivo, bajar el error físico de <span class="tex" data-tex="10^{-3}"></span> a
+      <b class="qv" data-q="errLoRate">…</b> lleva RSA-2048 de <b class="qv" data-q="errHi">…</b> a <b class="qv" data-q="errLo">…</b> qubits
+      físicos, <b class="qv" data-q="errFactor">…</b> menos [<a href="#ref-18">18</a>]. La corrección de errores es donde se van los qubits:
+      la última estimación usa unos <b class="qv" data-q="ovPer">…</b> qubits físicos por cada qubit lógico (<b class="qv" data-q="ovPhys">…</b> para
+      <b class="qv" data-q="ovLogical">…</b>; una cota superior, porque el artículo dice «menos de un millón»). Cambiar el hardware cambia la
+      cifra aún más: con una memoria cuántica multimodo, RSA-2048 necesita <b class="qv" data-q="phys:gouzien-sangouard-2021">…</b> qubits de
+      procesador, pero <b class="qv" data-q="rt:gouzien-sangouard-2021">…</b> [<a href="#ref-19">19</a>]; con qubits de gato, cuyos errores
+      de inversión de bit se suprimen por diseño, una curva de 256 bits necesita <b class="qv" data-q="phys:gouzien-2023">…</b>
+      [<a href="#ref-25">25</a>]. Estas cifras no son puntos de la misma tendencia: responden a la pregunta para máquinas distintas.
+      Por eso, un número de qubits sin sus supuestos no mide lo cerca que está el Q-Day.
+    </p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="s4">
+    <h2><span class="num mono">§ 04</span><span lang="en">The distance to verified hardware</span><span lang="es">La distancia al hardware verificado</span></h2>
+    <p lang="en">
+      The latest estimate of the comparable series (§<a href="#s3">3</a>) needs <b class="qv" data-q="needed">…</b> physical qubits, with a run
+      time of <b class="qv" data-q="neededTime">…</b>, assuming a 0.1 % physical gate error, a surface code and a nearest-neighbour grid
+      [<a href="#ref-16">16</a>]. How far is today's hardware from that?
+    </p>
+    <p lang="es">
+      La última estimación de la serie comparable (§<a href="#s3">3</a>) necesita <b class="qv" data-q="needed">…</b> qubits físicos, con un tiempo
+      de <b class="qv" data-q="neededTime">…</b>, suponiendo un error de puerta físico del 0,1 %, un código de superficie y una rejilla de
+      vecinos próximos [<a href="#ref-16">16</a>]. ¿A qué distancia está de eso el hardware actual?
+    </p>
+    <p lang="en">
+      On the hardware side, the largest verified gate-based processor in our dataset is <b class="qv" data-q="largestWho">…</b>, with
+      <b class="qv" data-q="largest">…</b> physical qubits [<a href="#ref-17">17</a>]. Larger arrays of trapped atoms have been reported, but
+      they are not yet complete programmable processors, so the <a href="data.html#hardware">dataset</a> lists them
+      separately and we do not count them here.
+    </p>
+    <p lang="es">
+      En el lado del hardware, el mayor procesador de puertas verificado de nuestro dataset es <b class="qv" data-q="largestWho">…</b>, con
+      <b class="qv" data-q="largest">…</b> qubits físicos [<a href="#ref-17">17</a>]. Se han publicado matrices mayores de átomos atrapados, pero
+      todavía no son procesadores programables completos, así que el <a href="data.html#hardware">dataset</a> las lista
+      aparte y aquí no las contamos.
+    </p>
+    <figure class="wide fig" id="fig1">
+      <div class="fig-head mono"><span>FIG. 01</span><span class="fig-title"><span lang="en">THE GAP: QUBITS AVAILABLE VS QUBITS NEEDED</span><span lang="es">LA DISTANCIA: QUBITS DISPONIBLES FRENTE A NECESARIOS</span></span><span class="live">DATA</span></div>
+      <div id="fig-gap" class="chart-wrap"></div>
+      <div id="fig-gap-actions" class="controls"></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure 1.</span><span lang="es">Figura 1.</span></span>
+        <span lang="en">Physical qubits on a logarithmic axis, by year of publication. Amber: published resource estimates for
+          factoring RSA-2048. Cyan: verified gate-based processors (dots) and the largest one known in each year (line).</span>
+        <span lang="es">Qubits físicos en eje logarítmico, por año de publicación. Ámbar: estimaciones de recursos publicadas para
+          factorizar RSA-2048. Cian: procesadores de puertas verificados (puntos) y el mayor conocido cada año (línea).</span>
+        <span class="mono fig-note" id="fig-gap-note"></span>
+      </figcaption>
+      <details class="repro">
+        <summary><span lang="en">Reproduce this figure</span><span lang="es">Reproducir esta figura</span></summary>
+        <p lang="en">Drawn from <a href="data.html">public/data/estimates.json and hardware.json</a> by
+          <code>src/figures/qday.ts</code>, with the indicators of <code>src/watch/indicators.ts</code> (tested in
+          <code>tests/watch.test.ts</code>). Every point links to its source in the Data page.</p>
+        <p lang="es">Dibujada a partir de <a href="data.html">public/data/estimates.json y hardware.json</a> por
+          <code>src/figures/qday.ts</code>, con los indicadores de <code>src/watch/indicators.ts</code> (con tests en
+          <code>tests/watch.test.ts</code>). Cada punto enlaza a su fuente en la página de Datos.</p>
+      </details>
+    </figure>
+    <p lang="en">
+      Dividing one by the other gives a gap of <b class="qv" data-q="gap">…</b>, about <b class="qv" data-q="orders">…</b> orders of magnitude. Two cautions keep this
+      number honest. First, the counts are not comparable one to one: the estimates assume qubits with 0.1 % gate error
+      arranged for error correction, while today's processors have different error rates and connectivity. Second, in our
+      data the estimates have dropped by more orders of magnitude than processors have grown, so the gap closes from both
+      sides. We do not extrapolate either curve to a date: with so few points that would be speculation. The comparison
+      also hides the most important variable, errors, which is the subject of §<a href="#appA4">A.4</a>. The same indicators are
+      tracked, and updated, in <a href="watch.html">Q-Day Watch</a>.
+    </p>
+    <p lang="es">
+      Dividiendo una cifra entre la otra sale una distancia de <b class="qv" data-q="gap">…</b>, unos <b class="qv" data-q="orders">…</b> órdenes de magnitud. Dos
+      advertencias mantienen honesto este número. Primera: las cifras no son comparables una a una; las estimaciones suponen
+      qubits con un 0,1 % de error de puerta organizados para corregir errores, mientras que los procesadores actuales tienen
+      tasas de error y conectividad distintas. Segunda: en nuestros datos, las estimaciones han bajado más órdenes de magnitud
+      de los que han crecido los procesadores, así que la distancia se cierra por los dos lados. No extrapolamos ninguna de
+      las dos curvas hasta una fecha: con tan pocos puntos sería especular. La comparación, además, oculta la variable más
+      importante, los errores, que es el tema del §<a href="#appA4">A.4</a>. Los mismos indicadores se siguen, y se actualizan, en
+      <a href="watch.html">Q-Day Watch</a>.
+    </p>
+      <h3><span class="num mono">4.1</span><span lang="en">The gap in errors</span><span lang="es">La distancia en errores</span></h3>
+    <p lang="en">
+      The estimates above are only valid for qubits whose gates fail at most about 0.1 % of the time. So the second half of
+      the comparison is the two-qubit gate error, the dominant one in today's devices. We record it only when the source
+      abstract states it: <b class="qv" data-q="errN">…</b> of the processors in our dataset do. Of those, <b class="qv" data-q="errBelow">…</b> reports an average
+      below 0.1 %: <b class="qv" data-q="errBest">…</b>. The others sit between about 0.15 % and 0.4 %.
+    </p>
+    <p lang="es">
+      Las estimaciones anteriores solo valen para qubits cuyas puertas fallan, como mucho, un 0,1 % de las veces. Así que la
+      segunda mitad de la comparación es el error de las puertas de dos qubits, el dominante en los dispositivos actuales.
+      Solo lo anotamos cuando el resumen de la fuente lo declara: lo hacen <b class="qv" data-q="errN">…</b> de los procesadores de nuestro
+      dataset. De ellos, <b class="qv" data-q="errBelow">…</b> declara una media por debajo del 0,1 %: <b class="qv" data-q="errBest">…</b>. Los demás quedan entre
+      un 0,15 % y un 0,4 % aproximadamente.
+    </p>
+    <figure class="wide fig" id="fig1b">
+      <div class="fig-head mono"><span>FIG. 01b</span><span class="fig-title"><span lang="en">THE GAP IN ERRORS</span><span lang="es">LA DISTANCIA EN ERRORES</span></span><span class="live">DATA</span></div>
+      <div id="fig-err" class="chart-wrap"></div>
+      <div id="fig-err-table" class="table-wrap fig-table mono"></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure 1b.</span><span lang="es">Figura 1b.</span></span>
+        <span lang="en">Average two-qubit gate error as stated in each source abstract (logarithmic axis), against the 0.1 %
+          uniform gate error assumed by the two most recent RSA-2048 estimates. Processors whose abstract gives no value are
+          listed but not plotted.</span>
+        <span lang="es">Error medio de puerta de dos qubits tal como lo declara el resumen de cada fuente (eje logarítmico),
+          frente al 0,1 % de error uniforme que suponen las dos estimaciones más recientes para RSA-2048. Los procesadores
+          cuyo resumen no da el valor aparecen en la tabla pero no en el gráfico.</span>
+      </figcaption>
+    </figure>
+    <p lang="en">
+      Read together, Figures 1 and 1b say something a single number hides: the systems with the most qubits are not the
+      ones that report the lowest errors, and the one processor below 0.1 % has about a hundred qubits, not a million. An
+      average below the threshold is also not enough on its own: the estimates assume <em>every</em> gate, measurement and
+      idle step at that level, across the whole machine. Errors and scale have to be reached <em>at the same time</em>.
+    </p>
+    <p lang="es">
+      Leídas juntas, las figuras 1 y 1b dicen algo que un solo número oculta: los sistemas con más qubits no son los que
+      declaran menos error, y el único procesador por debajo del 0,1 % tiene unos cien qubits, no un millón. Una media por
+      debajo del umbral tampoco basta por sí sola: las estimaciones suponen <em>todas</em> las puertas, medidas y pasos de
+      espera a ese nivel, en toda la máquina. Errores y escala hay que alcanzarlos <em>a la vez</em>.
+    </p>
+  </section>
+  <!-- ============================================================ -->
+  <section id="s5">
+    <h2><span class="num mono">§ 05</span><span lang="en">From a distance to a deadline</span><span lang="es">De una distancia a un plazo</span></h2>
+    <p lang="en">
+      §<a href="#s4">4</a> and §<a href="#appA4">A.4</a> say that Q-Day is not close in qubits and is held back by errors. Neither
+      gives a date, and for a defender that is not needed. Mosca's inequality [<a href="#ref-3">3</a>] compares three
+      durations, in years from today: <span class="tex" data-tex="x"></span>, how long the data must stay secret;
+      <span class="tex" data-tex="y"></span>, how long the migration to post-quantum cryptography takes; and
+      <span class="tex" data-tex="z"></span>, the time until a cryptographically relevant quantum computer exists.
+    </p>
+    <p lang="es">
+      El §<a href="#s4">4</a> y el §<a href="#appA4">A.4</a> dicen que el Q-Day no está cerca en qubits y que lo frenan los
+      errores. Ninguno da una fecha, y para quien defiende un sistema no hace falta. La desigualdad de Mosca
+      [<a href="#ref-3">3</a>] compara tres duraciones, en años desde hoy: <span class="tex" data-tex="x"></span>, cuánto
+      tiempo deben seguir siendo secretos los datos; <span class="tex" data-tex="y"></span>, cuánto tarda la migración a
+      criptografía post-cuántica; y <span class="tex" data-tex="z"></span>, el tiempo hasta que exista un ordenador cuántico
+      capaz de romper la criptografía actual.
+    </p>
+    <div class="tex display" data-tex="x + y > z \;\Longrightarrow\; \text{data encrypted today is exposed for } x + y - z \text{ years.} \tag{6}"></div>
+    <p lang="en">
+      The useful property is that the decision depends on <span class="tex" data-tex="z"></span> only through a
+      comparison: an organisation that must protect records for ten years and needs five to migrate is already late if
+      Q-Day comes within fifteen, whatever the exact year. Because <span class="tex" data-tex="z"></span> is uncertain and,
+      as Figure 1 shows, the estimates keep falling, the prudent reading is to start the migration now, using the standards
+      that already exist [<a href="#ref-4">4</a>] (the <a href="data.html#pqc">Data page</a> lists them with their status).
+      The <a href="lab.html#ch-2">calculator in the 3D lab</a> lets you choose <span class="tex" data-tex="x, y, z"></span> and
+      see the exposed window.
+    </p>
+    <p lang="es">
+      La propiedad útil es que la decisión depende de <span class="tex" data-tex="z"></span> solo a través de una comparación:
+      una organización que debe proteger registros durante diez años y necesita cinco para migrar ya llega tarde si el Q-Day
+      llega en menos de quince, sea cual sea el año exacto. Como <span class="tex" data-tex="z"></span> es incierto y, como
+      muestra la figura 1, las estimaciones siguen bajando, la lectura prudente es empezar a migrar ya, con los estándares
+      que existen [<a href="#ref-4">4</a>] (la <a href="data.html#pqc">página de Datos</a> los lista con su estado). La
+      <a href="lab.html#ch-2">calculadora del laboratorio 3D</a> permite elegir <span class="tex" data-tex="x, y, z"></span> y ver
+      la ventana expuesta.
+    </p>
+    <p class="note" lang="en"><strong>Note.</strong> The values 10, 5 and 15 are an illustration of how the inequality
+      works, not a recommendation or an estimate for any organisation.</p>
+    <p class="note" lang="es"><strong>Nota.</strong> Los valores 10, 5 y 15 ilustran cómo funciona la desigualdad; no son
+      una recomendación ni una estimación para ninguna organización.</p>
+  </section>
+  <!-- ============================================================ -->
+  <section id="s6">
+    <h2><span class="num mono">§ 06</span><span lang="en">Discussion and limitations</span><span lang="es">Discusión y limitaciones</span></h2>
+    <p lang="en">
+      <strong>Answer.</strong> Read with their assumptions, the estimates say three things. On the hardware the literature
+      assumes (0.1 % error, surface code), the cost of breaking RSA-2048 has fallen <b class="qv" data-q="dropFactor">…</b> since
+      <b class="qv" data-q="dropFirstYear">…</b> and stands at <b class="qv" data-q="needed">…</b> physical qubits; a 256-bit elliptic curve needs fewer under the same
+      assumptions; and the assumed error rate moves the answer by an order of magnitude or more. Against the processors we
+      could verify, the distance is about <b class="qv" data-q="orders">…</b> orders of magnitude in qubits (<b class="qv" data-q="gap">…</b>), and it is not only a
+      matter of size: the estimates hold only for qubits good enough to be error-corrected, and Appendix <a href="#appA">A</a>
+      shows why errors cap what uncorrected qubits can do. The target keeps moving down, so the migration deadline of
+      §<a href="#s5">5</a> should be met without waiting for a date.
+    </p>
+    <p lang="es">
+      <strong>Respuesta.</strong> Leídas con sus supuestos, las estimaciones dicen tres cosas. Con el hardware que supone la
+      literatura (error del 0,1 %, código de superficie), el coste de romper RSA-2048 ha bajado <b class="qv" data-q="dropFactor">…</b> desde
+      <b class="qv" data-q="dropFirstYear">…</b> y está en <b class="qv" data-q="needed">…</b> qubits físicos; una curva elíptica de 256 bits necesita menos con los mismos
+      supuestos; y la tasa de error supuesta cambia la respuesta en un orden de magnitud o más. Frente a los procesadores que
+      hemos podido verificar, la distancia es de unos <b class="qv" data-q="orders">…</b> órdenes de magnitud en qubits (<b class="qv" data-q="gap">…</b>), y no es solo
+      cuestión de tamaño: las estimaciones solo valen para qubits lo bastante buenos para corregir sus errores, y el apéndice
+      <a href="#appA">A</a> muestra por qué los errores limitan lo que pueden hacer los qubits sin corregir. El objetivo sigue
+      bajando, así que el plazo de migración del §<a href="#s5">5</a> debería cumplirse sin esperar a una fecha.
+    </p>
+    <p lang="en"><strong>Limitations.</strong></p>
+    <p lang="es"><strong>Limitaciones.</strong></p>
+    <ul lang="en">
+      <li>The noise model is simple and uncalibrated (§A.2), and the circuits are tiny: they show a mechanism, not a
+        threshold for real hardware.</li>
+      <li>Qubit counts of processors and estimates are not directly comparable (different error rates, connectivity and
+        architectures).</li>
+      <li>Coverage is not exhaustive: the dataset holds the estimates we could verify. One known paper is still pending
+        and others may be missing; additions are welcome.</li>
+      <li>The datasets are small: ten processors and fifteen estimates (RSA-2048 and 256-bit elliptic curves), of which four form
+        the comparable series used here. Every value has been checked against its source, and the date and location of each
+        check are listed in the <a href="data.html#method">Data page</a>.</li>
+      <li>We give no forecast of a date for Q-Day on purpose.</li>
+    </ul>
+    <ul lang="es">
+      <li>El modelo de ruido es sencillo y no está calibrado (§A.2), y los circuitos son diminutos: muestran un mecanismo, no
+        un umbral para hardware real.</li>
+      <li>Los qubits de los procesadores y los de las estimaciones no son directamente comparables (distintas tasas de error,
+        conectividad y arquitecturas).</li>
+      <li>La cobertura no es exhaustiva: el dataset reúne las estimaciones que hemos podido verificar. Un artículo conocido
+        sigue pendiente y puede faltar alguno más; se agradecen las aportaciones.</li>
+      <li>Los datasets son pequeños: diez procesadores y quince estimaciones (RSA-2048 y curvas elípticas de 256 bits), de las que
+        cuatro forman la serie comparable que se usa aquí. Cada valor se ha comprobado con su fuente, y la fecha y el lugar de cada
+        comprobación aparecen en la <a href="data.html#method">página de Datos</a>.</li>
+      <li>A propósito, no damos ninguna predicción de fecha para el Q-Day.</li>
+    </ul>
+    <p lang="en">
+      <strong>Next.</strong> Checking the pending paper and asking the authors of each estimate to review their rows;
+      extending the targets (RSA-3072, 384-bit curves); completing the error column of the hardware dataset from full texts;
+      and following demonstrations of logical qubits, the step that connects the hardware with the estimates.
+    </p>
+    <p lang="es">
+      <strong>Siguiente paso.</strong> Comprobar el artículo pendiente y pedir a los autores de cada estimación que revisen
+      sus filas; ampliar los objetivos (RSA-3072, curvas de 384 bits); completar la columna de errores del dataset de hardware
+      con los textos completos; y seguir las demostraciones de qubits lógicos, el paso que conecta el hardware con las
+      estimaciones.
+    </p>
+  </section>
+  <!-- ============================================================ -->
+  <section id="s7">
+    <h2><span class="num mono">§ 07</span><span lang="en">Data, code and validation</span><span lang="es">Datos, código y validación</span></h2>
+    <p lang="en">
+      The simulator has no third-party simulation code. It is checked by automated unit tests
+      (<code>tests/</code>, 60 in total, run with <code>npm test</code>), including:
+    </p>
+    <p lang="es">
+      El simulador no usa código de simulación de terceros. Lo comprueban tests unitarios automáticos
+      (<code>tests/</code>, 60 en total, se ejecutan con <code>npm test</code>), entre ellos:
+    </p>
+    <ul lang="en">
+      <li>every gate is unitary; Kraus sets satisfy Eq. (2);</li>
+      <li>Bell and GHZ states (3 and 5 qubits) have the exact expected amplitudes;</li>
+      <li>the state stays normalised over 500 random circuits, and the noiseless density matrix reproduces the state
+        vector over 100 random circuits (<span class="tex" data-tex="F = 1"></span>);</li>
+      <li>noisy evolution keeps <span class="tex" data-tex="\operatorname{Tr}\rho = 1"></span> and
+        <span class="tex" data-tex="\rho = \rho^\dagger"></span>;</li>
+      <li>Grover finds the marked item with probability 1 (2 qubits) and
+        <span class="tex" data-tex="\sin^2 5\theta \approx 0.945"></span>, <span class="tex" data-tex="\sin\theta = 1/\sqrt 8"></span> (3 qubits, 2 iterations);</li>
+      <li>the 7-T CCZ decomposition equals <span class="tex" data-tex="\operatorname{diag}(1,\dots,1,-1)"></span>;
+        permalinks and OpenQASM export round-trip;</li>
+      <li>the noisy Grover curve of Figure 6 reproduces <span class="tex" data-tex="\sin^2((2k+1)\theta)"></span> at <span class="tex" data-tex="p = 0"></span> and loses its margin at <span class="tex" data-tex="p^*"></span>;</li>
+      <li>the Q-Day indicators of Figure 1, the figures of §3 and the Mosca window of §5 are computed by tested functions from
+        the dataset, not typed by hand; a test also keeps non-comparable estimates out of the comparable series.</li>
+    </ul>
+    <ul lang="es">
+      <li>todas las puertas son unitarias y los conjuntos de Kraus cumplen la ec. (2);</li>
+      <li>los estados de Bell y GHZ (3 y 5 qubits) tienen exactamente las amplitudes esperadas;</li>
+      <li>el estado sigue normalizado en 500 circuitos aleatorios, y la matriz de densidad sin ruido reproduce el vector de
+        estado en 100 circuitos aleatorios (<span class="tex" data-tex="F = 1"></span>);</li>
+      <li>la evolución con ruido mantiene <span class="tex" data-tex="\operatorname{Tr}\rho = 1"></span> y
+        <span class="tex" data-tex="\rho = \rho^\dagger"></span>;</li>
+      <li>Grover encuentra el elemento marcado con probabilidad 1 (2 qubits) y
+        <span class="tex" data-tex="\sin^2 5\theta \approx 0{,}945"></span>, <span class="tex" data-tex="\sin\theta = 1/\sqrt 8"></span> (3 qubits, 2 iteraciones);</li>
+      <li>la descomposición CCZ con 7 puertas T es igual a <span class="tex" data-tex="\operatorname{diag}(1,\dots,1,-1)"></span>;
+        los enlaces permanentes y la exportación a OpenQASM se recuperan sin pérdidas;</li>
+      <li>la curva de Grover con ruido de la figura 6 reproduce <span class="tex" data-tex="\sin^2((2k+1)\theta)"></span> con <span class="tex" data-tex="p = 0"></span> y pierde la ventaja en <span class="tex" data-tex="p^*"></span>;</li>
+      <li>los indicadores del Q-Day de la figura 1, las cifras del §3 y la ventana de Mosca del §5 los calculan funciones con
+        tests a partir del dataset, no se escriben a mano; otro test impide que entren estimaciones no comparables en la serie comparable.</li>
+    </ul>
+    <p lang="en"><strong>Cross-validation with Qiskit.</strong> An independent simulator checks ours:
+      <code>validation/qiskit_reference.py</code> runs 45 seeded circuits (every gate, 1 to 5 qubits, without noise and
+      with depolarizing and amplitude-damping noise built from Qiskit Aer's own channels) and stores the exact density
+      matrices; <code>tests/qiskit.test.ts</code> runs the same circuits here and requires every entry to agree. The
+      largest difference is <span class="tex" data-tex="2.7\times10^{-15}"></span> (machine precision) with Qiskit 2.6.2;
+      the test does catch real mistakes: a 1&nbsp;% change in <span class="tex" data-tex="p"></span> already moves an entry by
+      <span class="tex" data-tex="2\times10^{-3}"></span>. Continuous integration regenerates the reference with the latest
+      Qiskit on every change to the simulator and once a week.</p>
+    <p lang="es"><strong>Validación cruzada con Qiskit.</strong> Un simulador independiente comprueba el nuestro:
+      <code>validation/qiskit_reference.py</code> ejecuta 45 circuitos con semilla fija (todas las puertas, de 1 a 5 qubits,
+      sin ruido y con ruido despolarizante y de amortiguamiento construido con los canales propios de Qiskit Aer) y guarda
+      las matrices de densidad exactas; <code>tests/qiskit.test.ts</code> ejecuta aquí los mismos circuitos y exige que
+      coincidan todas las entradas. La mayor diferencia es <span class="tex" data-tex="2{,}7\times10^{-15}"></span>
+      (precisión de máquina) con Qiskit 2.6.2; y el test sí detecta errores reales: cambiar <span class="tex" data-tex="p"></span>
+      un 1&nbsp;% ya mueve una entrada en <span class="tex" data-tex="2\times10^{-3}"></span>. La integración continua regenera
+      la referencia con la última versión de Qiskit en cada cambio del simulador y una vez por semana.</p>
+  </section>
+  <!-- ============================================================ -->
+  <section id="s8">
+    <h2><span class="num mono">§ 08</span><span lang="en">Roadmap</span><span lang="es">Hoja de ruta</span></h2>
+    <div class="table-wrap">
+      <table class="roadmap">
+        <thead>
+          <tr>
+            <th scope="col"><span lang="en">Section</span><span lang="es">Sección</span></th>
+            <th scope="col"><span lang="en">Status</span><span lang="es">Estado</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="#appA"><span lang="en">Simulator, noise model, Bloch spheres, permalinks, OpenQASM export</span><span lang="es">Simulador, modelo de ruido, esferas de Bloch, enlaces permanentes, exportación OpenQASM</span></a></td><td class="ok">v0.1</td></tr>
+          <tr><td><a href="data.html#hardware"><span lang="en">Hardware technologies and sourced parameters</span><span lang="es">Tecnologías de hardware y parámetros con fuente</span></a></td><td class="ok">v0.2</td></tr>
+          <tr><td><a href="data.html#hardware"><span lang="en">Open dataset: quantum hardware tracker</span><span lang="es">Dataset abierto: seguimiento de hardware cuántico</span></a></td><td class="ok">v0.2</td></tr>
+          <tr><td><a href="data.html#rsa"><span lang="en">Resource estimates for breaking RSA-2048</span><span lang="es">Estimaciones de recursos para romper RSA-2048</span></a></td><td class="ok">v0.2</td></tr>
+          <tr><td><a href="#s2"><span lang="en">Estimates dataset: RSA-2048 and 256-bit curves, assumptions, checked locations, method</span><span lang="es">Dataset de estimaciones: RSA-2048 y curvas de 256 bits, supuestos, lugar comprobado, método</span></a></td><td class="ok">v0.3</td></tr>
+          <tr><td><span lang="en">Review of each row by the authors of the estimate; RSA-3072 and 384-bit curves</span><span lang="es">Revisión de cada fila por los autores de la estimación; RSA-3072 y curvas de 384 bits</span></td><td class="todo"><span lang="en">planned</span><span lang="es">previsto</span></td></tr>
+          <tr><td><a href="data.html#pqc"><span lang="en">Post-quantum cryptography: NIST standards</span><span lang="es">Criptografía post-cuántica: estándares del NIST</span></a></td><td class="ok">v0.2</td></tr>
+          <tr><td><a href="timeline.html"><span lang="en">Key researchers timeline</span><span lang="es">Línea del tiempo de investigadores clave</span></a></td><td class="ok">v0.2</td></tr>
+          <tr><td><a href="experiments.html#grover"><span lang="en">Experiment A: Grover under noise</span><span lang="es">Experimento A: Grover con ruido</span></a></td><td class="ok">v0.2</td></tr>
+          <tr><td><a href="experiments.html#bb84"><span lang="en">Experiment B: BB84 with an eavesdropper</span><span lang="es">Experimento B: BB84 con espía</span></a></td><td class="ok">v0.2</td></tr>
+          <tr><td><a href="experiments.html#bench"><span lang="en">Experiment C: simulator, CPU vs GPU (WebGPU)</span><span lang="es">Experimento C: simulador, CPU frente a GPU (WebGPU)</span></a></td><td class="ok">v0.2</td></tr>
+          <tr><td><a href="watch.html"><span lang="en">Q-Day Watch: indicators and monthly bulletin (RSS)</span><span lang="es">Q-Day Watch: indicadores y boletín mensual (RSS)</span></a></td><td class="ok">v0.2</td></tr>
+          <tr><td><a href="lab.html#ch-2"><span lang="en">Mosca inequality calculator</span><span lang="es">Calculadora de la desigualdad de Mosca</span></a></td><td class="ok">v0.2</td></tr>
+          <tr><td><a href="lab.html"><span lang="en">3D lab: interactive cryostat, component inspector, guided tour</span><span lang="es">Laboratorio 3D: criostato interactivo, inspector de componentes, visita guiada</span></a></td><td class="ok">v0.2</td></tr>
+          <tr><td><a href="literature.html"><span lang="en">Literature panel (arXiv, updated daily)</span><span lang="es">Panel de literatura (arXiv, actualización diaria)</span></a></td><td class="part">v0.2<small><span lang="en">seed list; daily update starts once the site is published</span><span lang="es">lista inicial; la actualización diaria empieza al publicar el sitio</span></small></td></tr>
+          <tr><td><a href="forum.html"><span lang="en">Forum for discussion</span><span lang="es">Foro de debate</span></a></td><td class="ok">v0.2<small><span lang="en">live on Supabase; sign-in by email link</span><span lang="es">activo en Supabase; acceso con enlace por email</span></small></td></tr>
+          <tr><td><a href="#s7"><span lang="en">Cross-validation with Qiskit (CI)</span><span lang="es">Validación cruzada con Qiskit (CI)</span></a></td><td class="ok">v0.2</td></tr>
+          <tr><td><span lang="en">Open lab notebook</span><span lang="es">Cuaderno de laboratorio abierto</span></td><td class="todo"><span lang="en">planned</span><span lang="es">previsto</span></td></tr>
+          <tr><td><span lang="en">Publication: GitHub Pages, CITATION.cff, Zenodo DOI</span><span lang="es">Publicación: GitHub Pages, CITATION.cff, DOI de Zenodo</span></td><td class="todo"><span lang="en">planned</span><span lang="es">previsto</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <!-- ============================================================ -->
+  <section id="appA" class="appendix">
+    <h2><span class="num mono">A</span><span lang="en">Appendix A · Why errors set the pace: an exact noisy simulator</span><span lang="es">Apéndice A · Por qué los errores marcan el ritmo: un simulador exacto con ruido</span></h2>
+
+    <p lang="en">
+      §<a href="#s4">4</a> measures the distance in qubits. To see <em>why</em> qubit count alone is not the whole story, we
+      need to watch noise act on a real algorithm, step by step. Hardware access is not open, so we use an exact classical
+      simulation of small circuits, written from scratch so that every line can be inspected.
+    </p>
+    <p lang="es">
+      El §<a href="#s4">4</a> mide la distancia en qubits. Para ver <em>por qué</em> el número de qubits no lo explica todo,
+      hay que observar cómo actúa el ruido sobre un algoritmo real, paso a paso. El acceso a hardware no es abierto, así que
+      usamos una simulación clásica exacta de circuitos pequeños, escrita desde cero para que cada línea se pueda revisar.
+    </p>
+
+    <h3><span class="num mono">A.1</span><span lang="en">Model</span><span lang="es">Modelo</span></h3>
+    <p lang="en">
+      A pure state of <span class="tex" data-tex="n"></span> qubits is a unit vector in
+      <span class="tex" data-tex="\mathbb{C}^{2^n}"></span> [<a href="#ref-6">6</a>]:
+    </p>
+    <p lang="es">
+      Un estado puro de <span class="tex" data-tex="n"></span> qubits es un vector unitario de
+      <span class="tex" data-tex="\mathbb{C}^{2^n}"></span> [<a href="#ref-6">6</a>]:
+    </p>
+    <div class="tex display" data-tex="|\psi\rangle = \sum_{x\in\{0,1\}^n} \alpha_x\,|x\rangle,\qquad \sum_x |\alpha_x|^2 = 1,\qquad P(x) = |\alpha_x|^2. \tag{1}"></div>
+    <p lang="en">
+      Noise turns pure states into statistical mixtures, which a state vector cannot describe. The simulator therefore
+      evolves the density matrix <span class="tex" data-tex="\rho"></span>. A gate <span class="tex" data-tex="U"></span>
+      acts as <span class="tex" data-tex="\rho \mapsto U\rho U^\dagger"></span>, and a noise channel is written in Kraus
+      form:
+    </p>
+    <p lang="es">
+      El ruido convierte los estados puros en mezclas estadísticas, que un vector de estado no puede describir. Por eso el
+      simulador hace evolucionar la matriz de densidad <span class="tex" data-tex="\rho"></span>. Una puerta
+      <span class="tex" data-tex="U"></span> actúa como <span class="tex" data-tex="\rho \mapsto U\rho U^\dagger"></span>,
+      y un canal de ruido se escribe en forma de Kraus (<i>Kraus operators</i>):
+    </p>
+    <div class="tex display" data-tex="\mathcal{E}(\rho) = \sum_k K_k\,\rho\,K_k^\dagger,\qquad \sum_k K_k^\dagger K_k = I. \tag{2}"></div>
+
+    <h3><span class="num mono">A.2</span><span lang="en">Noise model</span><span lang="es">Modelo de ruido</span></h3>
+    <p lang="en">
+      After every gate, each qubit the gate acts on goes through two single-qubit channels [<a href="#ref-6">6</a>,
+      §8.3]: depolarizing noise with probability <span class="tex" data-tex="p"></span>, which replaces the qubit with the
+      maximally mixed state, and amplitude damping with probability <span class="tex" data-tex="\gamma"></span>, which
+      models energy relaxation from <span class="tex" data-tex="|1\rangle"></span> to <span class="tex" data-tex="|0\rangle"></span>:
+    </p>
+    <p lang="es">
+      Después de cada puerta, cada qubit sobre el que actúa pasa por dos canales de un qubit [<a href="#ref-6">6</a>,
+      §8.3]: ruido despolarizante con probabilidad <span class="tex" data-tex="p"></span>, que sustituye el qubit por el
+      estado máximamente mezclado, y amortiguamiento de amplitud con probabilidad <span class="tex" data-tex="\gamma"></span>,
+      que modela la relajación de energía de <span class="tex" data-tex="|1\rangle"></span> a
+      <span class="tex" data-tex="|0\rangle"></span>:
+    </p>
+    <div class="tex display" data-tex="\mathcal{E}_{\text{dep}}(\rho) = (1-p)\,\rho + p\,\tfrac{I}{2},\qquad K_0^{\text{AD}} = \begin{pmatrix}1&0\\0&\sqrt{1-\gamma}\end{pmatrix},\; K_1^{\text{AD}} = \begin{pmatrix}0&\sqrt{\gamma}\\0&0\end{pmatrix}. \tag{3}"></div>
+    <p class="note" lang="en">
+      <strong>Limitations.</strong> This is a deliberately simple, uncalibrated model: idle qubits do not decohere,
+      two-qubit gates receive the same <span class="tex" data-tex="p"></span> per qubit as single-qubit gates, and readout
+      is perfect. The values of <span class="tex" data-tex="p"></span> and <span class="tex" data-tex="\gamma"></span> are
+      <em>not</em> the error rates of any real device: they are a dial for exploring the mechanism, and §<a href="#s6">6</a> discusses what this means for real hardware.
+    </p>
+    <p class="note" lang="es">
+      <strong>Limitaciones.</strong> Es un modelo sencillo a propósito y sin calibrar: los qubits inactivos no pierden
+      coherencia, las puertas de dos qubits reciben la misma <span class="tex" data-tex="p"></span> por qubit que las de uno,
+      y la lectura es perfecta. Los valores de <span class="tex" data-tex="p"></span> y <span class="tex" data-tex="\gamma"></span>
+      <em>no</em> son las tasas de error de ningún dispositivo real: son un mando para explorar el mecanismo, y el
+      §<a href="#s6">6</a> discute qué significa esto para el hardware real.
+    </p>
+    <p lang="en">
+      We report the fidelity with the ideal output <span class="tex" data-tex="|\psi\rangle"></span>, the purity, and the
+      state of each individual qubit, obtained by tracing out the others and drawn on the Bloch sphere
+      [<a href="#ref-7">7</a>]:
+    </p>
+    <p lang="es">
+      Mostramos la fidelidad respecto a la salida ideal <span class="tex" data-tex="|\psi\rangle"></span>, la pureza y el
+      estado de cada qubit por separado, obtenido mediante la traza parcial (<i>partial trace</i>) sobre los demás y
+      dibujado en la esfera de Bloch [<a href="#ref-7">7</a>]:
+    </p>
+    <div class="tex display" data-tex="F = \langle\psi|\rho|\psi\rangle,\qquad \gamma_\rho = \operatorname{Tr}\rho^2,\qquad \rho_q = \operatorname{Tr}_{\bar q}\,\rho = \tfrac{1}{2}\left(I + \vec r\cdot\vec\sigma\right),\qquad S(\rho_q) = -\sum_{\pm}\lambda_\pm\log_2\lambda_\pm,\; \lambda_\pm = \tfrac{1\pm|\vec r|}{2}. \tag{4}"></div>
+    <p lang="en">
+      A Bloch vector shorter than 1 means the qubit is in a mixed state. In a noiseless circuit this can only happen
+      because the qubit is entangled with the others, in which case <span class="tex" data-tex="S(\rho_q)"></span> is its
+      entanglement entropy. With noise, both effects mix.
+    </p>
+    <p lang="es">
+      Un vector de Bloch de longitud menor que 1 indica que el qubit está en un estado mezcla. En un circuito sin ruido eso
+      solo puede ocurrir porque el qubit está entrelazado con los demás, y entonces <span class="tex" data-tex="S(\rho_q)"></span>
+      es su entropía de entrelazamiento (<i>entanglement entropy</i>). Con ruido, ambos efectos se mezclan.
+    </p>
+
+    <h3><span class="num mono">A.3</span><span lang="en">Interactive circuit laboratory</span><span lang="es">Laboratorio interactivo de circuitos</span></h3>
+    <p lang="en">
+      Figures 2–4 are live. The examples are a Bell pair, GHZ states [<a href="#ref-8">8</a>], Deutsch–Jozsa with a
+      balanced oracle [<a href="#ref-9">9</a>] and Grover's search [<a href="#ref-10">10</a>] on two and three qubits. The
+      three-qubit oracle and diffusion use the standard decomposition of the controlled-controlled-Z gate into CNOT, T and
+      T† gates [<a href="#ref-11">11</a>]. Every circuit is encoded in the page address, so a link reproduces it exactly,
+      and it can be exported to OpenQASM 3 [<a href="#ref-12">12</a>] to check it with other tools.
+    </p>
+    <p lang="es">
+      Las figuras 2–4 están vivas. Los ejemplos son un par de Bell, estados GHZ [<a href="#ref-8">8</a>], Deutsch–Jozsa con
+      un oráculo equilibrado [<a href="#ref-9">9</a>] y la búsqueda de Grover [<a href="#ref-10">10</a>] con dos y tres
+      qubits. El oráculo y la difusión de tres qubits usan la descomposición estándar de la puerta Z doblemente controlada
+      en puertas CNOT, T y T† [<a href="#ref-11">11</a>]. Cada circuito queda codificado en la dirección de la página, así
+      que un enlace lo reproduce exactamente, y se puede exportar a OpenQASM 3 [<a href="#ref-12">12</a>] para comprobarlo
+      con otras herramientas.
+    </p>
+
+    <figure class="wide fig" id="fig2">
+      <div class="fig-head mono"><span>FIG. 02</span><span class="fig-title"><span lang="en">CIRCUIT EDITOR</span><span lang="es">EDITOR DE CIRCUITOS</span></span><span class="live">LIVE</span></div>
+      <div id="sim-controls" class="controls"></div>
+      <div id="sim-circuit" class="circuit-wrap" tabindex="-1"></div>
+      <div id="sim-noise" class="controls"></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure 2.</span><span lang="es">Figura 2.</span></span>
+        <span lang="en">Circuit editor. Qubit q0 is the leftmost symbol of every ket. All qubits are measured at the end
+          in the computational basis. In noisy mode, Eq. (3) is applied after every gate.</span>
+        <span lang="es">Editor de circuitos. El qubit q0 es el símbolo de más a la izquierda en cada ket. Todos los qubits
+          se miden al final en la base computacional. En modo con ruido se aplica la ec. (3) después de cada puerta.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="wide fig" id="fig3">
+      <div class="fig-head mono"><span>FIG. 03</span><span class="fig-title"><span lang="en">OUTPUT DISTRIBUTION</span><span lang="es">DISTRIBUCIÓN DE SALIDA</span></span><span class="live">LIVE</span></div>
+      <div id="sim-metrics"></div>
+      <div id="sim-probs" class="chart-wrap"></div>
+      <div id="sim-actions" class="controls"></div>
+      <div id="sim-table"></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure 3.</span><span lang="es">Figura 3.</span></span>
+        <span lang="en">Output distribution of the circuit in Figure 2: ideal (outline), with noise (filled) and,
+          after pressing “Measure”, the frequencies from simulated shots drawn with a seeded generator.</span>
+        <span lang="es">Distribución de salida del circuito de la figura 2: ideal (contorno), con ruido (relleno) y,
+          tras pulsar «Medir», las frecuencias de disparos simulados con un generador con semilla.</span>
+      </figcaption>
+      <details class="repro">
+        <summary><span lang="en">Reproduce this figure</span><span lang="es">Reproducir esta figura</span></summary>
+        <p lang="en">Computed in your browser by <code>src/sim/circuit.ts</code> (<code>runIdeal</code>,
+          <code>runNoisy</code>, <code>sample</code> with the <code>mulberry32</code> generator). The page address is a
+          permalink to the exact circuit; “Download data (CSV)” saves the plotted values.</p>
+        <p lang="es">Calculada en tu navegador por <code>src/sim/circuit.ts</code> (<code>runIdeal</code>,
+          <code>runNoisy</code>, <code>sample</code> con el generador <code>mulberry32</code>). La dirección de la página
+          es un enlace permanente al circuito exacto; «Descargar datos (CSV)» guarda los valores representados.</p>
+        <pre id="sim-qasm" class="code" aria-label="OpenQASM 3"></pre>
+      </details>
+    </figure>
+
+    <figure class="wide fig" id="fig4">
+      <div class="fig-head mono"><span>FIG. 04</span><span class="fig-title"><span lang="en">REDUCED STATES · BLOCH SPHERES</span><span lang="es">ESTADOS REDUCIDOS · ESFERAS DE BLOCH</span></span><span class="live">LIVE</span></div>
+      <div id="sim-bloch" class="bloch-row"></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure 4.</span><span lang="es">Figura 4.</span></span>
+        <span lang="en">Reduced state of each qubit on the Bloch sphere, with the length of its Bloch vector and its von
+          Neumann entropy, Eq. (4). In a Bell or GHZ state every vector sits at the centre: each qubit on its own is
+          maximally mixed, even though the whole register is pure.</span>
+        <span lang="es">Estado reducido de cada qubit en la esfera de Bloch, con la longitud de su vector de Bloch y su
+          entropía de von Neumann, ec. (4). En un estado de Bell o GHZ todos los vectores quedan en el centro: cada qubit
+          por separado está máximamente mezclado, aunque el registro completo sea puro.</span>
+      </figcaption>
+    </figure>
+    <h3 id="appA4"><span class="num mono">A.4</span><span lang="en">Fidelity under noise</span><span lang="es">Fidelidad con ruido</span></h3>
+    <p lang="en">
+      Figure 5 sweeps each channel separately from 0 to 0.2 for the circuit currently loaded in Figure 2, and marks the
+      values chosen with the sliders. Deeper circuits suffer more: the three-qubit Grover circuit has many more gates
+      than the Bell circuit, so its success probability falls much faster for the same per-gate error. This is the
+      mechanism behind §<a href="#s3">3.3</a>: the useful depth of a circuit is limited by the
+      error per gate, which is why error correction is unavoidable for Shor's algorithm at cryptographic sizes.
+    </p>
+    <p lang="es">
+      La figura 5 recorre cada canal por separado de 0 a 0,2 para el circuito cargado en la figura 2, y marca los valores
+      elegidos con los deslizadores. Los circuitos más profundos sufren más: el circuito de Grover de tres qubits tiene
+      muchas más puertas que el de Bell, así que su probabilidad de éxito cae mucho más rápido con el mismo error por
+      puerta. Es el mecanismo que hay detrás del §<a href="#s3">3.3</a>: la profundidad útil de un
+      circuito está limitada por el error por puerta, y por eso la corrección de errores es imprescindible para ejecutar
+      Shor a tamaños criptográficos.
+    </p>
+    <figure class="wide fig" id="fig5">
+      <div class="fig-head mono"><span>FIG. 05</span><span class="fig-title"><span lang="en">NOISE SWEEP</span><span lang="es">BARRIDO DE RUIDO</span></span><span class="live">LIVE</span></div>
+      <div id="fig-fidelity-controls" class="controls"></div>
+      <div id="fig-fidelity" class="chart-wrap"></div>
+      <p id="fig-fidelity-readout" class="readout mono" aria-live="polite"></p>
+      <div id="fig-fidelity-actions" class="controls"></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure 5.</span><span lang="es">Figura 5.</span></span>
+        <span lang="en">Fidelity (or success probability, for examples with a known answer) as a function of the noise
+          strength per gate and per qubit. Dots mark the current slider values.</span>
+        <span lang="es">Fidelidad (o probabilidad de éxito, en los ejemplos con respuesta conocida) en función de la
+          intensidad del ruido por puerta y por qubit. Los puntos marcan los valores actuales de los deslizadores.</span>
+      </figcaption>
+      <details class="repro">
+        <summary><span lang="en">Reproduce this figure</span><span lang="es">Reproducir esta figura</span></summary>
+        <p lang="en">41 points per curve (step 0.005), computed by <code>runNoisy</code> in
+          <code>src/sim/circuit.ts</code> for the circuit in the page address. Deterministic: no random numbers are used.</p>
+        <p lang="es">41 puntos por curva (paso 0,005), calculados con <code>runNoisy</code> en
+          <code>src/sim/circuit.ts</code> para el circuito de la dirección de la página. Determinista: no usa números
+          aleatorios.</p>
+      </details>
+    </figure>
+      <h3><span class="num mono">A.5</span><span lang="en">Where the quantum advantage disappears</span><span lang="es">Dónde desaparece la ventaja cuántica</span></h3>
+    <p lang="en">
+      Fidelity says how far a state is from the ideal one, but not whether the answer is still <em>useful</em>. For that we
+      compare Grover's search [<a href="#ref-10">10</a>] with the best classical strategy that uses the same number of
+      oracle queries, and look for the noise level <span class="tex" data-tex="p^*"></span> at which the quantum margin
+      vanishes. The oracle and diffusion are applied as exact unitaries and, after every algorithmic step, each qubit goes
+      through the depolarizing channel of Eq. (3). This is coarser than Figure 5: the multi-controlled gates are not compiled
+      into native gates, so <span class="tex" data-tex="p"></span> is an error per qubit and per step, not a hardware gate error.
+    </p>
+    <p lang="es">
+      La fidelidad dice cuánto se aleja un estado del ideal, pero no si la respuesta sigue siendo <em>útil</em>. Para eso
+      comparamos la búsqueda de Grover [<a href="#ref-10">10</a>] con la mejor estrategia clásica que usa el mismo número de
+      consultas al oráculo, y buscamos el nivel de ruido <span class="tex" data-tex="p^*"></span> al que desaparece la ventaja
+      cuántica. El oráculo y la difusión se aplican como unitarias exactas y, tras cada paso del algoritmo, cada qubit pasa por
+      el canal despolarizante de la ec. (3). Es más grueso que la figura 5: las puertas multicontroladas no se compilan en
+      puertas nativas, así que <span class="tex" data-tex="p"></span> es un error por qubit y por paso, no un error de puerta
+      de hardware.
+    </p>
+    <div class="tex display" data-tex="\Delta(p) = \max_{k\ge 1}\Big[P_{\text{Grover}}(k;p) - \tfrac{k+1}{N}\Big],\qquad p^* = \min\{p : \Delta(p) \le 0\}. \tag{5}"></div>
+    <figure class="wide fig" id="fig6">
+      <div class="fig-head mono"><span>FIG. 06</span><span class="fig-title"><span lang="en">GROVER: MARGIN OVER CLASSICAL SEARCH</span><span lang="es">GROVER: VENTAJA SOBRE LA BÚSQUEDA CLÁSICA</span></span><span class="live">LIVE</span></div>
+      <div id="fig-grover" class="chart-wrap"></div>
+      <div id="fig-grover-table" class="table-wrap fig-table mono"></div>
+      <div id="fig-grover-actions" class="controls"></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure 6.</span><span lang="es">Figura 6.</span></span>
+        <span lang="en">Margin Δ(p) of Eq. (5) for 2 to 5 qubits (N = 4…32 items). Dots on the zero line mark the threshold
+          p*, listed in the table with the margin without noise.</span>
+        <span lang="es">Ventaja Δ(p) de la ec. (5) para 2 a 5 qubits (N = 4…32 elementos). Los puntos sobre la línea de cero
+          marcan el umbral p*, que aparece en la tabla junto con la ventaja sin ruido.</span>
+      </figcaption>
+      <details class="repro">
+        <summary><span lang="en">Reproduce this figure</span><span lang="es">Reproducir esta figura</span></summary>
+        <p lang="en">Computed in your browser by <code>advantage</code> and <code>noiseThreshold</code> (bisection, 22
+          steps) in <code>src/sim/groverNoise.ts</code>; 31 values of p per curve. Deterministic. The interactive version,
+          with more options, is <a href="experiments.html#grover">Experiment A</a>.</p>
+        <p lang="es">Calculada en tu navegador por <code>advantage</code> y <code>noiseThreshold</code> (bisección, 22
+          pasos) en <code>src/sim/groverNoise.ts</code>; 31 valores de p por curva. Determinista. La versión interactiva, con
+          más opciones, es el <a href="experiments.html#grover">Experimento A</a>.</p>
+      </details>
+    </figure>
+    <p lang="en">
+      Two things stand out. Without noise, the margin grows with the size of the search space, which is Grover's quadratic
+      speed-up becoming visible. With noise, the threshold <span class="tex" data-tex="p^*"></span> does <em>not</em> grow
+      steadily with the number of qubits: a larger problem needs more iterations (the optimal number grows as
+      <span class="tex" data-tex="\sqrt N"></span>), and every iteration adds error, so extra qubits do not buy robustness.
+      Circuits this small cannot predict a threshold for Shor's algorithm at 2048 bits, and we do not try. What they show is
+      the mechanism: <strong>the useful depth of a computation is capped by the error per step</strong>. This is why every
+      RSA-2048 estimate in §<a href="#s4">4</a> assumes quantum error correction, which spends many physical qubits on each
+      reliable logical qubit.
+    </p>
+    <p lang="es">
+      Destacan dos cosas. Sin ruido, la ventaja crece con el tamaño del espacio de búsqueda: es la aceleración cuadrática de
+      Grover haciéndose visible. Con ruido, el umbral <span class="tex" data-tex="p^*"></span> <em>no</em> crece de forma
+      sostenida con el número de qubits: un problema mayor necesita más iteraciones (el número óptimo crece como
+      <span class="tex" data-tex="\sqrt N"></span>), y cada iteración añade error, así que más qubits no compran robustez.
+      Circuitos tan pequeños no pueden predecir un umbral para Shor con 2048 bits, y no lo intentamos. Lo que muestran es el
+      mecanismo: <strong>la profundidad útil de un cálculo está limitada por el error por paso</strong>. Por eso todas las
+      estimaciones para RSA-2048 del §<a href="#s4">4</a> suponen corrección de errores cuántica, que gasta muchos qubits
+      físicos en cada qubit lógico fiable.
+    </p>
+  </section>
+  <!-- ============================================================ -->
+  <section id="appB" class="appendix">
+    <h2><span class="num mono">B</span><span lang="en">Appendix B · Why the question cannot be simulated away</span><span lang="es">Apéndice B · Por qué la pregunta no se resuelve simulando</span></h2>
+    <p lang="en">
+      Storing a state exactly with double-precision complex numbers (16 bytes each) needs
+      <span class="tex" data-tex="16\cdot 2^n"></span> bytes for a state vector and
+      <span class="tex" data-tex="16\cdot 4^n"></span> bytes for a density matrix. This is the reason the interactive
+      simulator stops at five qubits (a 32 × 32 matrix), and the quantitative form of Feynman's remark
+      [<a href="#ref-1">1</a>]. Thirty qubits already need 16 GiB as a state vector.
+    </p>
+    <p lang="en">
+      The machines in Figure 1 are measured in hundreds of thousands to millions of qubits, far beyond any exact classical
+      simulation. The distance to Q-Day therefore cannot be measured by simulating the attack; it has to be read from
+      hardware data and from analytical resource estimates, which is what §<a href="#s4">4</a> does. The simulator's role
+      is narrower: to make the mechanism of §<a href="#appA4">A.4</a> visible and checkable.
+    </p>
+    <p lang="es">
+      Guardar un estado exactamente con números complejos de doble precisión (16 bytes cada uno) requiere
+      <span class="tex" data-tex="16\cdot 2^n"></span> bytes para un vector de estado y
+      <span class="tex" data-tex="16\cdot 4^n"></span> bytes para una matriz de densidad. Por eso el simulador interactivo
+      se detiene en cinco qubits (una matriz de 32 × 32), y es la forma cuantitativa de la observación de Feynman
+      [<a href="#ref-1">1</a>]. Treinta qubits ya necesitan 16 GiB como vector de estado.
+    </p>
+    <p lang="es">
+      Las máquinas de la figura 1 se miden en cientos de miles o millones de qubits, muy lejos de cualquier simulación
+      clásica exacta. Por eso la distancia al Q-Day no se puede medir simulando el ataque: hay que leerla en los datos de
+      hardware y en las estimaciones analíticas de recursos, que es lo que hace el §<a href="#s4">4</a>. El papel del
+      simulador es más modesto: hacer visible y comprobable el mecanismo del §<a href="#appA4">A.4</a>.
+    </p>
+    <figure class="wide fig" id="fig7">
+      <div class="fig-head mono"><span>FIG. 07</span><span class="fig-title"><span lang="en">MEMORY SCALING</span><span lang="es">ESCALADO DE MEMORIA</span></span><span class="live">LIVE</span></div>
+      <div id="fig-memory-controls" class="controls"></div>
+      <div id="fig-memory" class="chart-wrap"></div>
+      <div id="fig-memory-actions" class="controls"></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure 7.</span><span lang="es">Figura 7.</span></span>
+        <span lang="en">Memory for exact storage of an n-qubit state (logarithmic axis, binary units). The horizontal
+          lines are illustrative reference sizes, not measurements of a specific machine.</span>
+        <span lang="es">Memoria para guardar exactamente un estado de n qubits (eje logarítmico, unidades binarias). Las
+          líneas horizontales son tamaños de referencia ilustrativos, no medidas de una máquina concreta.</span>
+      </figcaption>
+      <details class="repro">
+        <summary><span lang="en">Reproduce this figure</span><span lang="es">Reproducir esta figura</span></summary>
+        <p lang="en">Pure arithmetic in <code>src/figures/memory.ts</code>: <code>log2(bytes) = n + 4</code> and
+          <code>2n + 4</code>. No external data.</p>
+        <p lang="es">Aritmética pura en <code>src/figures/memory.ts</code>: <code>log2(bytes) = n + 4</code> y
+          <code>2n + 4</code>. Sin datos externos.</p>
+      </details>
+    </figure>
+  </section>
+  <!-- ============================================================ -->
+
+  <section id="refs" class="references">
+    <h2><span lang="en">References</span><span lang="es">Referencias</span></h2>
+    <ol>
+      <li id="ref-1">R. P. Feynman, “Simulating physics with computers,” <i>International Journal of Theoretical Physics</i>, vol. 21, no. 6–7, pp. 467–488, 1982. doi:<a href="https://doi.org/10.1007/BF02650179">10.1007/BF02650179</a></li>
+      <li id="ref-2">P. W. Shor, “Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer,” <i>SIAM Journal on Computing</i>, vol. 26, no. 5, pp. 1484–1509, 1997. doi:<a href="https://doi.org/10.1137/S0097539795293172">10.1137/S0097539795293172</a> · arXiv:<a href="https://arxiv.org/abs/quant-ph/9508027">quant-ph/9508027</a></li>
+      <li id="ref-3">M. Mosca, “Cybersecurity in an era with quantum computers: will we be ready?,” <i>IEEE Security &amp; Privacy</i>, vol. 16, no. 5, pp. 38–41, 2018. doi:<a href="https://doi.org/10.1109/MSP.2018.3761723">10.1109/MSP.2018.3761723</a></li>
+      <li id="ref-4">National Institute of Standards and Technology, “Module-Lattice-Based Key-Encapsulation Mechanism Standard,” FIPS 203, 2024. doi:<a href="https://doi.org/10.6028/NIST.FIPS.203">10.6028/NIST.FIPS.203</a></li>
+      <li id="ref-5">J. Preskill, “Quantum Computing in the NISQ era and beyond,” <i>Quantum</i>, vol. 2, p. 79, 2018. doi:<a href="https://doi.org/10.22331/q-2018-08-06-79">10.22331/q-2018-08-06-79</a> · arXiv:<a href="https://arxiv.org/abs/1801.00862">1801.00862</a></li>
+      <li id="ref-6">M. A. Nielsen and I. L. Chuang, <i>Quantum Computation and Quantum Information</i>, 10th anniversary ed. Cambridge University Press, 2010. doi:<a href="https://doi.org/10.1017/CBO9780511976667">10.1017/CBO9780511976667</a></li>
+      <li id="ref-7">F. Bloch, “Nuclear induction,” <i>Physical Review</i>, vol. 70, no. 7–8, pp. 460–474, 1946. doi:<a href="https://doi.org/10.1103/PhysRev.70.460">10.1103/PhysRev.70.460</a></li>
+      <li id="ref-8">D. M. Greenberger, M. A. Horne and A. Zeilinger, “Going beyond Bell's theorem,” in <i>Bell's Theorem, Quantum Theory and Conceptions of the Universe</i>, Kluwer, 1989, pp. 69–72. arXiv:<a href="https://arxiv.org/abs/0712.0921">0712.0921</a></li>
+      <li id="ref-9">D. Deutsch and R. Jozsa, “Rapid solution of problems by quantum computation,” <i>Proceedings of the Royal Society of London A</i>, vol. 439, no. 1907, pp. 553–558, 1992. doi:<a href="https://doi.org/10.1098/rspa.1992.0167">10.1098/rspa.1992.0167</a></li>
+      <li id="ref-10">L. K. Grover, “A fast quantum mechanical algorithm for database search,” in <i>Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC)</i>, 1996, pp. 212–219. doi:<a href="https://doi.org/10.1145/237814.237866">10.1145/237814.237866</a> · arXiv:<a href="https://arxiv.org/abs/quant-ph/9605043">quant-ph/9605043</a></li>
+      <li id="ref-11">M. Amy, D. Maslov, M. Mosca and M. Roetteler, “A meet-in-the-middle algorithm for fast synthesis of depth-optimal quantum circuits,” <i>IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems</i>, vol. 32, no. 6, pp. 818–830, 2013. doi:<a href="https://doi.org/10.1109/TCAD.2013.2244643">10.1109/TCAD.2013.2244643</a> · arXiv:<a href="https://arxiv.org/abs/1206.0758">1206.0758</a></li>
+      <li id="ref-12">A. Cross, A. Javadi-Abhari, T. Alexander et al., “OpenQASM 3: A broader and deeper quantum assembly language,” <i>ACM Transactions on Quantum Computing</i>, vol. 3, no. 3, 2022. doi:<a href="https://doi.org/10.1145/3505636">10.1145/3505636</a> · arXiv:<a href="https://arxiv.org/abs/2104.14722">2104.14722</a></li>
+      <li id="ref-13">S. Krinner et al., “Engineering cryogenic setups for 100-qubit scale superconducting circuit systems,” <i>EPJ Quantum Technology</i>, vol. 6, art. 2, 2019. doi:<a href="https://doi.org/10.1140/epjqt/s40507-019-0072-0">10.1140/epjqt/s40507-019-0072-0</a> · arXiv:<a href="https://arxiv.org/abs/1806.07862">1806.07862</a></li>
+      <li id="ref-14">A. G. Fowler, M. Mariantoni, J. M. Martinis and A. N. Cleland, “Surface codes: Towards practical large-scale quantum computation,” <i>Physical Review A</i>, vol. 86, art. 032324, 2012. doi:<a href="https://doi.org/10.1103/PhysRevA.86.032324">10.1103/PhysRevA.86.032324</a> · arXiv:<a href="https://arxiv.org/abs/1208.0928">1208.0928</a></li>
+      <li id="ref-15">C. Gidney and M. Ekerå, “How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits,” <i>Quantum</i>, vol. 5, p. 433, 2021. doi:<a href="https://doi.org/10.22331/q-2021-04-15-433">10.22331/q-2021-04-15-433</a> · arXiv:<a href="https://arxiv.org/abs/1905.09749">1905.09749</a></li>
+      <li id="ref-16">C. Gidney, “How to factor 2048 bit RSA integers with less than a million noisy qubits,” preprint, 2025. arXiv:<a href="https://arxiv.org/abs/2505.15917">2505.15917</a></li>
+      <li id="ref-17">D. Bluvstein et al., “Logical quantum processor based on reconfigurable atom arrays,” preprint, 2023. arXiv:<a href="https://arxiv.org/abs/2312.03982">2312.03982</a></li>
+      <li id="ref-18">C. Gheorghiu and M. Mosca, “Benchmarking the quantum cryptanalysis of symmetric, public-key and hash-based cryptographic schemes,” preprint, 2019. arXiv:<a href="https://arxiv.org/abs/1902.02332">1902.02332</a></li>
+      <li id="ref-19">É. Gouzien and N. Sangouard, “Factoring 2048-bit RSA integers in 177 days with 13 436 qubits and a multimode memory,” <i>Physical Review Letters</i>, vol. 127, art. 140503, 2021. doi:<a href="https://doi.org/10.1103/PhysRevLett.127.140503">10.1103/PhysRevLett.127.140503</a> · arXiv:<a href="https://arxiv.org/abs/2103.06159">2103.06159</a></li>
+      <li id="ref-20">S. Beauregard, “Circuit for Shor's algorithm using 2n+3 qubits,” <i>Quantum Information and Computation</i>, vol. 3, no. 2, pp. 175–185, 2003. arXiv:<a href="https://arxiv.org/abs/quant-ph/0205095">quant-ph/0205095</a></li>
+      <li id="ref-21">T. Häner, M. Roetteler and K. M. Svore, “Factoring using 2n+2 qubits with Toffoli based modular multiplication,” <i>Quantum Information and Computation</i>, vol. 17, no. 7&amp;8, 2017. arXiv:<a href="https://arxiv.org/abs/1611.07995">1611.07995</a></li>
+      <li id="ref-22">C. Chevignard, P.-A. Fouque and A. Schrottenloher, “Reducing the number of qubits in quantum factoring,” in <i>CRYPTO 2025</i>. doi:<a href="https://doi.org/10.1007/978-3-032-01878-6_13">10.1007/978-3-032-01878-6_13</a> · IACR ePrint <a href="https://eprint.iacr.org/2024/222">2024/222</a></li>
+      <li id="ref-23">M. Roetteler, M. Naehrig, K. M. Svore and K. Lauter, “Quantum resource estimates for computing elliptic curve discrete logarithms,” in <i>ASIACRYPT 2017</i>. arXiv:<a href="https://arxiv.org/abs/1706.06752">1706.06752</a></li>
+      <li id="ref-24">T. Häner, S. Jaques, M. Naehrig, M. Roetteler and M. Soeken, “Improved quantum circuits for elliptic curve discrete logarithms,” in <i>PQCrypto 2020</i>. arXiv:<a href="https://arxiv.org/abs/2001.09580">2001.09580</a></li>
+      <li id="ref-25">É. Gouzien, D. Ruiz, F.-M. Le Régent, J. Guillaud and N. Sangouard, “Performance analysis of a repetition cat code architecture: computing 256-bit elliptic curve logarithm in 9 hours with 126 133 cat qubits,” <i>Physical Review Letters</i>, vol. 131, art. 040602, 2023. doi:<a href="https://doi.org/10.1103/PhysRevLett.131.040602">10.1103/PhysRevLett.131.040602</a> · arXiv:<a href="https://arxiv.org/abs/2302.06639">2302.06639</a></li>
+      <li id="ref-26">D. Litinski, “How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates,” preprint, 2023. arXiv:<a href="https://arxiv.org/abs/2306.08585">2306.08585</a></li>
+      <li id="ref-27">O. Regev, “An efficient quantum factoring algorithm,” preprint, 2023. arXiv:<a href="https://arxiv.org/abs/2308.06572">2308.06572</a></li>
+      <li id="ref-28">S. Ragavan and V. Vaikuntanathan, “Space-efficient and noise-robust quantum factoring,” in <i>CRYPTO 2024</i>. arXiv:<a href="https://arxiv.org/abs/2310.00899">2310.00899</a></li>
+    </ol>
+  </section>
+
+  <section class="colophon">
+    <h2><span lang="en">How to cite</span><span lang="es">Cómo citar</span></h2>
+    <p class="mono cite">Ramirez Atienza, D. (2026). <i>Breaking RSA and elliptic curves with a quantum computer: an open, sourced dataset of resource estimates</i>. Q-Day working paper (v0.3.0).
+      <span lang="en">DOI pending (Zenodo).</span><span lang="es">DOI pendiente (Zenodo).</span></p>
+    <p lang="en">Code under the MIT licence; text and data under CC BY 4.0. Independent student project: it is not
+      affiliated with, reviewed or endorsed by any university or company.</p>
+    <p lang="es">Código bajo licencia MIT; texto y datos bajo CC BY 4.0. Proyecto independiente de estudiante: no está
+      afiliado a ninguna universidad ni empresa, ni ha sido revisado o avalado por ellas.</p>
+  </section>
+
+</article>
+</main>
+
+<nav class="dock mono" aria-label="Sections / Secciones">
+  <a href="lab.html" data-dock="lab"><span lang="en">3D lab</span><span lang="es">Lab 3D</span></a>
+  <a href="#s2" data-dock="s2"><span lang="en">Dataset</span><span lang="es">Dataset</span></a>
+  <a href="#s3" data-dock="s3"><span lang="en">Findings</span><span lang="es">Resultados</span></a>
+  <a href="#s4" data-dock="s4"><span lang="en">Gap</span><span lang="es">Distancia</span></a>
+  <a href="#s5" data-dock="s5"><span lang="en">Deadline</span><span lang="es">Plazo</span></a>
+  <a href="#s6" data-dock="s6"><span lang="en">Answer</span><span lang="es">Respuesta</span></a>
+  <a href="#appA" data-dock="appA"><span lang="en">Appendix</span><span lang="es">Apéndice</span></a>
+  <a href="#refs" data-dock="refs"><span lang="en">References</span><span lang="es">Referencias</span></a>
+</nav>
+
+<noscript><p class="noscript">The interactive figures need JavaScript. · Las figuras interactivas necesitan JavaScript.</p></noscript>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <p class="mono foot-logo">Q-DAY</p>
+      <p><span lang="en">An open research lab on quantum computing and the post-quantum transition.</span><span lang="es">Un laboratorio abierto sobre computación cuántica y la transición post-cuántica.</span></p>
+      <p class="dim"><span lang="en">Independent student project by Daniel Ramirez Atienza. Not affiliated with, reviewed or endorsed by any university or company.</span><span lang="es">Proyecto independiente de estudiante de Daniel Ramirez Atienza. Sin afiliación, revisión ni aval de ninguna universidad o empresa.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Lab">
+      <p class="mono foot-h"><span lang="en">Explore</span><span lang="es">Explorar</span></p>
+      <a href="./"><span lang="en">Home</span><span lang="es">Inicio</span></a>
+      <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Laboratorio 3D</span></a>
+      <a href="watch.html">Q-Day Watch</a>
+      <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+      <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+      <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+    </nav>
+    <nav class="foot-col" aria-label="Research">
+      <p class="mono foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
+      <a href="paper.html"><span lang="en">Working paper</span><span lang="es">Documento de trabajo</span></a>
+      <a href="experiments.html"><span lang="en">Experiments</span><span lang="es">Experimentos</span></a>
+      <a href="data.html"><span lang="en">Open data</span><span lang="es">Datos abiertos</span></a>
+      <a href="timeline.html"><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></a>
+    </nav>
+    <div class="foot-col">
+      <p class="mono foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
+      <p class="mono foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day</i> (v0.3.0). <span lang="en">DOI pending.</span><span lang="es">DOI pendiente.</span></p>
+      <p class="dim"><span lang="en">Code MIT · Text and data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
+    </div>
+  </div>
+  <p class="foot-base mono"><span>v0.3.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
+</footer>
+
+<script type="module" src="/src/paper.ts"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use the Q-Day dataset or paper, please cite it as below."
+title: "Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography"
+type: dataset
+version: 0.3.0
+date-released: 2026-12-02
+authors:
+  - family-names: "Ramirez Atienza"
+    given-names: "Daniel"
+license: CC-BY-4.0
+keywords:
+  - quantum computing
+  - cryptanalysis
+  - resource estimation
+  - RSA
+  - elliptic-curve cryptography
+  - post-quantum cryptography
+  - Shor's algorithm
+abstract: >-
+  An open, versioned dataset of published estimates of the quantum resources needed to
+  break RSA-2048 and 256-bit elliptic-curve cryptography. Every value is checked against
+  the paper's own text, the location is recorded, and the assumptions (physical error rate,
+  error-correcting code, cycle time, hardware) are stored next to the numbers. The
+  accompanying working paper describes the dataset and what it shows.

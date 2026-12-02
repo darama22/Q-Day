@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-Day — Open data</title>
+  <meta name="title-en" content="Q-Day — Open data" />
+  <meta name="title-es" content="Q-Day — Datos abiertos" />
+  <meta name="description" content="Open datasets on quantum hardware, RSA-2048 resource estimates and post-quantum standards. Every value has a source." />
+  <meta name="author" content="Daniel Ramirez Atienza" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='25' font-family='Georgia,serif' font-size='24'%3E%CF%88%3C/text%3E%3C/svg%3E" />
+  <!--boot-->
+  <style>
+    /* paint the dark background before any CSS/JS arrives, and keep the page hidden until
+       its styles are applied (avoids a flash of unstyled, blue-link content between pages) */
+    html { background: #050608; color-scheme: dark; }
+    body { margin: 0; background: #050608; }
+    body:not(.ready) { visibility: hidden; animation: qd-boot 0s 2.5s forwards; }
+    @keyframes qd-boot { to { visibility: visible; } }
+  </style>
+  <noscript><style>body { visibility: visible !important; }</style></noscript>
+  <!--/boot-->
+</head>
+<body class="sub paper">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+
+<header class="topbar mono">
+  <a href="./" class="brand">Q-DAY <span class="dim hide-sm">/ OPEN RESEARCH LAB</span></a>
+  <nav class="mainnav" aria-label="Main / Principal">
+    <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Lab 3D</span></a>
+    <a href="watch.html">Q-Day Watch</a>
+    <div class="navdrop is-current">
+      <button type="button" class="navdrop-btn" aria-expanded="false" aria-haspopup="true" aria-controls="menu-research"><span lang="en">Research</span><span lang="es">Investigación</span> <span class="caret" aria-hidden="true">▾</span></button>
+      <div class="navdrop-menu" id="menu-research" role="menu" hidden>
+        <a href="paper.html" role="menuitem"><b><span lang="en">Paper</span><span lang="es">Artículo</span></b><small><span lang="en">Model, figures, validation</span><span lang="es">Modelo, figuras, validación</span></small></a>
+        <a href="experiments.html" role="menuitem"><b><span lang="en">Experiments</span><span lang="es">Experimentos</span></b><small><span lang="en">Grover · BB84 · CPU vs GPU</span><span lang="es">Grover · BB84 · CPU frente a GPU</span></small></a>
+        <a href="data.html" role="menuitem" aria-current="page"><b><span lang="en">Data</span><span lang="es">Datos</span></b><small><span lang="en">Hardware, RSA-2048, PQC</span><span lang="es">Hardware, RSA-2048, PQC</span></small></a>
+        <a href="timeline.html" role="menuitem"><b><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></b><small><span lang="en">Key researchers and milestones</span><span lang="es">Investigadores e hitos clave</span></small></a>
+      </div>
+    </div>
+    <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+    <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+  </nav>
+  <a href="contribute.html" class="navcta"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+  <nav aria-label="Language / Idioma" class="lang-switch">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+  </nav>
+</header>
+
+<main id="main">
+  <header class="page-head">
+    <p class="kicker mono"><span lang="en">Open data · CC BY 4.0</span><span lang="es">Datos abiertos · CC BY 4.0</span></p>
+    <h1><span lang="en">Data</span><span lang="es">Datos</span></h1>
+    <p class="lede">
+      <span lang="en">Three small, citable datasets that track the road to Q-Day: the quantum hardware that exists, what it would take to break RSA-2048, and the standards that replace it. Every number links to its source.</span>
+      <span lang="es">Tres datasets pequeños y citables que siguen el camino hacia el Q-Day: el hardware cuántico que existe, lo que haría falta para romper RSA-2048 y los estándares que lo sustituyen. Cada número enlaza a su fuente.</span>
+    </p>
+    <p class="meta mono"><span><b>3</b> datasets</span><span><span lang="en">Updated</span><span lang="es">Actualizado</span> <b>2026-12-02</b></span><span>JSON · CSV</span></p>
+  </header>
+
+  <section class="sub-section">
+    <p class="notice"><b><span lang="en">HOW WE CHECK</span><span lang="es">CÓMO SE COMPRUEBA</span></b>
+      <span lang="en">“Verified” means the value was checked against its source on 2 December 2026; hover the tag to see where (abstract, body, table or figure). See the <a href="#method">method</a>. Rows we could not confirm stay “pending”, and error rates are only shown when the source states them — nothing is filled in from memory.</span>
+      <span lang="es">«Verificado» significa que el valor se comprobó con su fuente el 2 de diciembre de 2026; pasa el ratón por la etiqueta para ver dónde (resumen, cuerpo, tabla o figura). Consulta el <a href="#method">método</a>. Las filas que no se pudieron confirmar siguen «pendientes», y las tasas de error solo aparecen cuando la fuente las da: no se rellena nada de memoria.</span>
+    </p>
+  </section>
+
+  <section class="sub-section" id="road">
+    <h2><span lang="en">The road to Q-Day</span><span lang="es">El camino hacia el Q-Day</span></h2>
+    <p>
+      <span lang="en">Published estimates of the physical qubits needed to factor RSA-2048 keep falling, while processors keep growing. The gap between the two curves is the margin we have left.</span>
+      <span lang="es">Las estimaciones publicadas de los qubits físicos necesarios para factorizar RSA-2048 no dejan de bajar, mientras los procesadores siguen creciendo. La distancia entre las dos curvas es el margen que nos queda.</span>
+    </p>
+    <figure class="fig wide" id="fig-road">
+      <div class="fig-head mono"><span>FIG. D1</span><span class="fig-title"><span lang="en">QUBITS NEEDED VS QUBITS AVAILABLE</span><span lang="es">QUBITS NECESARIOS FRENTE A DISPONIBLES</span></span><span class="live">DATA</span></div>
+      <div id="road-chart" class="chart-wrap"></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure D1.</span><span lang="es">Figura D1.</span></span>
+        <span lang="en">Logarithmic axis. Amber: resource estimates for RSA-2048. Cyan: physical qubits of reported processors, by technology. Qubit counts are not directly comparable: error rates differ by orders of magnitude, and an estimate assumes a specific error rate.</span>
+        <span lang="es">Eje logarítmico. Ámbar: estimaciones de recursos para RSA-2048. Cian: qubits físicos de procesadores publicados, por tecnología. Los recuentos de qubits no son directamente comparables: las tasas de error difieren en órdenes de magnitud, y cada estimación supone una tasa de error concreta.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="sub-section" id="hardware">
+    <h2><span lang="en">Quantum hardware</span><span lang="es">Hardware cuántico</span></h2>
+    <div class="dtools" id="hw-tools"></div>
+    <div class="dtable-wrap"><table class="dtable" id="hw-table"></table></div>
+  </section>
+
+  <section class="sub-section" id="rsa">
+    <h2><span lang="en">Resource estimates: RSA-2048 and 256-bit elliptic curves</span><span lang="es">Estimaciones de recursos: RSA-2048 y curvas elípticas de 256 bits</span></h2>
+    <p>
+      <span lang="en">Every published estimate we could verify of what a quantum computer needs to break RSA-2048 or 256-bit elliptic-curve cryptography, with its assumptions side by side. <b>Logical</b> rows count the error-corrected qubits of the algorithm; <b>physical</b> rows include error correction under the assumptions shown, so compare physical rows only when their error rate and architecture match. Hover a name for the paper's title and a status tag for where each value was checked; the JSON has every field, including notes.</span>
+      <span lang="es">Todas las estimaciones publicadas que hemos podido verificar de lo que necesita un ordenador cuántico para romper RSA-2048 o la criptografía de curva elíptica de 256 bits, con sus supuestos uno al lado del otro. Las filas <b>lógicas</b> cuentan los qubits corregidos del algoritmo; las <b>físicas</b> incluyen la corrección de errores con los supuestos indicados, así que compara filas físicas solo cuando coincidan la tasa de error y la arquitectura. Pasa el ratón por un nombre para ver el título del artículo y por la etiqueta de estado para ver dónde se comprobó cada valor; el JSON tiene todos los campos, notas incluidas.</span>
+    </p>
+    <div class="dtools" id="rsa-tools"></div>
+    <div class="dtable-wrap"><table class="dtable" id="rsa-table"></table></div>
+  </section>
+
+  <section class="sub-section" id="method">
+    <h2><span lang="en">Method</span><span lang="es">Método</span></h2>
+    <div lang="en">
+      <p><b>Scope.</b> Estimates of the quantum resources needed to break RSA-2048 (factoring) and 256-bit elliptic-curve cryptography (discrete logarithm on P-256, secp256k1 or a generic 256-bit prime-field curve).</p>
+      <p><b>Inclusion.</b> A paper enters when it is public (journal, conference, arXiv or IACR ePrint) and states a concrete count for one of these targets: logical qubits, physical qubits, gate count or run time. Papers that only give asymptotic bounds are listed below as excluded, not dropped silently.</p>
+      <p><b>Extraction.</b> Values are copied as the paper states them; upper bounds (“less than a million”) are recorded at face value and flagged. The only derived values are exact closed-form formulas evaluated at n&nbsp;=&nbsp;2048 (for example 2n&nbsp;+&nbsp;3), and the note says so. When a paper gives several scenarios (different error rates), each becomes its own row.</p>
+      <p><b>Verification.</b> “Verified” means the value was checked against the paper's own text (abstract, body, table or figure); the <code>checked</code> field records the date and the exact location. Anything we cannot confirm stays “pending” with empty numbers, never filled from memory.</p>
+      <p><b>Comparability.</b> Each row carries its level (logical or physical) and its assumptions: physical error rate, error-correcting code, cycle time, reaction time, layout and any extra hardware. Q-Day Watch uses one explicit series (<code>watch = true</code>): RSA-2048 at the physical level on a planar surface-code architecture with 10⁻³ physical error. Estimates that need other hardware (a multimode memory, cat qubits) or assume a lower error rate stay in the table but out of that series, because their qubit counts measure something different.</p>
+      <p><b>Excluded, no concrete count for 2048 bits:</b> Regev (2023, arXiv:2308.06572) gives O(n<sup>3/2</sup>) qubits and notes that hidden constants may make it inefficient at 2048 bits; Ragavan and Vaikuntanathan (2023, arXiv:2310.00899) give O(n log n) qubits.</p>
+      <p><b>Pending:</b> Webber, Elfving, Weidt and Hensinger, <i>AVS Quantum Science</i> 4, 013801 (2022), not yet checked against its text.</p>
+      <p><b>Versions and corrections.</b> The dataset follows semantic versioning; each published version will get its own DOI. Errors or missing papers: use “report” on any row or the <a href="contribute.html">Contribute page</a>.</p>
+    </div>
+    <div lang="es">
+      <p><b>Alcance.</b> Estimaciones de los recursos cuánticos necesarios para romper RSA-2048 (factorización) y la criptografía de curva elíptica de 256 bits (logaritmo discreto en P-256, secp256k1 o una curva genérica sobre un cuerpo primo de 256 bits).</p>
+      <p><b>Inclusión.</b> Un artículo entra cuando es público (revista, congreso, arXiv o IACR ePrint) y da una cifra concreta para alguno de estos objetivos: qubits lógicos, qubits físicos, número de puertas o tiempo. Los que solo dan cotas asintóticas aparecen abajo como excluidos; no se descartan en silencio.</p>
+      <p><b>Extracción.</b> Los valores se copian tal como los da el artículo; las cotas superiores («menos de un millón») se registran tal cual y se señalan. Los únicos valores derivados son fórmulas exactas evaluadas en n&nbsp;=&nbsp;2048 (por ejemplo 2n&nbsp;+&nbsp;3), y la nota lo indica. Si un artículo da varios escenarios (distintas tasas de error), cada uno es una fila.</p>
+      <p><b>Verificación.</b> «Verificado» significa que el valor se comprobó con el texto del propio artículo (resumen, cuerpo, tabla o figura); el campo <code>checked</code> guarda la fecha y el lugar exacto. Lo que no se puede confirmar queda «pendiente» y sin números, nunca se rellena de memoria.</p>
+      <p><b>Comparabilidad.</b> Cada fila lleva su nivel (lógico o físico) y sus supuestos: tasa de error física, código corrector, tiempo de ciclo, tiempo de reacción, disposición y cualquier hardware adicional. Q-Day Watch usa una única serie explícita (<code>watch = true</code>): RSA-2048 a nivel físico en una arquitectura plana de código de superficie con error físico 10⁻³. Las estimaciones que necesitan otro hardware (una memoria multimodo, qubits de gato) o suponen un error menor se quedan en la tabla pero fuera de esa serie, porque su número de qubits mide otra cosa.</p>
+      <p><b>Excluidos, sin cifra concreta para 2048 bits:</b> Regev (2023, arXiv:2308.06572) da O(n<sup>3/2</sup>) qubits y advierte de que las constantes ocultas pueden hacerlo ineficiente a 2048 bits; Ragavan y Vaikuntanathan (2023, arXiv:2310.00899) dan O(n log n) qubits.</p>
+      <p><b>Pendiente:</b> Webber, Elfving, Weidt y Hensinger, <i>AVS Quantum Science</i> 4, 013801 (2022), aún sin comprobar con su texto.</p>
+      <p><b>Versiones y correcciones.</b> El dataset sigue versionado semántico; cada versión publicada tendrá su propio DOI. Errores o artículos que falten: usa «avisar» en cualquier fila o la página <a href="contribute.html">Contribuye</a>.</p>
+    </div>
+  </section>
+
+  <section class="sub-section" id="pqc">
+    <h2><span lang="en">Post-quantum standards</span><span lang="es">Estándares post-cuánticos</span></h2>
+    <div class="dtools" id="pqc-tools"></div>
+    <div class="dtable-wrap"><table class="dtable" id="pqc-table"></table></div>
+  </section>
+
+  <section class="sub-section colophon">
+    <h2><span lang="en">Use and cite</span><span lang="es">Uso y cita</span></h2>
+    <p class="mono cite">Ramirez Atienza, D. (2026). <i>Q-Day open datasets</i> (v0.3.0). CC BY 4.0. <span lang="en">DOI pending.</span><span lang="es">DOI pendiente.</span></p>
+    <p><span lang="en">Found an error or a missing system? Use “report” on any row, or the</span><span lang="es">¿Has visto un error o falta un sistema? Usa «avisar» en cualquier fila, o la página</span> <a href="contribute.html"><span lang="en">Contribute page</span><span lang="es">Contribuye</span></a>.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <p class="mono foot-logo">Q-DAY</p>
+      <p><span lang="en">An open research lab on quantum computing and the post-quantum transition.</span><span lang="es">Un laboratorio abierto sobre computación cuántica y la transición post-cuántica.</span></p>
+      <p class="dim"><span lang="en">Independent student project by Daniel Ramirez Atienza. Not affiliated with, reviewed or endorsed by any university or company.</span><span lang="es">Proyecto independiente de estudiante de Daniel Ramirez Atienza. Sin afiliación, revisión ni aval de ninguna universidad o empresa.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Lab">
+      <p class="mono foot-h"><span lang="en">Explore</span><span lang="es">Explorar</span></p>
+      <a href="./"><span lang="en">Home</span><span lang="es">Inicio</span></a>
+      <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Laboratorio 3D</span></a>
+      <a href="watch.html">Q-Day Watch</a>
+      <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+      <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+      <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+    </nav>
+    <nav class="foot-col" aria-label="Research">
+      <p class="mono foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
+      <a href="paper.html"><span lang="en">Working paper</span><span lang="es">Documento de trabajo</span></a>
+      <a href="experiments.html"><span lang="en">Experiments</span><span lang="es">Experimentos</span></a>
+      <a href="data.html"><span lang="en">Open data</span><span lang="es">Datos abiertos</span></a>
+      <a href="timeline.html"><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></a>
+    </nav>
+    <div class="foot-col">
+      <p class="mono foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
+      <p class="mono foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day</i> (v0.3.0). <span lang="en">DOI pending.</span><span lang="es">DOI pendiente.</span></p>
+      <p class="dim"><span lang="en">Code MIT · Text and data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
+    </div>
+  </div>
+  <p class="foot-base mono"><span>v0.3.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
+</footer>
+
+<script type="module" src="/src/data.ts"></script>
+</body>
+</html>

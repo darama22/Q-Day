@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-Day — Experiments</title>
+  <meta name="title-en" content="Q-Day — Experiments" />
+  <meta name="title-es" content="Q-Day — Experimentos" />
+  <meta name="description" content="Reproducible numerical experiments: Grover search under noise, and BB84 quantum key distribution with an eavesdropper and a noisy channel." />
+  <meta name="author" content="Daniel Ramirez Atienza" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='25' font-family='Georgia,serif' font-size='24'%3E%CF%88%3C/text%3E%3C/svg%3E" />
+  <!--boot-->
+  <style>
+    /* paint the dark background before any CSS/JS arrives, and keep the page hidden until
+       its styles are applied (avoids a flash of unstyled, blue-link content between pages) */
+    html { background: #050608; color-scheme: dark; }
+    body { margin: 0; background: #050608; }
+    body:not(.ready) { visibility: hidden; animation: qd-boot 0s 2.5s forwards; }
+    @keyframes qd-boot { to { visibility: visible; } }
+  </style>
+  <noscript><style>body { visibility: visible !important; }</style></noscript>
+  <!--/boot-->
+</head>
+<body class="sub paper">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+
+<header class="topbar mono">
+  <a href="./" class="brand">Q-DAY <span class="dim hide-sm">/ OPEN RESEARCH LAB</span></a>
+  <nav class="mainnav" aria-label="Main / Principal">
+    <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Lab 3D</span></a>
+    <a href="watch.html">Q-Day Watch</a>
+    <div class="navdrop is-current">
+      <button type="button" class="navdrop-btn" aria-expanded="false" aria-haspopup="true" aria-controls="menu-research"><span lang="en">Research</span><span lang="es">Investigación</span> <span class="caret" aria-hidden="true">▾</span></button>
+      <div class="navdrop-menu" id="menu-research" role="menu" hidden>
+        <a href="paper.html" role="menuitem"><b><span lang="en">Paper</span><span lang="es">Artículo</span></b><small><span lang="en">Model, figures, validation</span><span lang="es">Modelo, figuras, validación</span></small></a>
+        <a href="experiments.html" role="menuitem" aria-current="page"><b><span lang="en">Experiments</span><span lang="es">Experimentos</span></b><small><span lang="en">Grover · BB84 · CPU vs GPU</span><span lang="es">Grover · BB84 · CPU frente a GPU</span></small></a>
+        <a href="data.html" role="menuitem"><b><span lang="en">Data</span><span lang="es">Datos</span></b><small><span lang="en">Hardware, RSA-2048, PQC</span><span lang="es">Hardware, RSA-2048, PQC</span></small></a>
+        <a href="timeline.html" role="menuitem"><b><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></b><small><span lang="en">Key researchers and milestones</span><span lang="es">Investigadores e hitos clave</span></small></a>
+      </div>
+    </div>
+    <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+    <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+  </nav>
+  <a href="contribute.html" class="navcta"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+  <nav aria-label="Language / Idioma" class="lang-switch">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+  </nav>
+</header>
+
+<main id="main">
+  <header class="page-head">
+    <p class="kicker mono"><span lang="en">Experiments · code + data</span><span lang="es">Experimentos · código + datos</span></p>
+    <h1><span lang="en">Experiments</span><span lang="es">Experimentos</span></h1>
+    <p class="lede">
+      <span lang="en">Small numerical experiments, each with a question, a method, a result you can rerun, and an honest list of what the model leaves out.</span>
+      <span lang="es">Pequeños experimentos numéricos, cada uno con una pregunta, un método, un resultado que puedes volver a ejecutar y una lista honesta de lo que el modelo deja fuera.</span>
+    </p>
+  </header>
+
+  <section class="sub-section">
+    <div class="exp-index">
+      <a class="exp-card on" href="#grover">
+        <span class="mono exp-k">EXP. A</span>
+        <span class="exp-t"><span lang="en">Grover under noise</span><span lang="es">Grover con ruido</span></span>
+        <span class="tag verified">v1 · 2026-12-02</span>
+      </a>
+      <a class="exp-card on" href="#bb84">
+        <span class="mono exp-k">EXP. B</span>
+        <span class="exp-t"><span lang="en">BB84 with an eavesdropper</span><span lang="es">BB84 con espía</span></span>
+        <span class="tag verified">v1 · 2026-12-02</span>
+      </a>
+      <a class="exp-card on" href="#bench">
+        <span class="mono exp-k">EXP. C</span>
+        <span class="exp-t"><span lang="en">Simulator: CPU vs GPU</span><span lang="es">Simulador: CPU frente a GPU</span></span>
+        <span class="tag verified"><span lang="en">v1 · runs on your device</span><span lang="es">v1 · se ejecuta en tu equipo</span></span>
+      </a>
+    </div>
+  </section>
+
+  <article class="sub-section exp" id="grover">
+    <p class="stage mono"><span class="stage-n">A</span> <span lang="en">EXPERIMENT · QUANTUM ALGORITHMS UNDER NOISE</span><span lang="es">EXPERIMENTO · ALGORITMOS CUÁNTICOS CON RUIDO</span></p>
+    <h2><span lang="en">How much noise can Grover's search take?</span><span lang="es">¿Cuánto ruido aguanta la búsqueda de Grover?</span></h2>
+
+    <div class="exp-grid">
+      <div>
+        <h3 class="mono exp-h"><span lang="en">Question</span><span lang="es">Pregunta</span></h3>
+        <p lang="en">Grover's algorithm finds a marked item among N in about √N queries, where a classical search needs about N [<a href="#gr-ref-1">1</a>]. On a noisy machine every iteration also adds errors. <b>At what noise level does Grover stop beating a classical search that uses the same number of queries — and how does that level change with the size of the problem?</b></p>
+        <p lang="es">El algoritmo de Grover encuentra un elemento marcado entre N con unas √N consultas, cuando una búsqueda clásica necesita unas N [<a href="#gr-ref-1">1</a>]. En una máquina con ruido, cada iteración también añade errores. <b>¿A partir de qué nivel de ruido Grover deja de ganar a una búsqueda clásica con el mismo número de consultas, y cómo cambia ese nivel con el tamaño del problema?</b></p>
+        <h3 class="mono exp-h"><span lang="en">Method</span><span lang="es">Método</span></h3>
+        <p lang="en">Density-matrix simulation of Grover with n = 2…5 qubits and one marked item. The oracle and the diffusion are applied as exact unitaries, and after every algorithmic step each qubit goes through a depolarizing channel with probability <i>p</i> [<a href="#gr-ref-2">2</a>]. We compare the success probability after <i>k</i> iterations with the best classical strategy that makes <i>k</i> queries and then guesses: (k + 1)/N.</p>
+        <p lang="es">Simulación con matriz de densidad de Grover con n = 2…5 qubits y un elemento marcado. El oráculo y la difusión se aplican como unitarios exactos, y después de cada paso del algoritmo cada qubit pasa por un canal despolarizante con probabilidad <i>p</i> [<a href="#gr-ref-2">2</a>]. Comparamos la probabilidad de éxito tras <i>k</i> iteraciones con la mejor estrategia clásica que hace <i>k</i> consultas y luego adivina: (k + 1)/N.</p>
+      </div>
+      <div class="exp-theory">
+        <h3 class="mono exp-h"><span lang="en">Expected</span><span lang="es">Esperado</span></h3>
+        <p class="formula mono">P(k) = sin²((2k + 1)θ),&nbsp; sin θ = 1/√N</p>
+        <p lang="en">Without noise the success probability oscillates and peaks near k ≈ (π/4)√N. Depolarizing noise pulls the state towards the maximally mixed state, so the oscillation is damped towards a random guess, 1/N.</p>
+        <p lang="es">Sin ruido, la probabilidad de éxito oscila y alcanza su máximo cerca de k ≈ (π/4)√N. El ruido despolarizante empuja el estado hacia el estado máximamente mezclado, así que la oscilación se amortigua hacia adivinar al azar, 1/N.</p>
+        <p class="formula mono">Δ(p) = max<sub>k≥1</sub> [P(k) − (k + 1)/N]</p>
+        <p lang="en">Advantage over classical search; it vanishes at a threshold p*.</p>
+        <p lang="es">Ventaja sobre la búsqueda clásica; se anula en un umbral p*.</p>
+      </div>
+    </div>
+
+    <figure class="fig wide" id="fig-a1">
+      <div class="fig-head mono"><span>FIG. A1</span><span class="fig-title"><span lang="en">SUCCESS PROBABILITY PER ITERATION</span><span lang="es">PROBABILIDAD DE ÉXITO POR ITERACIÓN</span></span><span class="live">LIVE</span></div>
+      <div class="controls" id="gr-controls"></div>
+      <div id="gr-chart-k" class="chart-wrap"></div>
+      <p class="readout mono" id="gr-readout"></p>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure A1.</span><span lang="es">Figura A1.</span></span>
+        <span lang="en">Success probability after k iterations without noise (cyan) and with the chosen noise (amber), against classical search with k queries (dashed). The horizontal line is a blind guess, 1/N.</span>
+        <span lang="es">Probabilidad de éxito tras k iteraciones sin ruido (cian) y con el ruido elegido (ámbar), frente a la búsqueda clásica con k consultas (discontinua). La línea horizontal es adivinar a ciegas, 1/N.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="fig wide" id="fig-a2">
+      <div class="fig-head mono"><span>FIG. A2</span><span class="fig-title"><span lang="en">WHEN THE ADVANTAGE DISAPPEARS</span><span lang="es">CUÁNDO DESAPARECE LA VENTAJA</span></span><span class="live">LIVE</span></div>
+      <div id="gr-chart-adv" class="chart-wrap"><p class="readout mono">…</p></div>
+      <p class="readout mono" id="gr-result"></p>
+      <div class="controls"><div class="row"><button type="button" class="btn" id="gr-csv"></button></div></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure A2.</span><span lang="es">Figura A2.</span></span>
+        <span lang="en">Advantage Δ(p) over classical search for n = 2…5 qubits. Where each curve crosses zero, a classical search with the same number of queries does at least as well.</span>
+        <span lang="es">Ventaja Δ(p) sobre la búsqueda clásica para n = 2…5 qubits. Donde cada curva cruza el cero, una búsqueda clásica con el mismo número de consultas lo hace igual o mejor.</span>
+      </figcaption>
+      <details class="repro">
+        <summary><span lang="en">Reproduce this experiment</span><span lang="es">Reproducir este experimento</span></summary>
+        <p lang="en">Simulation: <code>src/sim/groverNoise.ts</code> (<code>groverCurve</code>, <code>advantage</code>, <code>noiseThreshold</code>), on the density-matrix engine of the paper. Deterministic: no random numbers. Checks: <code>tests/groverNoise.test.ts</code> (noiseless curve equals sin²((2k+1)θ), agreement with the gate-level circuit of Fig. 1, full noise gives 1/N, monotonicity, existence of p*).</p>
+        <p lang="es">Simulación: <code>src/sim/groverNoise.ts</code> (<code>groverCurve</code>, <code>advantage</code>, <code>noiseThreshold</code>), sobre el motor de matriz de densidad del artículo. Determinista: sin números aleatorios. Comprobaciones: <code>tests/groverNoise.test.ts</code> (la curva sin ruido es sin²((2k+1)θ), coincide con el circuito de puertas de la Fig. 1, el ruido total da 1/N, monotonía, existencia de p*).</p>
+      </details>
+    </figure>
+
+    <div class="exp-grid">
+      <div>
+        <h3 class="mono exp-h"><span lang="en">What the model leaves out</span><span lang="es">Lo que el modelo deja fuera</span></h3>
+        <ul lang="en">
+          <li>The oracle and diffusion are not compiled into native gates. On hardware, a multi-controlled gate becomes many two-qubit gates, so the error per algorithmic step is much larger than one gate error.</li>
+          <li>Only depolarizing noise, the same on every qubit; no amplitude damping, crosstalk or readout error.</li>
+          <li>The classical baseline counts oracle queries, not wall-clock time.</li>
+        </ul>
+        <ul lang="es">
+          <li>El oráculo y la difusión no se compilan en puertas nativas. En hardware, una puerta multicontrolada se convierte en muchas puertas de dos qubits, así que el error por paso del algoritmo es mucho mayor que el error de una puerta.</li>
+          <li>Solo ruido despolarizante, igual en todos los qubits; sin amortiguamiento, diafonía ni error de lectura.</li>
+          <li>La referencia clásica cuenta consultas al oráculo, no tiempo real.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mono exp-h"><span lang="en">References</span><span lang="es">Referencias</span></h3>
+        <ol class="exp-refs">
+          <li id="gr-ref-1">L. K. Grover, “A fast quantum mechanical algorithm for database search,” Proc. 28th ACM STOC (1996) 212–219. arXiv:<a href="https://arxiv.org/abs/quant-ph/9605043">quant-ph/9605043</a></li>
+          <li id="gr-ref-2">M. A. Nielsen and I. L. Chuang, <i>Quantum Computation and Quantum Information</i>, Cambridge University Press (2010), §8.3. doi:<a href="https://doi.org/10.1017/CBO9780511976667">10.1017/CBO9780511976667</a></li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="sub-section exp" id="bb84">
+    <p class="stage mono"><span class="stage-n">B</span> <span lang="en">EXPERIMENT · QUANTUM KEY DISTRIBUTION</span><span lang="es">EXPERIMENTO · DISTRIBUCIÓN CUÁNTICA DE CLAVES</span></p>
+    <h2><span lang="en">BB84 with an eavesdropper and a noisy channel</span><span lang="es">BB84 con un espía y un canal con ruido</span></h2>
+
+    <div class="exp-grid">
+      <div>
+        <h3 class="mono exp-h"><span lang="en">Question</span><span lang="es">Pregunta</span></h3>
+        <p lang="en">BB84 promises that an eavesdropper cannot copy the key without leaving traces. But real channels are noisy too. <b>How much of the channel can Eve intercept before Alice and Bob notice, and how much noise can they tolerate before no secret key is possible at all?</b></p>
+        <p lang="es">BB84 promete que un espía no puede copiar la clave sin dejar rastro. Pero los canales reales también tienen ruido. <b>¿Cuánto del canal puede interceptar Eve antes de que Alice y Bob lo noten, y cuánto ruido pueden tolerar antes de que sea imposible obtener una clave secreta?</b></p>
+        <h3 class="mono exp-h"><span lang="en">Method</span><span lang="es">Método</span></h3>
+        <p lang="en">Alice sends single photons in random bases (Z or X) [<a href="#bb-ref-1">1</a>]. Eve intercepts a fraction <i>f</i> of them, measures in a random basis and resends what she saw. The channel flips each bit with probability <i>e</i>. Bob measures in random bases; they keep the bits where the bases match (sifting), disclose a 10 % sample to estimate the error rate (QBER) and abort if it exceeds the threshold. The simulation is photon by photon and seeded, so every run can be reproduced.</p>
+        <p lang="es">Alice envía fotones individuales en bases aleatorias (Z o X) [<a href="#bb-ref-1">1</a>]. Eve intercepta una fracción <i>f</i>, mide en una base aleatoria y reenvía lo que ha visto. El canal invierte cada bit con probabilidad <i>e</i>. Bob mide en bases aleatorias; se quedan con los bits en los que las bases coinciden (cribado), revelan una muestra del 10 % para estimar la tasa de error (QBER) y abortan si supera el umbral. La simulación es fotón a fotón y con semilla, así que cada ejecución se puede reproducir.</p>
+      </div>
+      <div class="exp-theory">
+        <h3 class="mono exp-h"><span lang="en">Expected</span><span lang="es">Esperado</span></h3>
+        <p class="formula mono">Q = a(1 − e) + e(1 − a),&nbsp; a = f / 4</p>
+        <p lang="en">An intercepted sifted photon is wrong one time in four (Eve picks the wrong basis half the time, and then Bob's result is a coin toss). Noise and Eve combine like two independent bit flips.</p>
+        <p lang="es">Un fotón cribado que Eve ha interceptado sale mal una vez de cada cuatro (Eve elige la base equivocada la mitad de las veces, y entonces el resultado de Bob es aleatorio). El ruido y Eve se combinan como dos inversiones de bit independientes.</p>
+        <p class="formula mono">r = 1 − 2 h(Q)</p>
+        <p lang="en">Asymptotic secret-key fraction after error correction and privacy amplification [<a href="#bb-ref-2">2</a>]: it reaches zero at Q ≈ 11 %.</p>
+        <p lang="es">Fracción asintótica de clave secreta tras la corrección de errores y la amplificación de privacidad [<a href="#bb-ref-2">2</a>]: llega a cero en Q ≈ 11 %.</p>
+      </div>
+    </div>
+
+    <figure class="fig wide" id="fig-e1">
+      <div class="fig-head mono"><span>FIG. B1</span><span class="fig-title"><span lang="en">BB84 RUN</span><span lang="es">EJECUCIÓN BB84</span></span><span class="live">LIVE</span></div>
+      <div class="controls" id="bb-controls"></div>
+      <div id="bb-metrics"></div>
+      <div id="bb-verdict" class="bb-verdict" aria-live="polite"></div>
+      <div class="bb-stream-wrap"><table class="bb-stream" id="bb-stream"></table></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure B1.</span><span lang="es">Figura B1.</span></span>
+        <span lang="en">One protocol run. The strip shows the first 24 photons: polarisation sent (— | for Z, ╱ ╲ for X), whether Eve intercepted it, Bob's basis and bit, and whether it was kept (sifted) or produced an error.</span>
+        <span lang="es">Una ejecución del protocolo. La franja muestra los 24 primeros fotones: polarización enviada (— | para Z, ╱ ╲ para X), si Eve lo interceptó, la base y el bit de Bob, y si se conservó (cribado) o produjo un error.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="fig wide" id="fig-e2">
+      <div class="fig-head mono"><span>FIG. B2</span><span class="fig-title"><span lang="en">DETECTING EVE</span><span lang="es">DETECTAR A EVE</span></span><span class="live">LIVE</span></div>
+      <div class="bb-charts">
+        <div id="bb-chart-qber" class="chart-wrap"></div>
+        <div id="bb-chart-rate" class="chart-wrap"></div>
+      </div>
+      <p class="readout mono" id="bb-result"></p>
+      <div class="controls"><div class="row"><button type="button" class="btn" id="bb-csv"></button></div></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure B2.</span><span lang="es">Figura B2.</span></span>
+        <span lang="en">Left: QBER as a function of the intercepted fraction for the current noise — theory (line) and simulation (points, 20 000 photons each, fixed seeds). Right: secret-key fraction 1 − 2h(Q); the dashed line is the abort threshold.</span>
+        <span lang="es">Izquierda: QBER en función de la fracción interceptada para el ruido actual: teoría (línea) y simulación (puntos, 20 000 fotones cada uno, semillas fijas). Derecha: fracción de clave secreta 1 − 2h(Q); la línea discontinua es el umbral de aborto.</span>
+      </figcaption>
+      <details class="repro">
+        <summary><span lang="en">Reproduce this experiment</span><span lang="es">Reproducir este experimento</span></summary>
+        <p lang="en">Simulation: <code>src/sim/bb84.ts</code> (<code>runBB84</code>, <code>qberTheory</code>, <code>keyRate</code>), seeded with <code>mulberry32</code>. Checks: <code>tests/bb84.test.ts</code> (no-Eve QBER = 0, full intercept ≈ 25 %, simulation vs closed form, 11 % limit). “Download data” saves the sweep plotted on the left.</p>
+        <p lang="es">Simulación: <code>src/sim/bb84.ts</code> (<code>runBB84</code>, <code>qberTheory</code>, <code>keyRate</code>), con semilla <code>mulberry32</code>. Comprobaciones: <code>tests/bb84.test.ts</code> (QBER = 0 sin Eve, ≈ 25 % interceptando todo, simulación frente a fórmula, límite del 11 %). «Descargar datos» guarda el barrido de la izquierda.</p>
+      </details>
+    </figure>
+
+    <div class="exp-grid">
+      <div>
+        <h3 class="mono exp-h"><span lang="en">What the model leaves out</span><span lang="es">Lo que el modelo deja fuera</span></h3>
+        <ul lang="en">
+          <li>Ideal single-photon source: no multi-photon pulses, so no photon-number-splitting attack.</li>
+          <li>No channel loss and perfect detectors (no dark counts, no detector side channels).</li>
+          <li>Only the intercept-resend attack; optimal collective attacks are what the 11 % bound covers.</li>
+          <li>Asymptotic key rate: finite-key corrections for short keys are not applied.</li>
+        </ul>
+        <ul lang="es">
+          <li>Fuente ideal de fotones individuales: sin pulsos multifotón, así que sin ataque de división de número de fotones.</li>
+          <li>Sin pérdidas en el canal y detectores perfectos (sin cuentas oscuras ni canales laterales en los detectores).</li>
+          <li>Solo el ataque de interceptar y reenviar; los ataques colectivos óptimos son los que cubre el límite del 11 %.</li>
+          <li>Tasa de clave asintótica: no se aplican las correcciones para claves finitas.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mono exp-h"><span lang="en">References</span><span lang="es">Referencias</span></h3>
+        <ol class="exp-refs">
+          <li id="bb-ref-1">C. H. Bennett and G. Brassard, “Quantum cryptography: Public key distribution and coin tossing,” Proc. IEEE Int. Conf. on Computers, Systems and Signal Processing, Bangalore, 1984, pp. 175–179. Reprinted in <i>Theoretical Computer Science</i> 560 (2014) 7–11, doi:<a href="https://doi.org/10.1016/j.tcs.2014.05.025">10.1016/j.tcs.2014.05.025</a></li>
+          <li id="bb-ref-2">P. W. Shor and J. Preskill, “Simple proof of security of the BB84 quantum key distribution protocol,” <i>Physical Review Letters</i> 85, 441 (2000). arXiv:<a href="https://arxiv.org/abs/quant-ph/0003004">quant-ph/0003004</a></li>
+        </ol>
+      </div>
+    </div>
+  </article>
+  <article class="sub-section exp" id="bench">
+    <p class="stage mono"><span class="stage-n">C</span> <span lang="en">EXPERIMENT · CLASSICAL SIMULATION</span><span lang="es">EXPERIMENTO · SIMULACIÓN CLÁSICA</span></p>
+    <h2><span lang="en">Simulating qubits: CPU vs GPU, on your own device</span><span lang="es">Simular qubits: CPU frente a GPU, en tu propio equipo</span></h2>
+
+    <div class="exp-grid">
+      <div>
+        <h3 class="mono exp-h"><span lang="en">Question</span><span lang="es">Pregunta</span></h3>
+        <p lang="en">Exact simulation needs 2ⁿ amplitudes and every gate touches all of them. GPUs run thousands of such updates in parallel. <b>From how many qubits does a GPU pay off over the CPU for state-vector simulation in a browser — and by how much?</b></p>
+        <p lang="es">La simulación exacta necesita 2ⁿ amplitudes y cada puerta las toca todas. Las GPU hacen miles de esas actualizaciones en paralelo. <b>¿A partir de cuántos qubits compensa la GPU frente a la CPU para simular el vector de estado en un navegador, y por cuánto?</b></p>
+        <h3 class="mono exp-h"><span lang="en">Method</span><span lang="es">Método</span></h3>
+        <p lang="en">The same workload runs on two engines written for this site: the paper's TypeScript state vector (CPU, double precision, one thread) and a WebGPU compute shader with the same pair-update kernel (GPU, single precision). One layer is a Hadamard on every qubit plus a chain of CNOTs. Before timing, both engines run the same circuit and their states are compared. Each size is repeated until at least 60 ms have elapsed.</p>
+        <p lang="es">La misma carga se ejecuta en dos motores escritos para esta web: el vector de estado en TypeScript del artículo (CPU, doble precisión, un hilo) y un shader de cómputo WebGPU con el mismo núcleo de actualización por pares (GPU, precisión simple). Una capa es una Hadamard en cada qubit más una cadena de CNOT. Antes de medir, los dos motores ejecutan el mismo circuito y se comparan sus estados. Cada tamaño se repite hasta acumular al menos 60 ms.</p>
+      </div>
+      <div class="exp-theory">
+        <h3 class="mono exp-h"><span lang="en">Expected</span><span lang="es">Esperado</span></h3>
+        <p class="formula mono">cost per layer ∝ (2n − 1) · 2ⁿ</p>
+        <p lang="en">Both engines grow exponentially. For few qubits the GPU should lose: each gate is a separate dispatch with a fixed launch cost. For many qubits the GPU's memory bandwidth and parallelism should win.</p>
+        <p lang="es">Los dos motores crecen de forma exponencial. Con pocos qubits la GPU debería perder: cada puerta es un lanzamiento aparte con un coste fijo. Con muchos qubits deberían ganar el ancho de banda de memoria y el paralelismo de la GPU.</p>
+        <p class="notice"><b><span lang="en">NO FIXED NUMBERS</span><span lang="es">SIN CIFRAS FIJAS</span></b><span lang="en">The results below are measured live on your device; nothing is pre-filled.</span><span lang="es">Los resultados de abajo se miden en vivo en tu equipo; no hay nada precargado.</span></p>
+      </div>
+    </div>
+
+    <figure class="fig wide" id="fig-c1">
+      <div class="fig-head mono"><span>FIG. C1</span><span class="fig-title"><span lang="en">TIME PER LAYER AND SPEED-UP</span><span lang="es">TIEMPO POR CAPA Y ACELERACIÓN</span></span><span class="live">LIVE</span></div>
+      <p class="readout mono" id="bn-env"></p>
+      <div class="controls" id="bn-controls"></div>
+      <p class="readout mono" id="bn-check"></p>
+      <div class="bb-charts">
+        <div id="bn-chart-time" class="chart-wrap"></div>
+        <div id="bn-chart-speed" class="chart-wrap"></div>
+      </div>
+      <p class="readout mono" id="bn-result"></p>
+      <div class="dtable-wrap"><table class="dtable" id="bn-table"></table></div>
+      <figcaption>
+        <span class="fig-num"><span lang="en">Figure C1.</span><span lang="es">Figura C1.</span></span>
+        <span lang="en">Left: milliseconds per layer on a logarithmic axis (amber: CPU, cyan: GPU). Right: speed-up of the GPU over the CPU; above the dashed line the GPU is faster.</span>
+        <span lang="es">Izquierda: milisegundos por capa en eje logarítmico (ámbar: CPU, cian: GPU). Derecha: aceleración de la GPU respecto a la CPU; por encima de la línea discontinua la GPU es más rápida.</span>
+      </figcaption>
+      <details class="repro">
+        <summary><span lang="en">Reproduce this experiment</span><span lang="es">Reproducir este experimento</span></summary>
+        <p lang="en">Engines: <code>src/sim/statevector.ts</code> (CPU) and <code>src/sim/gpu.ts</code> (WebGPU, WGSL shader). Workload and timing: <code>src/sim/bench.ts</code>. Checks: <code>tests/bench.test.ts</code> (the GPU's pair indexing visits every amplitude exactly once). “Download data” saves your measurements together with a description of the device.</p>
+        <p lang="es">Motores: <code>src/sim/statevector.ts</code> (CPU) y <code>src/sim/gpu.ts</code> (WebGPU, shader WGSL). Carga y medición: <code>src/sim/bench.ts</code>. Comprobaciones: <code>tests/bench.test.ts</code> (la indexación por pares de la GPU recorre cada amplitud exactamente una vez). «Descargar datos» guarda tus medidas junto con una descripción del equipo.</p>
+      </details>
+    </figure>
+
+    <div class="exp-grid">
+      <div>
+        <h3 class="mono exp-h"><span lang="en">What the comparison leaves out</span><span lang="es">Lo que la comparación deja fuera</span></h3>
+        <ul lang="en">
+          <li>Different precision: float64 on the CPU, float32 on the GPU (WebGPU has no general double support). The correctness check shows the difference.</li>
+          <li>The CPU engine uses a single thread; a multi-threaded or SIMD version would be faster.</li>
+          <li>GPU times include command submission and waiting for completion, not just the kernels.</li>
+          <li>Browser, drivers, power settings and temperature change the numbers; compare runs on the same device.</li>
+        </ul>
+        <ul lang="es">
+          <li>Precisión distinta: float64 en la CPU y float32 en la GPU (WebGPU no tiene soporte general de doble precisión). La comprobación de corrección muestra la diferencia.</li>
+          <li>El motor de CPU usa un solo hilo; una versión multihilo o con SIMD sería más rápida.</li>
+          <li>Los tiempos de GPU incluyen el envío de órdenes y la espera a que terminen, no solo los núcleos.</li>
+          <li>El navegador, los drivers, el modo de energía y la temperatura cambian las cifras; compara ejecuciones en el mismo equipo.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mono exp-h"><span lang="en">References</span><span lang="es">Referencias</span></h3>
+        <ol class="exp-refs">
+          <li>W3C, “WebGPU” and “WebGPU Shading Language”, <a href="https://www.w3.org/TR/webgpu/">w3.org/TR/webgpu</a> · <a href="https://www.w3.org/TR/WGSL/">w3.org/TR/WGSL</a></li>
+          <li>M. A. Nielsen and I. L. Chuang, <i>Quantum Computation and Quantum Information</i>, Cambridge University Press (2010). doi:<a href="https://doi.org/10.1017/CBO9780511976667">10.1017/CBO9780511976667</a></li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <p class="mono foot-logo">Q-DAY</p>
+      <p><span lang="en">An open research lab on quantum computing and the post-quantum transition.</span><span lang="es">Un laboratorio abierto sobre computación cuántica y la transición post-cuántica.</span></p>
+      <p class="dim"><span lang="en">Independent student project by Daniel Ramirez Atienza. Not affiliated with, reviewed or endorsed by any university or company.</span><span lang="es">Proyecto independiente de estudiante de Daniel Ramirez Atienza. Sin afiliación, revisión ni aval de ninguna universidad o empresa.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Lab">
+      <p class="mono foot-h"><span lang="en">Explore</span><span lang="es">Explorar</span></p>
+      <a href="./"><span lang="en">Home</span><span lang="es">Inicio</span></a>
+      <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Laboratorio 3D</span></a>
+      <a href="watch.html">Q-Day Watch</a>
+      <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+      <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+      <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+    </nav>
+    <nav class="foot-col" aria-label="Research">
+      <p class="mono foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
+      <a href="paper.html"><span lang="en">Working paper</span><span lang="es">Documento de trabajo</span></a>
+      <a href="experiments.html"><span lang="en">Experiments</span><span lang="es">Experimentos</span></a>
+      <a href="data.html"><span lang="en">Open data</span><span lang="es">Datos abiertos</span></a>
+      <a href="timeline.html"><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></a>
+    </nav>
+    <div class="foot-col">
+      <p class="mono foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
+      <p class="mono foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day</i> (v0.3.0). <span lang="en">DOI pending.</span><span lang="es">DOI pendiente.</span></p>
+      <p class="dim"><span lang="en">Code MIT · Text and data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
+    </div>
+  </div>
+  <p class="foot-base mono"><span>v0.3.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
+</footer>
+
+<script type="module" src="/src/experiments.ts"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-Day — an open, sourced record of how close quantum computers are to breaking public-key cryptography</title>
+  <meta name="title-en" content="Q-Day — an open, sourced record of how close quantum computers are to breaking public-key cryptography" />
+  <meta name="title-es" content="Q-Day — un registro abierto y con fuentes de cuánto les falta a los ordenadores cuánticos para romper la criptografía de clave pública" />
+  <meta name="description" content="Independent student research: an open, sourced, versioned dataset of quantum resource estimates for breaking RSA and elliptic curves, the paper that reads it, and live indicators of how close Q-Day is." />
+  <meta name="author" content="Daniel Ramirez Atienza" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='25' font-family='Georgia,serif' font-size='24'%3E%CF%88%3C/text%3E%3C/svg%3E" />
+  <!--boot-->
+  <style>
+    /* paint the dark background before any CSS/JS arrives, and keep the page hidden until
+       its styles are applied (avoids a flash of unstyled, blue-link content between pages) */
+    html { background: #050608; color-scheme: dark; }
+    body { margin: 0; background: #050608; }
+    body:not(.ready) { visibility: hidden; animation: qd-boot 0s 2.5s forwards; }
+    @keyframes qd-boot { to { visibility: visible; } }
+  </style>
+  <noscript><style>body { visibility: visible !important; }</style></noscript>
+  <!--/boot-->
+</head>
+<body class="sub front">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+
+<header class="topbar mono">
+  <a href="./" class="brand" aria-current="page">Q-DAY <span class="dim hide-sm">/ OPEN RESEARCH LAB</span></a>
+  <nav class="mainnav" aria-label="Main / Principal">
+    <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Lab 3D</span></a>
+    <a href="watch.html">Q-Day Watch</a>
+    <div class="navdrop">
+      <button type="button" class="navdrop-btn" aria-expanded="false" aria-haspopup="true" aria-controls="menu-research"><span lang="en">Research</span><span lang="es">Investigación</span> <span class="caret" aria-hidden="true">▾</span></button>
+      <div class="navdrop-menu" id="menu-research" role="menu" hidden>
+        <a href="paper.html" role="menuitem"><b><span lang="en">Paper</span><span lang="es">Artículo</span></b><small><span lang="en">Model, figures, validation</span><span lang="es">Modelo, figuras, validación</span></small></a>
+        <a href="experiments.html" role="menuitem"><b><span lang="en">Experiments</span><span lang="es">Experimentos</span></b><small><span lang="en">Grover · BB84 · CPU vs GPU</span><span lang="es">Grover · BB84 · CPU frente a GPU</span></small></a>
+        <a href="data.html" role="menuitem"><b><span lang="en">Data</span><span lang="es">Datos</span></b><small><span lang="en">Hardware, RSA-2048, PQC</span><span lang="es">Hardware, RSA-2048, PQC</span></small></a>
+        <a href="timeline.html" role="menuitem"><b><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></b><small><span lang="en">Key researchers and milestones</span><span lang="es">Investigadores e hitos clave</span></small></a>
+      </div>
+    </div>
+    <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+    <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+  </nav>
+  <a href="contribute.html" class="navcta"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+  <nav aria-label="Language / Idioma" class="lang-switch">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+  </nav>
+</header>
+
+<main id="main">
+  <header class="page-head front-head">
+    <p class="kicker mono"><span lang="en">Independent student research · v0.3</span><span lang="es">Investigación independiente de estudiante · v0.3</span></p>
+    <h1>Q-Day</h1>
+    <p class="lede">
+      <span lang="en">How close is a quantum computer that breaks RSA and elliptic-curve cryptography? Q-Day keeps an open, sourced and versioned record of the published resource estimates, reads it on equal terms and tracks how far today's hardware is from them.</span>
+      <span lang="es">¿Cuánto falta para un ordenador cuántico que rompa RSA y la criptografía de curva elíptica? Q-Day mantiene un registro abierto, con fuentes y versionado de las estimaciones de recursos publicadas, lo lee en igualdad de condiciones y sigue a qué distancia está el hardware actual.</span>
+    </p>
+    <p class="byline front-by">Daniel Ramirez Atienza
+      <span class="affil"><span lang="en">Computer Engineering student (cybersecurity). Not affiliated with any institution.</span><span lang="es">Estudiante de Ingeniería Informática (ciberseguridad). Sin afiliación institucional.</span></span>
+    </p>
+  </header>
+
+  <!-- Q-Day Watch -->
+  <section class="sub-section" aria-labelledby="h-watch">
+    <h2 id="h-watch" class="front-h"><span class="mono front-n">01</span> Q-Day Watch</h2>
+    <div class="w-grid front-watch">
+      <div class="w-card amber"><p class="w-k mono"><span lang="en">Qubits needed · RSA-2048</span><span lang="es">Qubits necesarios · RSA-2048</span></p><p class="w-big mono" data-f="needed">…</p><p class="w-sub2" data-f="neededWho">…</p></div>
+      <div class="w-card cyan"><p class="w-k mono"><span lang="en">Largest verified processor</span><span lang="es">Mayor procesador verificado</span></p><p class="w-big mono" data-f="largest">…</p><p class="w-sub2" data-f="largestWho">…</p></div>
+      <div class="w-card red"><p class="w-k mono"><span lang="en">Gap</span><span lang="es">Distancia</span></p><p class="w-big mono" data-f="gap">…</p><p class="w-sub2"><span lang="en">in physical qubits; the estimates also assume 0.1 % gate errors</span><span lang="es">en qubits físicos; las estimaciones suponen además errores de puerta del 0,1 %</span></p></div>
+      <a class="w-card green front-more" href="watch.html"><p class="w-k mono"><span lang="en">Indicators and monthly bulletin</span><span lang="es">Indicadores y boletín mensual</span></p><p class="w-sub2"><span lang="en">Computed from the open datasets, with an RSS feed.</span><span lang="es">Calculados a partir de los datasets abiertos, con feed RSS.</span></p><p class="w-foot mono"><span lang="en">Open Q-Day Watch</span><span lang="es">Abrir Q-Day Watch</span> →</p></a>
+    </div>
+  </section>
+
+  <!-- Dataset -->
+  <section class="sub-section" aria-labelledby="h-data">
+    <h2 id="h-data" class="front-h"><span class="mono front-n">02</span> <span lang="en">The dataset</span><span lang="es">El dataset</span></h2>
+    <div class="front-panel">
+      <p class="front-lead">
+        <span lang="en"><b data-f="dsRows">…</b> published estimates from <b data-f="dsPapers">…</b> papers for RSA-2048 and 256-bit elliptic curves. Every value is checked against the paper's own text, the place is recorded, and the assumptions sit next to the numbers.</span>
+        <span lang="es"><b data-f="dsRows">…</b> estimaciones publicadas en <b data-f="dsPapers">…</b> artículos para RSA-2048 y curvas elípticas de 256 bits. Cada valor está comprobado en el texto del propio artículo, se anota dónde y los supuestos están junto a las cifras.</span>
+      </p>
+      <ol class="front-findings">
+        <li><b class="mono" data-f="dropFactor">…</b><span lang="en">fewer physical qubits for RSA-2048 in <span data-f="dropYears">…</span> years, on the same assumed hardware</span><span lang="es">menos qubits físicos para RSA-2048 en <span data-f="dropYears">…</span> años, con el mismo hardware supuesto</span></li>
+        <li><b class="mono" data-f="eccFactor">…</b><span lang="en">fewer qubits for a 256-bit curve than for RSA-2048, under identical assumptions</span><span lang="es">menos qubits para una curva de 256 bits que para RSA-2048, con supuestos idénticos</span></li>
+        <li><b class="mono" data-f="errFactor">…</b><span lang="en">fewer qubits just by assuming a lower physical error rate</span><span lang="es">menos qubits solo por suponer una tasa de error física menor</span></li>
+      </ol>
+      <div class="front-actions mono">
+        <a class="cta" href="data.html#rsa"><span lang="en">Explore the data</span><span lang="es">Explorar los datos</span> →</a>
+        <a class="btn" href="data/estimates.json" download>JSON</a>
+        <a class="btn" href="data.html#method"><span lang="en">Method</span><span lang="es">Método</span></a>
+        <a class="btn" href="contribute.html"><span lang="en">Report an error or a missing paper</span><span lang="es">Avisar de un error o de un artículo que falta</span></a>
+      </div>
+      <p class="mono cite front-cite">Ramirez Atienza, D. (2026). <i>Q-Day open datasets</i> (v0.3.0). CC BY 4.0. <span lang="en">DOI pending.</span><span lang="es">DOI pendiente.</span></p>
+    </div>
+  </section>
+
+  <!-- Paper -->
+  <section class="sub-section" aria-labelledby="h-paper">
+    <h2 id="h-paper" class="front-h"><span class="mono front-n">03</span> <span lang="en">The paper</span><span lang="es">El artículo</span></h2>
+    <a class="front-panel front-paper" href="paper.html">
+      <p class="w-k mono"><span lang="en">Working paper · v0.3.0 · data descriptor and synthesis</span><span lang="es">Documento de trabajo · v0.3.0 · descripción del dataset y síntesis</span></p>
+      <p class="front-title"><span lang="en">Breaking RSA and elliptic curves with a quantum computer: an open, sourced dataset of resource estimates</span><span lang="es">Romper RSA y las curvas elípticas con un ordenador cuántico: un dataset abierto y con fuentes de estimaciones de recursos</span></p>
+      <p class="w-sub2"><span lang="en">What the dataset holds and how it is checked, what the estimates show, the distance to verified hardware, the migration deadline, and an exact noisy simulator that shows why errors set the pace. Every number is computed live by tested code.</span><span lang="es">Qué contiene el dataset y cómo se comprueba, qué muestran las estimaciones, la distancia al hardware verificado, el plazo de migración y un simulador exacto con ruido que muestra por qué los errores marcan el ritmo. Cada cifra se calcula en vivo con código con tests.</span></p>
+      <p class="w-foot mono"><span lang="en">Read the paper</span><span lang="es">Leer el artículo</span> →</p>
+    </a>
+  </section>
+
+  <!-- Explore -->
+  <section class="sub-section front-last" aria-labelledby="h-more">
+    <h2 id="h-more" class="front-h"><span class="mono front-n">04</span> <span lang="en">Explore</span><span lang="es">Explorar</span></h2>
+    <div class="w-grid">
+      <a class="w-card amber front-more" href="lab.html"><p class="w-k mono"><span lang="en">3D lab</span><span lang="es">Laboratorio 3D</span></p><p class="w-sub2"><span lang="en">Descend through an illustrated cryostat, play with a simulated five-qubit chip and try the Mosca calculator.</span><span lang="es">Desciende por un criostato ilustrado, juega con un chip simulado de cinco qubits y prueba la calculadora de Mosca.</span></p><p class="w-foot mono"><span lang="en">Enter · WebGL</span><span lang="es">Entrar · WebGL</span> →</p></a>
+      <a class="w-card cyan front-more" href="experiments.html"><p class="w-k mono"><span lang="en">Experiments</span><span lang="es">Experimentos</span></p><p class="w-sub2"><span lang="en">Grover under noise, BB84 with an eavesdropper, and the simulator on CPU vs GPU.</span><span lang="es">Grover con ruido, BB84 con espía y el simulador en CPU frente a GPU.</span></p><p class="w-foot mono">→</p></a>
+      <a class="w-card front-more" href="literature.html"><p class="w-k mono"><span lang="en">Literature</span><span lang="es">Literatura</span></p><p class="w-sub2"><span lang="en">New papers on quantum cryptanalysis and hardware.</span><span lang="es">Artículos nuevos sobre criptoanálisis cuántico y hardware.</span></p><p class="w-foot mono">→</p></a>
+      <a class="w-card green front-more" href="forum.html"><p class="w-k mono"><span lang="en">Forum</span><span lang="es">Foro</span></p><p class="w-sub2"><span lang="en">Question a figure, propose an experiment, share a paper.</span><span lang="es">Cuestiona una figura, propón un experimento, comparte un artículo.</span></p><p class="w-foot mono">→</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <p class="mono foot-logo">Q-DAY</p>
+      <p><span lang="en">An open research lab on quantum computing and the post-quantum transition.</span><span lang="es">Un laboratorio abierto sobre computación cuántica y la transición post-cuántica.</span></p>
+      <p class="dim"><span lang="en">Independent student project by Daniel Ramirez Atienza. Not affiliated with, reviewed or endorsed by any university or company.</span><span lang="es">Proyecto independiente de estudiante de Daniel Ramirez Atienza. Sin afiliación, revisión ni aval de ninguna universidad o empresa.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Lab">
+      <p class="mono foot-h"><span lang="en">Explore</span><span lang="es">Explorar</span></p>
+      <a href="./"><span lang="en">Home</span><span lang="es">Inicio</span></a>
+      <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Laboratorio 3D</span></a>
+      <a href="watch.html">Q-Day Watch</a>
+      <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+      <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+      <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+    </nav>
+    <nav class="foot-col" aria-label="Research">
+      <p class="mono foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
+      <a href="paper.html"><span lang="en">Working paper</span><span lang="es">Documento de trabajo</span></a>
+      <a href="experiments.html"><span lang="en">Experiments</span><span lang="es">Experimentos</span></a>
+      <a href="data.html"><span lang="en">Open data</span><span lang="es">Datos abiertos</span></a>
+      <a href="timeline.html"><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></a>
+    </nav>
+    <div class="foot-col">
+      <p class="mono foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
+      <p class="mono foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day</i> (v0.3.0). <span lang="en">DOI pending.</span><span lang="es">DOI pendiente.</span></p>
+      <p class="dim"><span lang="en">Code MIT · Text and data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
+    </div>
+  </div>
+  <p class="foot-base mono"><span>v0.3.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
+</footer>
+
+<script type="module" src="/src/home.ts"></script>
+</body>
+</html>

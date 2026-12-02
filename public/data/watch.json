@@ -1,0 +1,39 @@
+{
+ "name": "Q-Day Watch bulletin",
+ "license": "CC-BY-4.0",
+ "notes": "One short issue per month. Every item links to a source already in the Q-Day datasets. Issue 1 is a baseline: where things stand, not what changed this month.",
+ "issues": [
+  {
+   "id": "2026-12",
+   "number": 1,
+   "date": "2026-12-02",
+   "title": { "en": "Baseline: where Q-Day stands", "es": "Punto de partida: dónde está el Q-Day" },
+   "lede": {
+    "en": "The first issue sets the baseline that later issues will update: how many qubits breaking RSA-2048 is estimated to need, how many the largest processors have, and where the migration to post-quantum cryptography stands.",
+    "es": "El primer número fija el punto de partida que los siguientes irán actualizando: cuántos qubits se estima que hacen falta para romper RSA-2048, cuántos tienen los procesadores más grandes y en qué punto está la migración a criptografía post-cuántica."
+   },
+   "items": [
+    { "tag": "estimate",
+      "en": "The most recent published estimate puts RSA-2048 within reach of fewer than one million noisy qubits running for under a week — about twenty times fewer than the 2019 estimate, with the same hardware assumptions.",
+      "es": "La estimación publicada más reciente sitúa RSA-2048 al alcance de menos de un millón de qubits ruidosos funcionando menos de una semana: unas veinte veces menos que la estimación de 2019, con las mismas hipótesis de hardware.",
+      "source": "arXiv:2505.15917" },
+    { "tag": "hardware",
+      "en": "The largest verified gate-based processor in our dataset has 280 physical qubits (neutral atoms, 2023). Superconducting and trapped-ion processors sit around 100. Qubit counts across technologies are not directly comparable.",
+      "es": "El mayor procesador de puertas verificado en nuestro dataset tiene 280 qubits físicos (átomos neutros, 2023). Los procesadores superconductores y de iones atrapados rondan los 100. Los recuentos entre tecnologías no son directamente comparables.",
+      "source": "arXiv:2312.03982" },
+    { "tag": "error-correction",
+      "en": "Error correction below threshold has been demonstrated: a surface-code memory whose logical error falls as the code grows, on a 105-qubit chip. It is the behaviour that large fault-tolerant machines depend on.",
+      "es": "Se ha demostrado corrección de errores por debajo del umbral: una memoria con código de superficie cuyo error lógico baja al crecer el código, en un chip de 105 qubits. Es el comportamiento del que dependen las grandes máquinas tolerantes a fallos.",
+      "source": "arXiv:2408.13687" },
+    { "tag": "standards",
+      "en": "Three post-quantum standards are in force since August 2024 (ML-KEM, ML-DSA, SLH-DSA), and HQC was selected in March 2025 as a second key-encapsulation scheme.",
+      "es": "Hay tres estándares post-cuánticos en vigor desde agosto de 2024 (ML-KEM, ML-DSA, SLH-DSA), y HQC fue seleccionado en marzo de 2025 como segundo esquema de encapsulado de claves.",
+      "source": "doi:10.6028/NIST.FIPS.203" },
+    { "tag": "reading",
+      "en": "What it means: the gap between the qubits needed and the qubits that exist is still more than three orders of magnitude, but it has been closing from both sides — and the algorithmic side moves without any new hardware.",
+      "es": "Qué significa: la distancia entre los qubits necesarios y los que existen sigue siendo de más de tres órdenes de magnitud, pero se está cerrando por los dos lados, y el lado algorítmico avanza sin necesidad de hardware nuevo.",
+      "source": null }
+   ]
+  }
+ ]
+}

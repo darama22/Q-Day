@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D lab — Q-Day</title>
+  <meta name="title-en" content="3D lab — Q-Day" />
+  <meta name="title-es" content="Laboratorio 3D — Q-Day" />
+  <meta name="description" content="An illustrated descent into a quantum computer: the cryostat stage by stage, a simulated five-qubit chip and the Mosca calculator." />
+  <meta name="author" content="Daniel Ramirez Atienza" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='25' font-family='Georgia,serif' font-size='24'%3E%CF%88%3C/text%3E%3C/svg%3E" />
+  <!--boot-->
+  <style>
+    /* paint the dark background before any CSS/JS arrives, and keep the page hidden until
+       its styles are applied (avoids a flash of unstyled, blue-link content between pages) */
+    html { background: #050608; color-scheme: dark; }
+    body { margin: 0; background: #050608; }
+    body:not(.ready) { visibility: hidden; animation: qd-boot 0s 2.5s forwards; }
+    @keyframes qd-boot { to { visibility: visible; } }
+  </style>
+  <noscript><style>body { visibility: visible !important; }</style></noscript>
+  <!--/boot-->
+</head>
+<body class="home">
+<a class="skip" href="#ch-1"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+
+<canvas id="qpu" role="img" aria-label="Illustrated dilution refrigerator with a five-qubit chip / Criostato de dilución ilustrado con un chip de cinco qubits"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<header class="topbar mono">
+  <a href="./" class="brand">Q-DAY <span class="dim hide-sm">/ OPEN RESEARCH LAB</span></a>
+  <nav class="mainnav" aria-label="Main / Principal">
+    <a href="lab.html" aria-current="page"><span lang="en">3D lab</span><span lang="es">Lab 3D</span></a>
+    <a href="watch.html">Q-Day Watch</a>
+    <div class="navdrop">
+      <button type="button" class="navdrop-btn" aria-expanded="false" aria-haspopup="true" aria-controls="menu-research"><span lang="en">Research</span><span lang="es">Investigación</span> <span class="caret" aria-hidden="true">▾</span></button>
+      <div class="navdrop-menu" id="menu-research" role="menu" hidden>
+        <a href="paper.html" role="menuitem"><b><span lang="en">Paper</span><span lang="es">Artículo</span></b><small><span lang="en">Model, figures, validation</span><span lang="es">Modelo, figuras, validación</span></small></a>
+        <a href="experiments.html" role="menuitem"><b><span lang="en">Experiments</span><span lang="es">Experimentos</span></b><small><span lang="en">Grover · BB84 · CPU vs GPU</span><span lang="es">Grover · BB84 · CPU frente a GPU</span></small></a>
+        <a href="data.html" role="menuitem"><b><span lang="en">Data</span><span lang="es">Datos</span></b><small><span lang="en">Hardware, RSA-2048, PQC</span><span lang="es">Hardware, RSA-2048, PQC</span></small></a>
+        <a href="timeline.html" role="menuitem"><b><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></b><small><span lang="en">Key researchers and milestones</span><span lang="es">Investigadores e hitos clave</span></small></a>
+      </div>
+    </div>
+    <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+    <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+  </nav>
+  <a href="contribute.html" class="navcta"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+  <nav aria-label="Language / Idioma" class="lang-switch">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+  </nav>
+</header>
+
+<!-- Depth gauge: where the camera is inside the cryostat -->
+<aside class="gauge mono" aria-label="Depth / Profundidad">
+  <div class="gauge-readout"><span class="dim">T ≈</span> <span id="gauge-temp">300 K</span><sup>*</sup></div>
+  <ol id="gauge-list">
+    <li data-k="1"><button type="button" data-go="ch-1" aria-label="Go to 300 K">300 K</button></li><li data-k="2"><button type="button" data-go="ch-2" aria-label="Go to 50 K">50 K</button></li><li data-k="3"><button type="button" data-go="ch-3" aria-label="Go to 4 K">4 K</button></li><li data-k="4"><button type="button" data-go="ch-4" aria-label="Go to 1 K">1 K</button></li><li data-k="5"><button type="button" data-go="ch-5" aria-label="Go to 100 mK">100 mK</button></li><li data-k="6"><button type="button" data-go="ch-6" aria-label="Go to 10 mK">10 mK</button></li><li data-k="7"><button type="button" data-go="ch-7" aria-label="Go to QPU">QPU</button></li>
+  </ol>
+  <div class="gauge-track"><span id="gauge-fill"></span></div>
+</aside>
+
+<main id="descent">
+
+  <!-- 0 · overview -->
+  <section class="chapter intro" id="top" data-k="0">
+    <div class="intro-copy">
+      <p class="kicker mono"><span lang="en">3D lab · illustrated model, simulated qubits</span><span lang="es">Laboratorio 3D · modelo ilustrativo, qubits simulados</span></p>
+      <h1>Q-Day</h1>
+      <p class="subtitle">
+        <span lang="en">An open research lab on quantum computing and the post-quantum transition</span>
+        <span lang="es">Un laboratorio abierto sobre computación cuántica y la transición post-cuántica</span>
+      </p>
+      <p class="byline">Daniel Ramirez Atienza
+        <span class="affil"><span lang="en">Computer Engineering student (cybersecurity). Not affiliated with any institution.</span><span lang="es">Estudiante de Ingeniería Informática (ciberseguridad). Sin afiliación institucional.</span></span>
+      </p>
+      <a class="watch-strip mono" id="watch-strip" href="watch.html" hidden></a>
+    </div>
+    <a href="#ch-1" class="descend mono"><span class="descend-line"></span><span lang="en">SCROLL TO DESCEND</span><span lang="es">DESLIZA PARA DESCENDER</span></a>
+  </section>
+
+  <!-- 1 · 300 K -->
+  <section class="chapter" id="ch-1" data-k="1">
+    <div class="card">
+      <p class="stage mono"><span class="stage-n">01</span> <span lang="en">TOP FLANGE</span><span lang="es">BRIDA SUPERIOR</span> · ≈ 300 K<sup>*</sup></p>
+      <h2><span lang="en">A clock is ticking on public-key cryptography.</span><span lang="es">La criptografía de clave pública tiene una cuenta atrás.</span></h2>
+      <p lang="en">RSA and elliptic-curve cryptography protect almost every connection on the internet. Shor's algorithm would break both on a large, fault-tolerant quantum computer. The day that becomes possible has a name: <em>Q-Day</em>.</p>
+      <p lang="es">RSA y la criptografía de curva elíptica protegen casi todas las conexiones de internet. El algoritmo de Shor rompería ambas en un ordenador cuántico grande y tolerante a fallos. El día en que eso sea posible tiene nombre: <em>Q-Day</em>.</p>
+      <p class="cite-line mono">Shor, SIAM J. Comput. 26 (1997) · <a href="paper.html#s1">§ 01 →</a></p>
+    </div>
+  </section>
+
+  <!-- 2 · 50 K -->
+  <section class="chapter" id="ch-2" data-k="2">
+    <div class="card card-wide">
+      <p class="stage mono"><span class="stage-n">02</span> <span lang="en">FIRST STAGE</span><span lang="es">PRIMERA ETAPA</span> · ≈ 50 K<sup>*</sup></p>
+      <h2><span lang="en">Harvest now, decrypt later.</span><span lang="es">Guardar ahora, descifrar después.</span></h2>
+      <p lang="en">If your data must stay secret for <b>x</b> years and migrating takes <b>y</b> years, you are already late when <b>x + y</b> exceeds <b>z</b>, the years until Q-Day. Try it:</p>
+      <p lang="es">Si tus datos deben seguir siendo secretos <b>x</b> años y migrar lleva <b>y</b> años, ya llegas tarde cuando <b>x + y</b> supera <b>z</b>, los años que faltan para el Q-Day. Pruébalo:</p>
+
+      <div class="mosca" id="mosca">
+        <div class="mosca-eq mono" aria-hidden="true">
+          <span class="mx">x</span> + <span class="my">y</span> <span id="mosca-op">&lt;</span> <span class="mz">z</span>
+        </div>
+        <div class="mosca-sliders">
+          <label class="mono" for="mosca-x"><span class="mx">x</span> <span lang="en">shelf life of the data</span><span lang="es">vida útil de los datos</span></label>
+          <input id="mosca-x" type="range" min="0" max="50" step="1" value="10" />
+          <output id="mosca-x-out" class="mono" for="mosca-x"></output>
+
+          <label class="mono" for="mosca-y"><span class="my">y</span> <span lang="en">time to migrate</span><span lang="es">tiempo de migración</span></label>
+          <input id="mosca-y" type="range" min="0" max="20" step="1" value="5" />
+          <output id="mosca-y-out" class="mono" for="mosca-y"></output>
+
+          <label class="mono" for="mosca-z"><span class="mz">z</span> <span lang="en">years until Q-Day (your assumption)</span><span lang="es">años hasta el Q-Day (tu hipótesis)</span></label>
+          <input id="mosca-z" type="range" min="1" max="40" step="1" value="15" />
+          <output id="mosca-z-out" class="mono" for="mosca-z"></output>
+        </div>
+        <div id="mosca-chart" class="mosca-chart"></div>
+        <div class="mosca-verdict">
+          <span id="mosca-badge" class="mosca-badge mono"></span>
+          <span id="mosca-text" class="mosca-text" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <p class="cite-line mono">Mosca, IEEE S&amp;P 16(5) (2018) · <span lang="en">z is your assumption, not a forecast; sourced estimates in</span><span lang="es">z es tu hipótesis, no una predicción; estimaciones con fuente en</span> <a href="watch.html">Q-Day Watch</a> · <a href="paper.html#s5"><span lang="en">paper §5</span><span lang="es">artículo §5</span></a></p>
+    </div>
+  </section>
+
+  <!-- 3 · 4 K -->
+  <section class="chapter" id="ch-3" data-k="3">
+    <div class="card">
+      <p class="stage mono"><span class="stage-n">03</span> <span lang="en">SECOND STAGE</span><span lang="es">SEGUNDA ETAPA</span> · ≈ 4 K<sup>*</sup></p>
+      <h2><span lang="en">Noise is the enemy.</span><span lang="es">El ruido es el enemigo.</span></h2>
+      <div class="stat mono"><span class="c">94.5%</span> <span class="arrow">→</span> <span class="a">24.4%</span></div>
+      <p lang="en">Grover's search on three qubits finds the right answer 94.5% of the time on a perfect machine. Add 2% depolarizing and 1% amplitude-damping noise per gate and it drops to 24.4%, close to guessing (12.5%). Deep circuits like Shor's need error correction.</p>
+      <p lang="es">La búsqueda de Grover con tres qubits acierta el 94,5% de las veces en una máquina perfecta. Con un 2% de ruido despolarizante y un 1% de amortiguamiento por puerta baja al 24,4%, cerca de adivinar al azar (12,5%). Circuitos profundos como el de Shor necesitan corrección de errores.</p>
+      <p class="cite-line mono"><span lang="en">Our simulation · reproducible</span><span lang="es">Nuestra simulación · reproducible</span> · <a id="link-grover" href="paper.html#fig5">Fig. 5 →</a></p>
+    </div>
+  </section>
+
+  <!-- 4 · 1 K -->
+  <section class="chapter" id="ch-4" data-k="4">
+    <div class="card">
+      <p class="stage mono"><span class="stage-n">04</span> <span lang="en">STILL</span><span lang="es">DESTILADOR (STILL)</span> · ≈ 1 K<sup>*</sup></p>
+      <h2><span lang="en">Why not just simulate it?</span><span lang="es">¿Por qué no simularlo y ya?</span></h2>
+      <div class="stat mono">16 · 2<sup>n</sup> B</div>
+      <p lang="en">An exact state of <i>n</i> qubits needs 2<sup>n</sup> complex numbers. Thirty qubits already take 16 GiB; fifty would take 16 PiB. This exponential wall is the reason to build quantum hardware at all.</p>
+      <p lang="es">Un estado exacto de <i>n</i> qubits necesita 2<sup>n</sup> números complejos. Treinta qubits ya ocupan 16 GiB; cincuenta ocuparían 16 PiB. Este muro exponencial es la razón de construir hardware cuántico.</p>
+      <p class="cite-line mono"><span lang="en">Arithmetic, complex128</span><span lang="es">Aritmética, complex128</span> · <a href="paper.html#fig7">Fig. 7 →</a></p>
+    </div>
+  </section>
+
+  <!-- 5 · 100 mK -->
+  <section class="chapter" id="ch-5" data-k="5">
+    <div class="card">
+      <p class="stage mono"><span class="stage-n">05</span> <span lang="en">COLD PLATE</span><span lang="es">PLACA FRÍA</span> · ≈ 100 mK<sup>*</sup></p>
+      <h2><span lang="en">The migration has already started.</span><span lang="es">La migración ya ha empezado.</span></h2>
+      <div class="stat mono">FIPS 203 · 204 · 205</div>
+      <p lang="en">In 2024 NIST published its first post-quantum standards: ML-KEM for key exchange, ML-DSA and SLH-DSA for signatures. Q-Day Watch tracks them, together with a sourced dataset of quantum hardware and published estimates of what it takes to break RSA-2048.</p>
+      <p lang="es">En 2024 el NIST publicó sus primeros estándares post-cuánticos: ML-KEM para el intercambio de claves, y ML-DSA y SLH-DSA para las firmas. Q-Day Watch los sigue, junto con un dataset de hardware cuántico con fuentes y las estimaciones publicadas de lo que haría falta para romper RSA-2048.</p>
+      <p class="cite-line mono">NIST FIPS 203/204/205 (2024) · <a href="watch.html">Q-Day Watch</a> · <span lang="en">data:</span><span lang="es">datos:</span> <a href="data/pqc.json">pqc.json</a>, <a href="data/hardware.json">hardware.json</a>, <a href="data/estimates.json">estimates.json</a></p>
+    </div>
+  </section>
+
+  <!-- 6 · 10 mK -->
+  <section class="chapter" id="ch-6" data-k="6">
+    <div class="card">
+      <p class="stage mono"><span class="stage-n">06</span> <span lang="en">MIXING CHAMBER</span><span lang="es">CÁMARA DE MEZCLA</span> · ≈ 10 mK<sup>*</sup></p>
+      <h2><span lang="en">Built from scratch, open to inspection.</span><span lang="es">Hecho desde cero, abierto a inspección.</span></h2>
+      <div class="stat mono">60 / 60 <span class="dim">tests</span></div>
+      <p lang="en">The simulator behind this page is written from scratch in TypeScript and evolves the full density matrix, so noise is physics rather than decoration. Every figure can be regenerated, every circuit has a permalink and exports to OpenQASM 3.</p>
+      <p lang="es">El simulador de esta página está escrito desde cero en TypeScript y hace evolucionar la matriz de densidad completa, así que el ruido es física y no decoración. Cada figura se puede regenerar, cada circuito tiene un enlace permanente y se exporta a OpenQASM 3.</p>
+      <p class="cite-line mono"><a href="paper.html#s7"><span lang="en">Validation</span><span lang="es">Validación</span> §7 →</a></p>
+    </div>
+  </section>
+
+  <!-- 7 · the chip -->
+  <section class="chapter chip" id="ch-7" data-k="7">
+    <aside class="hud card" aria-labelledby="hud-title">
+      <p class="stage mono"><span class="stage-n">07</span> <span lang="en">THE CHIP · YOUR TURN</span><span lang="es">EL CHIP · TE TOCA</span></p>
+      <div class="hud-head mono">
+        <span id="hud-title">QPU-5 · <span lang="en">SIMULATED</span><span lang="es">SIMULADO</span></span>
+        <span class="live">LIVE</span>
+      </div>
+      <div class="hud-cols mono" aria-hidden="true"><span>QUBIT</span><span>P(|1⟩)</span><span>|r|</span></div>
+      <div id="hud-qubits" class="hud-qubits"></div>
+      <div id="hud-gates" class="pills" role="group" aria-label="Gates / Puertas"></div>
+      <div class="hud-slider">
+        <label for="hud-noise" class="mono"><span lang="en">NOISE p</span><span lang="es">RUIDO p</span></label>
+        <input id="hud-noise" type="range" min="0" max="0.2" step="0.005" value="0" />
+        <output id="hud-noise-out" for="hud-noise" class="mono"></output>
+      </div>
+      <div class="pills">
+        <button type="button" id="hud-measure" class="pill mono"><span lang="en">Measure</span><span lang="es">Medir</span></button>
+        <button type="button" id="hud-reset" class="pill mono">Reset</button>
+        <button type="button" id="hud-open" class="pill mono accent"><span lang="en">Open in the paper →</span><span lang="es">Abrir en el artículo →</span></button>
+      </div>
+      <p id="hud-msg" class="mono hud-msg" aria-live="polite"></p>
+      <p class="hud-help">
+        <span lang="en">Select a qubit (here or on the chip) and apply a gate; CNOT/CZ act on the selected qubit and the next one. Watch the pulse travel down its control line, and entangled pairs light up.</span>
+        <span lang="es">Selecciona un qubit (aquí o en el chip) y aplica una puerta; CNOT/CZ actúan sobre el qubit seleccionado y el siguiente. Mira cómo baja el pulso por su línea de control y cómo se iluminan los pares entrelazados.</span>
+      </p>
+    </aside>
+  </section>
+
+  <!-- outro -->
+  <section class="chapter outro" id="ch-8" data-k="7">
+    <div class="card outro-card">
+      <p class="stage mono"><span lang="en">END OF DESCENT</span><span lang="es">FIN DEL DESCENSO</span></p>
+      <h2><span lang="en">The research, in full.</span><span lang="es">La investigación, completa.</span></h2>
+      <p lang="en">Model, equations, interactive figures, validation and references are in the working paper.</p>
+      <p lang="es">El modelo, las ecuaciones, las figuras interactivas, la validación y las referencias están en el documento de trabajo.</p>
+      <a href="paper.html" class="cta mono"><span lang="en">Read the paper</span><span lang="es">Leer el artículo</span> →</a>
+      <p class="fine">
+        <sup>*</sup> <span lang="en">Stage temperatures are the nominal names of each plate, rounded to an order of magnitude. For comparison, the empty refrigerator measured in</span><span lang="es">Las temperaturas de las etapas son los nombres nominales de cada placa, redondeados a un orden de magnitud. Como referencia, el criostato vacío medido en</span>
+        S. Krinner et al., EPJ Quantum Technol. 6, 2 (2019), <a href="https://doi.org/10.1140/epjqt/s40507-019-0072-0">doi:10.1140/epjqt/s40507-019-0072-0</a>, <span lang="en">Table 1, reached 35 K, 2.85 K, 882 mK (still), 82 mK (cold plate) and 6 mK (mixing chamber).</span><span lang="es">tabla 1, alcanzó 35 K, 2,85 K, 882 mK (still), 82 mK (placa fría) y 6 mK (cámara de mezcla).</span>
+        <span lang="en">The 3D model is an illustration, not any specific instrument; the qubits are simulated in your browser.</span><span lang="es">El modelo 3D es una ilustración, no un instrumento concreto; los qubits se simulan en tu navegador.</span>
+      </p>
+      <p class="fine mono">© 2026 Daniel Ramirez Atienza · <span lang="en">Code MIT · Text &amp; data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
+    </div>
+  </section>
+</main>
+
+<div id="hud-tip" class="hud-tip" hidden></div>
+<noscript><p class="noscript">The 3D lab needs JavaScript — <a href="paper.html">read the paper</a>. · El laboratorio 3D necesita JavaScript — <a href="paper.html">lee el artículo</a>.</p></noscript>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <p class="mono foot-logo">Q-DAY</p>
+      <p><span lang="en">An open research lab on quantum computing and the post-quantum transition.</span><span lang="es">Un laboratorio abierto sobre computación cuántica y la transición post-cuántica.</span></p>
+      <p class="dim"><span lang="en">Independent student project by Daniel Ramirez Atienza. Not affiliated with, reviewed or endorsed by any university or company.</span><span lang="es">Proyecto independiente de estudiante de Daniel Ramirez Atienza. Sin afiliación, revisión ni aval de ninguna universidad o empresa.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Lab">
+      <p class="mono foot-h"><span lang="en">Explore</span><span lang="es">Explorar</span></p>
+      <a href="./"><span lang="en">Home</span><span lang="es">Inicio</span></a>
+      <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Laboratorio 3D</span></a>
+      <a href="watch.html">Q-Day Watch</a>
+      <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+      <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+      <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
+    </nav>
+    <nav class="foot-col" aria-label="Research">
+      <p class="mono foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
+      <a href="paper.html"><span lang="en">Working paper</span><span lang="es">Documento de trabajo</span></a>
+      <a href="experiments.html"><span lang="en">Experiments</span><span lang="es">Experimentos</span></a>
+      <a href="data.html"><span lang="en">Open data</span><span lang="es">Datos abiertos</span></a>
+      <a href="timeline.html"><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></a>
+    </nav>
+    <div class="foot-col">
+      <p class="mono foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
+      <p class="mono foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day</i> (v0.3.0). <span lang="en">DOI pending.</span><span lang="es">DOI pendiente.</span></p>
+      <p class="dim"><span lang="en">Code MIT · Text and data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
+    </div>
+  </div>
+  <p class="foot-base mono"><span>v0.3.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
+</footer>
+
+<script type="module" src="/src/lab.ts"></script>
+</body>
+</html>
