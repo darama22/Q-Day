@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Q-Day — quantum resource estimates for breaking RSA and elliptic-curve cryptography</title>
-  <meta name="title-en" content="Q-Day — quantum resource estimates for breaking RSA and elliptic-curve cryptography" />
-  <meta name="title-es" content="Q-Day — estimaciones de recursos cuánticos para romper RSA y la criptografía de curva elíptica" />
+  <title>Q-Day — how far is a quantum computer from breaking the cryptography of the internet?</title>
+  <meta name="title-en" content="Q-Day — how far is a quantum computer from breaking the cryptography of the internet?" />
+  <meta name="title-es" content="Q-Day — ¿cuánto le falta a un ordenador cuántico para romper la criptografía de internet?" />
   <meta name="description" content="Independent student research: an open, sourced, versioned dataset of quantum resource estimates for breaking RSA and elliptic curves, the paper that reads it, and live indicators of how close Q-Day is." />
   <meta name="author" content="Daniel Ramirez Atienza" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='25' font-family='Georgia,serif' font-size='24'%3E%CF%88%3C/text%3E%3C/svg%3E" />
@@ -27,12 +27,11 @@
 <header class="topbar">
   <a href="./" class="brand" aria-current="page">Q-Day</a>
   <nav class="mainnav" aria-label="Main / Principal">
-    <a href="data.html"><span lang="en">Dataset</span><span lang="es">Dataset</span></a>
-    <a href="physics.html"><span lang="en">Physics</span><span lang="es">Física</span></a>
+    <a href="watch.html"><span lang="en">Results</span><span lang="es">Resultados</span></a>
+    <a href="data.html"><span lang="en">Data</span><span lang="es">Datos</span></a>
+    <a href="physics.html"><span lang="en">Method</span><span lang="es">Método</span></a>
     <a href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
-    <a href="watch.html"><span lang="en">Q-Day Watch</span><span lang="es">Q-Day Watch</span></a>
-    <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
-    <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuir</span></a>
+    <a href="about.html"><span lang="en">About</span><span lang="es">Acerca de</span></a>
   </nav>
   <nav aria-label="Language / Idioma" class="lang-switch">
     <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
@@ -40,54 +39,100 @@
   </nav>
 </header>
 
-<main id="main">
-  <header class="page-head front-head">
-    <p class="kicker"><span lang="en">Open dataset · version 0.4.0 · CC BY 4.0</span><span lang="es">Dataset abierto · versión 0.4.0 · CC BY 4.0</span></p>
-    <h1><span lang="en">Quantum resource estimates for breaking RSA and elliptic-curve cryptography</span><span lang="es">Estimaciones de recursos cuánticos para romper RSA y la criptografía de curva elíptica</span></h1>
-    <p class="authors"><span class="author">Daniel Ramirez Atienza</span><span class="affil"><span lang="en">Independent researcher; Computer Engineering student (cybersecurity). No institutional affiliation.</span><span lang="es">Investigador independiente; estudiante de Ingeniería Informática (ciberseguridad). Sin afiliación institucional.</span></span><span class="doi">doi:<a href="https://doi.org/10.5281/zenodo.24760886">10.5281/zenodo.24760886</a> · <a href="https://github.com/darama22/Q-Day">github.com/darama22/Q-Day</a></span></p>
-    <p class="lede">
-      <span lang="en">Published estimates of what a quantum computer needs to break RSA and elliptic-curve cryptography are spread over two decades and rest on different assumptions. This dataset keeps them in one versioned record: <b data-f="dsRows">…</b> estimates from <b data-f="dsPapers">…</b> papers, each value checked against the paper's own text, with the location recorded and the assumptions (physical error rate, error-correcting code, cycle time, hardware) next to the numbers.</span>
-      <span lang="es">Las estimaciones publicadas de lo que necesita un ordenador cuántico para romper RSA y la criptografía de curva elíptica están repartidas en dos décadas y parten de supuestos distintos. Este dataset las reúne en un registro versionado: <b data-f="dsRows">…</b> estimaciones de <b data-f="dsPapers">…</b> artículos, cada valor comprobado en el texto del propio artículo, con el lugar anotado y los supuestos (tasa de error física, código corrector, tiempo de ciclo, hardware) junto a las cifras.</span>
-    </p>
-    <p class="front-actions">
-      <a class="cta" href="data.html#rsa"><span lang="en">Browse the data</span><span lang="es">Ver los datos</span></a>
-      <a class="btn" href="data/estimates.json" download>JSON</a>
-      <a class="btn" href="data.html#method"><span lang="en">Method</span><span lang="es">Método</span></a>
-      <a class="btn" href="physics.html"><span lang="en">Physics model</span><span lang="es">Modelo físico</span></a>
-      <a class="btn" href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
-      <a class="btn" href="#cite"><span lang="en">Cite</span><span lang="es">Citar</span></a>
-    </p>
-  </header>
+<main id="main" class="n-page">
+  <article class="n-article">
+    <header class="n-head">
+      <p class="n-type"><span class="n-type-tag"><span lang="en">Analysis</span><span lang="es">Análisis</span></span><span lang="en">Open data</span><span lang="es">Datos abiertos</span> · <span lang="en">updated</span><span lang="es">actualizado</span> <time data-f="updated">…</time></p>
+      <h1><span lang="en">How far is a quantum computer from breaking the cryptography of the internet?</span><span lang="es">¿Cuánto le falta a un ordenador cuántico para romper la criptografía de internet?</span></h1>
+      <p class="n-standfirst">
+        <span lang="en">Almost everything that travels encrypted on the internet (websites, messages, digital signatures, Bitcoin) relies on RSA or on elliptic curves. A large enough quantum computer could break both. Q-Day gathers every published estimate of how large that computer would have to be, checks each number against its paper, and compares it with the quantum computers that exist today.</span>
+        <span lang="es">Casi todo lo que viaja cifrado por internet (webs, mensajes, firmas digitales, Bitcoin) depende de RSA o de curvas elípticas. Un ordenador cuántico lo bastante grande podría romper los dos. Q-Day reúne todas las estimaciones publicadas de cómo de grande tendría que ser ese ordenador, comprueba cada cifra en su artículo y la compara con los ordenadores cuánticos que existen hoy.</span>
+      </p>
+      <p class="n-byline"><span class="author">Daniel Ramirez Atienza</span> · <span lang="en">independent research</span><span lang="es">investigación independiente</span> · doi:<a href="https://doi.org/10.5281/zenodo.24760886">10.5281/zenodo.24760886</a></p>
+    </header>
 
-  <section class="sub-section" aria-labelledby="h-find">
-    <h2 id="h-find"><span lang="en">What the estimates show</span><span lang="es">Qué muestran las estimaciones</span></h2>
-    <ol class="front-findings">
-      <li><span lang="en">On the hardware the literature assumes (0.1 % physical error, surface code), the physical qubits needed for RSA-2048 fell <b data-f="dropFactor">…</b> in <b data-f="dropYears">…</b> years, through algorithms rather than better qubits.</span><span lang="es">Con el hardware que supone la literatura (error físico del 0,1 %, código de superficie), los qubits físicos necesarios para RSA-2048 bajaron <b data-f="dropFactor">…</b> en <b data-f="dropYears">…</b> años, gracias a los algoritmos y no a qubits mejores.</span></li>
-      <li><span lang="en">Under identical assumptions, a 256-bit elliptic curve needs <b data-f="eccFactor">…</b> fewer physical qubits than RSA-2048.</span><span lang="es">Con supuestos idénticos, una curva elíptica de 256 bits necesita <b data-f="eccFactor">…</b> menos qubits físicos que RSA-2048.</span></li>
-      <li><span lang="en">The assumptions move the answer more than the algorithm: assuming a lower physical error rate alone gives <b data-f="errFactor">…</b> fewer qubits, and other hardware changes the count by orders of magnitude.</span><span lang="es">Los supuestos mueven la respuesta más que el algoritmo: solo suponer una tasa de error física menor da <b data-f="errFactor">…</b> menos qubits, y otro hardware cambia la cifra en órdenes de magnitud.</span></li>
-    </ol>
-    <p class="front-more-link"><a href="paper.html#s3"><span lang="en">Details and caveats in the paper, §3</span><span lang="es">Detalles y salvedades en el artículo, §3</span></a></p>
-  </section>
+    <div class="n-body">
+      <div class="n-main">
+        <div class="n-stats" role="list">
+          <div role="listitem"><b data-f="needed">…</b><span><span lang="en">physical qubits needed to break RSA-2048</span><span lang="es">qubits físicos necesarios para romper RSA-2048</span> (<span data-f="neededShort">…</span>)</span></div>
+          <div role="listitem"><b data-f="largest">…</b><span><span lang="en">qubits in the largest verified quantum processor</span><span lang="es">qubits en el mayor procesador cuántico verificado</span> (<span data-f="largestShort">…</span>)</span></div>
+          <div role="listitem"><b data-f="gap">…</b><span><span lang="en">still to go, in number of qubits (and every qubit must also make fewer errors)</span><span lang="es">lo que falta, en número de qubits (y además cada qubit tendría que fallar menos)</span></span></div>
+        </div>
 
-  <section class="sub-section" aria-labelledby="h-watch">
-    <h2 id="h-watch">Q-Day Watch</h2>
-    <p><span lang="en">The distance between the latest comparable estimate and the largest verified gate-based processor.</span><span lang="es">La distancia entre la última estimación comparable y el mayor procesador de puertas verificado.</span></p>
-    <div class="table-wrap">
-      <table class="front-table">
-        <tbody>
-          <tr><th scope="row"><span lang="en">Physical qubits needed, RSA-2048</span><span lang="es">Qubits físicos necesarios, RSA-2048</span></th><td data-f="needed">…</td><td data-f="neededWho">…</td></tr>
-          <tr><th scope="row"><span lang="en">Largest verified processor</span><span lang="es">Mayor procesador verificado</span></th><td data-f="largest">…</td><td data-f="largestWho">…</td></tr>
-          <tr><th scope="row"><span lang="en">Gap, in physical qubits</span><span lang="es">Distancia, en qubits físicos</span></th><td data-f="gap">…</td><td><span lang="en">indicative: the estimates also assume 0.1 % gate errors</span><span lang="es">orientativa: las estimaciones suponen además errores de puerta del 0,1 %</span></td></tr>
-        </tbody>
-      </table>
+        <figure class="fig n-fig" id="fig1">
+          <div class="fig-head mono"><span>FIGURE 1</span><span class="fig-title"><span lang="en">WHAT IS NEEDED AND WHAT EXISTS</span><span lang="es">LO QUE HACE FALTA Y LO QUE EXISTE</span></span><span class="live">DATA</span></div>
+          <div id="fig-home"></div>
+          <figcaption><span class="fig-num"><span lang="en">Figure 1.</span><span lang="es">Figura 1.</span></span>
+            <span lang="en">Blue: physical qubits needed to break RSA-2048 in each comparable published estimate (same hardware assumptions: 0.1 % physical error, surface code). Orange: the largest verified gate-based quantum processor so far. Log scale: each step is ×10. The two lines have not met.</span>
+            <span lang="es">Azul: qubits físicos necesarios para romper RSA-2048 en cada estimación publicada comparable (mismos supuestos de hardware: error físico del 0,1 %, código de superficie). Naranja: el mayor procesador cuántico de puertas verificado hasta la fecha. Escala logarítmica: cada escalón es ×10. Las dos líneas todavía no se han cruzado.</span></figcaption>
+        </figure>
+
+        <section class="n-sec" aria-labelledby="h-key">
+          <h2 id="h-key"><span lang="en">Key points</span><span lang="es">Puntos clave</span></h2>
+          <ol class="n-points">
+            <li><span lang="en"><b>The attack keeps getting cheaper, mostly through better algorithms.</b> On the same hardware assumptions, the qubits needed for RSA-2048 fell <b data-f="dropFactor">…</b> in <b data-f="dropYears">…</b> years. Run on one and the same machine, the best circuits of 2026 cost <b data-f="sameFactor">…</b> less than those of 2017.</span>
+                <span lang="es"><b>El ataque es cada vez más barato, sobre todo por mejores algoritmos.</b> Con los mismos supuestos de hardware, los qubits necesarios para RSA-2048 bajaron <b data-f="dropFactor">…</b> en <b data-f="dropYears">…</b> años. Ejecutados en una misma máquina, los mejores circuitos de 2026 cuestan <b data-f="sameFactor">…</b> menos que los de 2017.</span></li>
+            <li><span lang="en"><b>Elliptic curves fall first.</b> Under identical assumptions, a 256-bit curve (used by Bitcoin, phones and most web connections) needs <b data-f="eccFactor">…</b> fewer qubits than RSA-2048.</span>
+                <span lang="es"><b>Las curvas elípticas caen antes.</b> Con supuestos idénticos, una curva de 256 bits (la que usan Bitcoin, los móviles y la mayoría de conexiones web) necesita <b data-f="eccFactor">…</b> menos qubits que RSA-2048.</span></li>
+            <li><span lang="en"><b>The answer depends on the assumed hardware.</b> Assuming a lower physical error rate alone gives <b data-f="errFactor">…</b> fewer qubits; other codes and hardware change the count by orders of magnitude. That is why every number here is stored with its assumptions.</span>
+                <span lang="es"><b>La respuesta depende del hardware que se suponga.</b> Solo con suponer menos error físico salen <b data-f="errFactor">…</b> menos qubits; otros códigos y otro hardware cambian la cifra en órdenes de magnitud. Por eso cada número se guarda aquí junto a sus supuestos.</span></li>
+          </ol>
+        </section>
+
+        <section class="n-sec" aria-labelledby="h-explore">
+          <h2 id="h-explore"><span lang="en">Explore</span><span lang="es">Explora</span></h2>
+          <div class="n-cards">
+            <a class="n-card" href="watch.html"><span class="n-card-k"><span lang="en">Results</span><span lang="es">Resultados</span></span>
+              <span class="n-card-t"><span lang="en">How close is Q-Day?</span><span lang="es">¿Cuánto falta para el Q-Day?</span></span>
+              <span class="n-card-d"><span lang="en">The indicators, the gap chart and a monthly bulletin.</span><span lang="es">Los indicadores, la gráfica de la distancia y un boletín mensual.</span></span></a>
+            <a class="n-card" href="data.html"><span class="n-card-k"><span lang="en">Data</span><span lang="es">Datos</span></span>
+              <span class="n-card-t"><span lang="en"><span data-f="dsRows">…</span> estimates, every one sourced</span><span lang="es"><span data-f="dsRows">…</span> estimaciones, todas con fuente</span></span>
+              <span class="n-card-d"><span lang="en">From <span data-f="dsPapers">…</span> papers, 2010–2026. Filter, compare and download them.</span><span lang="es">De <span data-f="dsPapers">…</span> artículos, 2010–2026. Fíltralas, compáralas y descárgalas.</span></span></a>
+            <a class="n-card" href="physics.html"><span class="n-card-k"><span lang="en">Method</span><span lang="es">Método</span></span>
+              <span class="n-card-t"><span lang="en">Why so many qubits?</span><span lang="es">¿Por qué tantos qubits?</span></span>
+              <span class="n-card-d"><span lang="en">The physics of error correction in four equations, a calculator, and every circuit on the same machine.</span><span lang="es">La física de la corrección de errores en cuatro ecuaciones, una calculadora y todos los circuitos en la misma máquina.</span></span></a>
+            <a class="n-card" href="paper.html"><span class="n-card-k"><span lang="en">Paper</span><span lang="es">Artículo</span></span>
+              <span class="n-card-t"><span lang="en">The full paper</span><span lang="es">El artículo completo</span></span>
+              <span class="n-card-d"><span lang="en">What the dataset shows, how it was built and its limits, with references.</span><span lang="es">Qué muestra el dataset, cómo se hizo y sus límites, con referencias.</span></span></a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="n-aside" aria-label="In brief / En pocas palabras">
+        <section class="n-box">
+          <h2><span lang="en">In brief</span><span lang="es">En pocas palabras</span></h2>
+          <dl>
+            <dt>Q-Day</dt>
+            <dd><span lang="en">The day a quantum computer can break RSA or elliptic-curve cryptography. Nobody knows when; this site measures how far away it is.</span><span lang="es">El día en que un ordenador cuántico pueda romper RSA o la criptografía de curva elíptica. Nadie sabe cuándo; esta web mide cuánto falta.</span></dd>
+            <dt><span lang="en">Physical qubit</span><span lang="es">Qubit físico</span></dt>
+            <dd><span lang="en">A real, noisy qubit in a machine. This is what processors count.</span><span lang="es">Un qubit real de una máquina, con ruido. Es lo que cuentan los procesadores.</span></dd>
+            <dt><span lang="en">Logical qubit</span><span lang="es">Qubit lógico</span></dt>
+            <dd><span lang="en">A reliable qubit built from hundreds or thousands of physical ones by error correction. Algorithms need these.</span><span lang="es">Un qubit fiable hecho con cientos o miles de físicos mediante corrección de errores. Es lo que necesitan los algoritmos.</span></dd>
+            <dt><span lang="en">Estimate</span><span lang="es">Estimación</span></dt>
+            <dd><span lang="en">A paper that works out the qubits and time an attack would need, under stated assumptions.</span><span lang="es">Un artículo que calcula los qubits y el tiempo que necesitaría un ataque, con unos supuestos concretos.</span></dd>
+          </dl>
+        </section>
+        <section class="n-box">
+          <h2><span lang="en">Data and code</span><span lang="es">Datos y código</span></h2>
+          <ul class="n-links">
+            <li><a href="data/estimates.json" download>estimates.json</a> <span class="dim">· <span lang="en">all estimates</span><span lang="es">todas las estimaciones</span></span></li>
+            <li><a href="data/hardware.json" download>hardware.json</a> <span class="dim">· <span lang="en">processors</span><span lang="es">procesadores</span></span></li>
+            <li><a href="https://github.com/darama22/Q-Day">GitHub</a> <span class="dim">· <span lang="en">code, MIT</span><span lang="es">código, MIT</span></span></li>
+            <li><a href="https://doi.org/10.5281/zenodo.24760886">Zenodo</a> <span class="dim">· <span lang="en">archived versions</span><span lang="es">versiones archivadas</span></span></li>
+          </ul>
+        </section>
+        <section class="n-box">
+          <h2><span lang="en">Found an error?</span><span lang="es">¿Ves un error?</span></h2>
+          <p><span lang="en">Every row of the data has a “report” button, or</span><span lang="es">Cada fila de los datos tiene un botón «avisar», o</span> <a href="contribute.html"><span lang="en">see how to contribute</span><span lang="es">mira cómo contribuir</span></a>.</p>
+        </section>
+      </aside>
     </div>
-    <p class="front-more-link"><a href="watch.html"><span lang="en">Indicators, chart and monthly bulletin</span><span lang="es">Indicadores, gráfica y boletín mensual</span></a></p>
-  </section>
 
-  <section class="sub-section" id="cite" aria-labelledby="h-cite">
-    <h2 id="h-cite"><span lang="en">How to cite</span><span lang="es">Cómo citar</span></h2>
-    <p class="cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.4.0) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24760886">https://doi.org/10.5281/zenodo.24760886</a></p>
-    <pre class="code bibtex">@dataset{ramirezatienza_qday_2026,
+    <section class="n-sec n-cite" id="cite" aria-labelledby="h-cite">
+      <h2 id="h-cite"><span lang="en">How to cite</span><span lang="es">Cómo citar</span></h2>
+      <p class="cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.4.0) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24760886">https://doi.org/10.5281/zenodo.24760886</a></p>
+      <details><summary>BibTeX</summary>
+<pre class="code bibtex">@dataset{ramirezatienza_qday_2026,
   author    = {Ramirez Atienza, Daniel},
   title     = {Q-Day: an open, sourced dataset of quantum resource
                estimates for breaking RSA and elliptic-curve cryptography},
@@ -96,9 +141,9 @@
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24760886},
   url       = {https://doi.org/10.5281/zenodo.24760886}
-}</pre>
-    <p><span lang="en">Found an error or a missing estimate? Use “report” on any row of the</span><span lang="es">¿Has visto un error o falta una estimación? Usa «avisar» en cualquier fila de la</span> <a href="data.html#rsa"><span lang="en">data page</span><span lang="es">página de datos</span></a> <span lang="en">or open an issue on</span><span lang="es">o abre un issue en</span> <a href="https://github.com/darama22/Q-Day/issues">GitHub</a>.</p>
-  </section>
+}</pre></details>
+    </section>
+  </article>
 </main>
 
 <footer class="site-foot">
@@ -119,6 +164,8 @@
     </nav>
     <nav class="foot-col" aria-label="More / Más">
       <p class="foot-h"><span lang="en">More</span><span lang="es">Más</span></p>
+      <a href="about.html"><span lang="en">About</span><span lang="es">Acerca de</span></a>
+      <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuir</span></a>
       <a href="experiments.html"><span lang="en">Experiments</span><span lang="es">Experimentos</span></a>
       <a href="timeline.html"><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></a>
       <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>

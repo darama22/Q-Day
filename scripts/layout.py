@@ -4,8 +4,8 @@ Write the shared top bar and footer into every page, so they stay identical.
 
     python scripts/layout.py
 
-Menu: Dataset · Physics · Paper · Q-Day Watch · Literature · Contribute (plain text links). Experiments, timeline,
-forum and the 3D model are linked from the footer.
+Menu: Results · Data · Method · Paper · About (plain text links). Literature, contribute, forum, experiments,
+timeline and the 3D model are linked from the About page and the footer.
 The brand (Q-DAY) links to the home page.
 """
 import re
@@ -16,7 +16,11 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = {  # file -> key of the active entry
     'index.html': 'home', 'lab.html': 'lab', 'watch.html': 'watch', 'paper.html': 'paper', 'experiments.html': 'experiments',
     'data.html': 'data', 'physics.html': 'physics', 'timeline.html': 'timeline', 'literature.html': 'literature', 'forum.html': 'forum', 'contribute.html': 'contribute',
+    'about.html': 'about',
 }
+# which menu entry is highlighted on each page (pages outside the menu fall under the closest section)
+SECTION = {'watch': 'results', 'data': 'data', 'literature': 'data', 'physics': 'method', 'paper': 'paper',
+           'experiments': 'about', 'contribute': 'about', 'forum': 'about', 'timeline': 'about', 'lab': 'about', 'about': 'about'}
 def bi(en: str, es: str) -> str:
     return f'<span lang="en">{en}</span><span lang="es">{es}</span>'
 
@@ -26,10 +30,10 @@ def cur(cond: bool) -> str:
 
 
 def topbar(active: str) -> str:
-    links = [('data', 'data.html', 'Dataset', 'Dataset'), ('physics', 'physics.html', 'Physics', 'Física'), ('paper', 'paper.html', 'Paper', 'Artículo'),
-             ('watch', 'watch.html', 'Q-Day Watch', 'Q-Day Watch'), ('literature', 'literature.html', 'Literature', 'Literatura'),
-             ('contribute', 'contribute.html', 'Contribute', 'Contribuir')]
-    items = '\n'.join(f'    <a href="{href}"{cur(active == key)}>{bi(en, es)}</a>' for key, href, en, es in links)
+    links = [('results', 'watch.html', 'Results', 'Resultados'), ('data', 'data.html', 'Data', 'Datos'), ('method', 'physics.html', 'Method', 'Método'),
+             ('paper', 'paper.html', 'Paper', 'Artículo'), ('about', 'about.html', 'About', 'Acerca de')]
+    sec = SECTION.get(active)
+    items = '\n'.join(f'    <a href="{href}"{cur(sec == key)}>{bi(en, es)}</a>' for key, href, en, es in links)
     return f'''<header class="topbar">
   <a href="./" class="brand"{cur(active == 'home')}>Q-Day</a>
   <nav class="mainnav" aria-label="Main / Principal">
@@ -75,6 +79,8 @@ FOOTER = f'''<footer class="site-foot">
     </nav>
     <nav class="foot-col" aria-label="More / Más">
       <p class="foot-h">{bi('More', 'Más')}</p>
+      <a href="about.html">{bi('About', 'Acerca de')}</a>
+      <a href="contribute.html">{bi('Contribute', 'Contribuir')}</a>
       <a href="experiments.html">{bi('Experiments', 'Experimentos')}</a>
       <a href="timeline.html">{bi('Timeline', 'Línea del tiempo')}</a>
       <a href="forum.html">{bi('Forum', 'Foro')}</a>

@@ -20,6 +20,7 @@ export default defineConfig({
         literature: resolve(__dirname, 'literature.html'),
         forum: resolve(__dirname, 'forum.html'),
         contribute: resolve(__dirname, 'contribute.html'),
+        about: resolve(__dirname, 'about.html'),
       },
     },
   },

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-Day — About</title>
+  <meta name="title-en" content="Q-Day — About" />
+  <meta name="title-es" content="Q-Day — Acerca de" />
+  <meta name="description" content="What Q-Day is, who makes it, how to cite it, how to contribute, and the outreach material (simulator, 3D model, experiments)." />
+  <meta name="author" content="Daniel Ramirez Atienza" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='25' font-family='Georgia,serif' font-size='24'%3E%CF%88%3C/text%3E%3C/svg%3E" />
+  <!--boot-->
+  <style>
+    /* paint the background before any CSS/JS arrives, and keep the page hidden until
+       its styles are applied (avoids a flash of unstyled content between pages) */
+    html { background: #fbfbf9; color-scheme: light; }
+    body { margin: 0; background: #fbfbf9; }
+    body:not(.ready) { visibility: hidden; animation: qd-boot 0s 2.5s forwards; }
+    @keyframes qd-boot { to { visibility: visible; } }
+  </style>
+  <noscript><style>body { visibility: visible !important; }</style></noscript>
+  <!--/boot-->
+</head>
+<body class="sub paper">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+
+<header class="topbar">
+  <a href="./" class="brand">Q-Day</a>
+  <nav class="mainnav" aria-label="Main / Principal">
+    <a href="watch.html"><span lang="en">Results</span><span lang="es">Resultados</span></a>
+    <a href="data.html"><span lang="en">Data</span><span lang="es">Datos</span></a>
+    <a href="physics.html"><span lang="en">Method</span><span lang="es">Método</span></a>
+    <a href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
+    <a href="about.html" aria-current="page"><span lang="en">About</span><span lang="es">Acerca de</span></a>
+  </nav>
+  <nav aria-label="Language / Idioma" class="lang-switch">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+  </nav>
+</header>
+
+<main id="main">
+  <header class="page-head">
+    <p class="kicker"><span lang="en">About</span><span lang="es">Acerca de</span></p>
+    <h1><span lang="en">What Q-Day is, and who makes it</span><span lang="es">Qué es Q-Day y quién lo hace</span></h1>
+    <p class="lede"><span lang="en">Q-Day is an open research project that tracks how close quantum computers are to breaking the public-key cryptography of the internet. It is made of an open dataset, a paper that reads it, a physics model, and live indicators.</span><span lang="es">Q-Day es un proyecto de investigación abierto que sigue cuánto les falta a los ordenadores cuánticos para romper la criptografía de clave pública de internet. Se compone de un dataset abierto, un artículo que lo analiza, un modelo físico e indicadores en vivo.</span></p>
+  </header>
+
+  <section class="sub-section" aria-labelledby="h-who">
+    <h2 id="h-who"><span lang="en">Author</span><span lang="es">Autor</span></h2>
+    <p><span lang="en">Daniel Ramirez Atienza, Computer Engineering student (cybersecurity). Independent research: not affiliated with, reviewed or endorsed by any university or company.</span><span lang="es">Daniel Ramirez Atienza, estudiante de Ingeniería Informática (ciberseguridad). Investigación independiente: sin afiliación, revisión ni aval de ninguna universidad o empresa.</span></p>
+  </section>
+
+  <section class="sub-section" aria-labelledby="h-how">
+    <h2 id="h-how"><span lang="en">How the site is organised</span><span lang="es">Cómo está organizada la web</span></h2>
+    <dl class="n-map">
+      <dt><a href="watch.html"><span lang="en">Results</span><span lang="es">Resultados</span></a></dt><dd><span lang="en">The answer: how far Q-Day is, with indicators, a chart and a monthly bulletin.</span><span lang="es">La respuesta: cuánto falta para el Q-Day, con indicadores, una gráfica y un boletín mensual.</span></dd>
+      <dt><a href="data.html"><span lang="en">Data</span><span lang="es">Datos</span></a></dt><dd><span lang="en">Every published estimate with its source, and the papers awaiting verification.</span><span lang="es">Todas las estimaciones publicadas con su fuente, y los artículos pendientes de verificar.</span> <a href="literature.html"><span lang="en">Latest literature</span><span lang="es">Literatura reciente</span></a>.</dd>
+      <dt><a href="physics.html"><span lang="en">Method</span><span lang="es">Método</span></a></dt><dd><span lang="en">The physics model behind the numbers and the same-machine comparison.</span><span lang="es">El modelo físico detrás de las cifras y la comparación en la misma máquina.</span></dd>
+      <dt><a href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a></dt><dd><span lang="en">The full paper describing the dataset and its findings.</span><span lang="es">El artículo completo que describe el dataset y sus conclusiones.</span></dd>
+    </dl>
+  </section>
+
+  <section class="sub-section" aria-labelledby="h-update">
+    <h2 id="h-update"><span lang="en">How it is kept up to date</span><span lang="es">Cómo se mantiene al día</span></h2>
+    <p><span lang="en">Every day an automatic job searches arXiv for new papers and lists them as candidates. No number enters the dataset until a person has read the paper and recorded where each value was checked. Each release is archived on Zenodo with its own DOI.</span><span lang="es">Cada día un proceso automático busca artículos nuevos en arXiv y los lista como candidatos. Ninguna cifra entra en el dataset hasta que una persona ha leído el artículo y anotado dónde comprobó cada valor. Cada versión se archiva en Zenodo con su propio DOI.</span></p>
+  </section>
+
+  <section class="sub-section" aria-labelledby="h-take">
+    <h2 id="h-take"><span lang="en">Take part</span><span lang="es">Participa</span></h2>
+    <ul>
+      <li><a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuir</span></a>: <span lang="en">report an error or a missing estimate.</span><span lang="es">avisa de un error o de una estimación que falte.</span></li>
+      <li><a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>: <span lang="en">questions and discussion.</span><span lang="es">preguntas y debate.</span></li>
+      <li><a href="https://github.com/darama22/Q-Day">GitHub</a>: <span lang="en">code and issues.</span><span lang="es">código e incidencias.</span></li>
+    </ul>
+  </section>
+
+  <section class="sub-section" aria-labelledby="h-learn">
+    <h2 id="h-learn"><span lang="en">Learn (outreach)</span><span lang="es">Aprende (divulgación)</span></h2>
+    <ul>
+      <li><a href="lab.html"><span lang="en">3D model and quantum simulator</span><span lang="es">Modelo 3D y simulador cuántico</span></a></li>
+      <li><a href="experiments.html"><span lang="en">Reproducible experiments</span><span lang="es">Experimentos reproducibles</span></a></li>
+      <li><a href="timeline.html"><span lang="en">Timeline of quantum computing and cryptography</span><span lang="es">Línea del tiempo de la computación cuántica y la criptografía</span></a></li>
+    </ul>
+  </section>
+
+  <section class="sub-section" aria-labelledby="h-cite">
+    <h2 id="h-cite"><span lang="en">Cite and licence</span><span lang="es">Citar y licencia</span></h2>
+    <p class="cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.4.0) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24760886">https://doi.org/10.5281/zenodo.24760886</a></p>
+    <p><span lang="en">Code under MIT; text and data under CC BY 4.0.</span><span lang="es">Código con licencia MIT; texto y datos con CC BY 4.0.</span></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <p class="foot-logo">Q-Day</p>
+      <p><span lang="en">An open, sourced and versioned dataset of quantum resource estimates for breaking public-key cryptography.</span><span lang="es">Un dataset abierto, con fuentes y versionado de estimaciones de recursos cuánticos para romper la criptografía de clave pública.</span></p>
+      <p class="dim"><span lang="en">Independent research by Daniel Ramirez Atienza. Not affiliated with, reviewed or endorsed by any university or company.</span><span lang="es">Investigación independiente de Daniel Ramirez Atienza. Sin afiliación, revisión ni aval de ninguna universidad o empresa.</span></p>
+    </div>
+    <nav class="foot-col" aria-label="Research / Investigación">
+      <p class="foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
+      <a href="data.html">Dataset</a>
+      <a href="data.html#method"><span lang="en">Method</span><span lang="es">Método</span></a>
+      <a href="physics.html"><span lang="en">Physics model</span><span lang="es">Modelo físico</span></a>
+      <a href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
+      <a href="watch.html">Q-Day Watch</a>
+      <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
+    </nav>
+    <nav class="foot-col" aria-label="More / Más">
+      <p class="foot-h"><span lang="en">More</span><span lang="es">Más</span></p>
+      <a href="about.html"><span lang="en">About</span><span lang="es">Acerca de</span></a>
+      <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuir</span></a>
+      <a href="experiments.html"><span lang="en">Experiments</span><span lang="es">Experimentos</span></a>
+      <a href="timeline.html"><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></a>
+      <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+      <a href="lab.html"><span lang="en">3D model (outreach)</span><span lang="es">Modelo 3D (divulgación)</span></a>
+      <a href="https://github.com/darama22/Q-Day">GitHub</a>
+    </nav>
+    <div class="foot-col">
+      <p class="foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
+      <p class="foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.4.0). Zenodo. doi:<a href="https://doi.org/10.5281/zenodo.24760886">10.5281/zenodo.24760886</a></p>
+      <p class="dim"><span lang="en">Code MIT · Text and data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
+    </div>
+  </div>
+  <p class="foot-base"><span>v0.4.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
+</footer>
+
+<script type="module" src="/src/about.ts"></script>
+</body>
+</html>
