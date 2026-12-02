@@ -4,6 +4,16 @@ title: "Q-Day: an open, sourced dataset of quantum resource estimates for breaki
 type: dataset
 version: 0.3.0
 date-released: 2026-12-02
+doi: 10.5281/zenodo.24760887
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24760887
+    description: "This version (v0.3.0)"
+  - type: doi
+    value: 10.5281/zenodo.24760886
+    description: "All versions (resolves to the latest)"
+repository-code: "https://github.com/darama22/Q-Day"
+url: "https://darama22.github.io/Q-Day/"
 authors:
   - family-names: "Ramirez Atienza"
     given-names: "Daniel"

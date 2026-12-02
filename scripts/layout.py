@@ -94,7 +94,7 @@ FOOTER = f'''<footer class="site-foot">
     </nav>
     <div class="foot-col">
       <p class="mono foot-h">{bi('Cite', 'Citar')}</p>
-      <p class="mono foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day</i> (v0.3.0). {bi('DOI pending.', 'DOI pendiente.')}</p>
+      <p class="mono foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day</i> (v0.3.0). doi:<a href="https://doi.org/10.5281/zenodo.24760887">10.5281/zenodo.24760887</a></p>
       <p class="dim">{bi('Code MIT · Text and data CC BY 4.0', 'Código MIT · Texto y datos CC BY 4.0')}</p>
     </div>
   </div>

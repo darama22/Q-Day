@@ -1,5 +1,7 @@
 # Q-Day
 
+[![DOI](https://zenodo.org/badge/github/1481251083.svg)](https://doi.org/10.5281/zenodo.24760886)
+
 **An open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography.**
 Independent student research by Daniel Ramirez Atienza (Computer Engineering, cybersecurity). Not affiliated with any institution.
 
@@ -17,7 +19,7 @@ Corrections and missing papers are welcome: use “report” on any row of the d
 
 ## Cite
 
-See [`CITATION.cff`](CITATION.cff). Each release is archived on Zenodo with its own DOI (pending for v0.3.0).
+See [`CITATION.cff`](CITATION.cff). Each release is archived on Zenodo with its own DOI: v0.3.0 is [10.5281/zenodo.24760887](https://doi.org/10.5281/zenodo.24760887); [10.5281/zenodo.24760886](https://doi.org/10.5281/zenodo.24760886) always resolves to the latest version.
 
 ## Pages
 
