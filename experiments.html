@@ -11,10 +11,10 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='25' font-family='Georgia,serif' font-size='24'%3E%CF%88%3C/text%3E%3C/svg%3E" />
   <!--boot-->
   <style>
-    /* paint the dark background before any CSS/JS arrives, and keep the page hidden until
-       its styles are applied (avoids a flash of unstyled, blue-link content between pages) */
-    html { background: #050608; color-scheme: dark; }
-    body { margin: 0; background: #050608; }
+    /* paint the background before any CSS/JS arrives, and keep the page hidden until
+       its styles are applied (avoids a flash of unstyled content between pages) */
+    html { background: #fbfbf9; color-scheme: light; }
+    body { margin: 0; background: #fbfbf9; }
     body:not(.ready) { visibility: hidden; animation: qd-boot 0s 2.5s forwards; }
     @keyframes qd-boot { to { visibility: visible; } }
   </style>
@@ -24,24 +24,15 @@
 <body class="sub paper">
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
 
-<header class="topbar mono">
-  <a href="./" class="brand">Q-DAY <span class="dim hide-sm">/ OPEN RESEARCH LAB</span></a>
+<header class="topbar">
+  <a href="./" class="brand">Q-Day</a>
   <nav class="mainnav" aria-label="Main / Principal">
-    <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Lab 3D</span></a>
-    <a href="watch.html">Q-Day Watch</a>
-    <div class="navdrop is-current">
-      <button type="button" class="navdrop-btn" aria-expanded="false" aria-haspopup="true" aria-controls="menu-research"><span lang="en">Research</span><span lang="es">Investigación</span> <span class="caret" aria-hidden="true">▾</span></button>
-      <div class="navdrop-menu" id="menu-research" role="menu" hidden>
-        <a href="paper.html" role="menuitem"><b><span lang="en">Paper</span><span lang="es">Artículo</span></b><small><span lang="en">Model, figures, validation</span><span lang="es">Modelo, figuras, validación</span></small></a>
-        <a href="experiments.html" role="menuitem" aria-current="page"><b><span lang="en">Experiments</span><span lang="es">Experimentos</span></b><small><span lang="en">Grover · BB84 · CPU vs GPU</span><span lang="es">Grover · BB84 · CPU frente a GPU</span></small></a>
-        <a href="data.html" role="menuitem"><b><span lang="en">Data</span><span lang="es">Datos</span></b><small><span lang="en">Hardware, RSA-2048, PQC</span><span lang="es">Hardware, RSA-2048, PQC</span></small></a>
-        <a href="timeline.html" role="menuitem"><b><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></b><small><span lang="en">Key researchers and milestones</span><span lang="es">Investigadores e hitos clave</span></small></a>
-      </div>
-    </div>
+    <a href="data.html"><span lang="en">Dataset</span><span lang="es">Dataset</span></a>
+    <a href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
+    <a href="watch.html"><span lang="en">Q-Day Watch</span><span lang="es">Q-Day Watch</span></a>
     <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
-    <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+    <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuir</span></a>
   </nav>
-  <a href="contribute.html" class="navcta"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
   <nav aria-label="Language / Idioma" class="lang-switch">
     <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
     <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
@@ -109,8 +100,8 @@
       <p class="readout mono" id="gr-readout"></p>
       <figcaption>
         <span class="fig-num"><span lang="en">Figure A1.</span><span lang="es">Figura A1.</span></span>
-        <span lang="en">Success probability after k iterations without noise (cyan) and with the chosen noise (amber), against classical search with k queries (dashed). The horizontal line is a blind guess, 1/N.</span>
-        <span lang="es">Probabilidad de éxito tras k iteraciones sin ruido (cian) y con el ruido elegido (ámbar), frente a la búsqueda clásica con k consultas (discontinua). La línea horizontal es adivinar a ciegas, 1/N.</span>
+        <span lang="en">Success probability after k iterations without noise (blue) and with the chosen noise (orange), against classical search with k queries (dashed). The horizontal line is a blind guess, 1/N.</span>
+        <span lang="es">Probabilidad de éxito tras k iteraciones sin ruido (azul) y con el ruido elegido (naranja), frente a la búsqueda clásica con k consultas (discontinua). La línea horizontal es adivinar a ciegas, 1/N.</span>
       </figcaption>
     </figure>
 
@@ -272,8 +263,8 @@
       <div class="dtable-wrap"><table class="dtable" id="bn-table"></table></div>
       <figcaption>
         <span class="fig-num"><span lang="en">Figure C1.</span><span lang="es">Figura C1.</span></span>
-        <span lang="en">Left: milliseconds per layer on a logarithmic axis (amber: CPU, cyan: GPU). Right: speed-up of the GPU over the CPU; above the dashed line the GPU is faster.</span>
-        <span lang="es">Izquierda: milisegundos por capa en eje logarítmico (ámbar: CPU, cian: GPU). Derecha: aceleración de la GPU respecto a la CPU; por encima de la línea discontinua la GPU es más rápida.</span>
+        <span lang="en">Left: milliseconds per layer on a logarithmic axis (orange: CPU, blue: GPU). Right: speed-up of the GPU over the CPU; above the dashed line the GPU is faster.</span>
+        <span lang="es">Izquierda: milisegundos por capa en eje logarítmico (naranja: CPU, azul: GPU). Derecha: aceleración de la GPU respecto a la CPU; por encima de la línea discontinua la GPU es más rápida.</span>
       </figcaption>
       <details class="repro">
         <summary><span lang="en">Reproduce this experiment</span><span lang="es">Reproducir este experimento</span></summary>
@@ -313,33 +304,33 @@
 <footer class="site-foot">
   <div class="foot-grid">
     <div class="foot-brand">
-      <p class="mono foot-logo">Q-DAY</p>
-      <p><span lang="en">An open research lab on quantum computing and the post-quantum transition.</span><span lang="es">Un laboratorio abierto sobre computación cuántica y la transición post-cuántica.</span></p>
-      <p class="dim"><span lang="en">Independent student project by Daniel Ramirez Atienza. Not affiliated with, reviewed or endorsed by any university or company.</span><span lang="es">Proyecto independiente de estudiante de Daniel Ramirez Atienza. Sin afiliación, revisión ni aval de ninguna universidad o empresa.</span></p>
+      <p class="foot-logo">Q-Day</p>
+      <p><span lang="en">An open, sourced and versioned dataset of quantum resource estimates for breaking public-key cryptography.</span><span lang="es">Un dataset abierto, con fuentes y versionado de estimaciones de recursos cuánticos para romper la criptografía de clave pública.</span></p>
+      <p class="dim"><span lang="en">Independent research by Daniel Ramirez Atienza. Not affiliated with, reviewed or endorsed by any university or company.</span><span lang="es">Investigación independiente de Daniel Ramirez Atienza. Sin afiliación, revisión ni aval de ninguna universidad o empresa.</span></p>
     </div>
-    <nav class="foot-col" aria-label="Lab">
-      <p class="mono foot-h"><span lang="en">Explore</span><span lang="es">Explorar</span></p>
-      <a href="./"><span lang="en">Home</span><span lang="es">Inicio</span></a>
-      <a href="lab.html"><span lang="en">3D lab</span><span lang="es">Laboratorio 3D</span></a>
+    <nav class="foot-col" aria-label="Research / Investigación">
+      <p class="foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
+      <a href="data.html">Dataset</a>
+      <a href="data.html#method"><span lang="en">Method</span><span lang="es">Método</span></a>
+      <a href="paper.html"><span lang="en">Paper</span><span lang="es">Artículo</span></a>
       <a href="watch.html">Q-Day Watch</a>
       <a href="literature.html"><span lang="en">Literature</span><span lang="es">Literatura</span></a>
-      <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
-      <a href="contribute.html"><span lang="en">Contribute</span><span lang="es">Contribuye</span></a>
     </nav>
-    <nav class="foot-col" aria-label="Research">
-      <p class="mono foot-h"><span lang="en">Research</span><span lang="es">Investigación</span></p>
-      <a href="paper.html"><span lang="en">Working paper</span><span lang="es">Documento de trabajo</span></a>
+    <nav class="foot-col" aria-label="More / Más">
+      <p class="foot-h"><span lang="en">More</span><span lang="es">Más</span></p>
       <a href="experiments.html"><span lang="en">Experiments</span><span lang="es">Experimentos</span></a>
-      <a href="data.html"><span lang="en">Open data</span><span lang="es">Datos abiertos</span></a>
       <a href="timeline.html"><span lang="en">Timeline</span><span lang="es">Línea del tiempo</span></a>
+      <a href="forum.html"><span lang="en">Forum</span><span lang="es">Foro</span></a>
+      <a href="lab.html"><span lang="en">3D model (outreach)</span><span lang="es">Modelo 3D (divulgación)</span></a>
+      <a href="https://github.com/darama22/Q-Day">GitHub</a>
     </nav>
     <div class="foot-col">
-      <p class="mono foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
-      <p class="mono foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day</i> (v0.3.0). doi:<a href="https://doi.org/10.5281/zenodo.24760887">10.5281/zenodo.24760887</a></p>
+      <p class="foot-h"><span lang="en">Cite</span><span lang="es">Citar</span></p>
+      <p class="foot-cite">Ramirez Atienza, D. (2026). <i>Q-Day: an open, sourced dataset of quantum resource estimates for breaking RSA and elliptic-curve cryptography</i> (v0.3.0). Zenodo. doi:<a href="https://doi.org/10.5281/zenodo.24760887">10.5281/zenodo.24760887</a></p>
       <p class="dim"><span lang="en">Code MIT · Text and data CC BY 4.0</span><span lang="es">Código MIT · Texto y datos CC BY 4.0</span></p>
     </div>
   </div>
-  <p class="foot-base mono"><span>v0.3.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
+  <p class="foot-base"><span>v0.3.0 · 2026-12-02</span><span><span lang="en">Every number links to its source.</span><span lang="es">Cada número enlaza a su fuente.</span></span></p>
 </footer>
 
 <script type="module" src="/src/experiments.ts"></script>

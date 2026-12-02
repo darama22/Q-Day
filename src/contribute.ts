@@ -1,5 +1,6 @@
 import './styles.css';
 import './layout.css';
+import './paper-theme.css';
 import './nav';
 import { initI18n, lang, onLangChange } from './i18n';
 

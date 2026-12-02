@@ -1,5 +1,6 @@
 import './styles.css';
 import './layout.css';
+import './paper-theme.css';
 import './nav';
 import { fmt, initI18n, lang, onLangChange } from './i18n';
 import { download, h, lineChart, toCsv } from './ui/svg';

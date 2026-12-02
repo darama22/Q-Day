@@ -7,6 +7,7 @@ if (/^#(ch-\d|top)$/.test(location.hash)) location.replace(`lab.html${location.h
 
 import './styles.css';
 import './layout.css';
+import './paper-theme.css';
 import './nav';
 import { initI18n, lang, onLangChange } from './i18n';
 import { computeIndicators, formatGap, type HwRow, type PqcRow, type RsaRow } from './watch/indicators';
