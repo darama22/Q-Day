@@ -381,6 +381,54 @@ for n, q, t in [(256, 4352, 1.33e9), (384, 7528, 4.20e9), (521, 8857, 9.51e9)]:
                      checked=f"{D} · full text (PDF), Table II, input size {n}: {q} qubits, {t:.2e} Toffoli gates",
                      note="Circuit restricted to a 2D nearest-neighbour lattice (17n qubits), hence more qubits than unconstrained circuits. The abstract rounds the P-256 count to 'about 4300'."))
 
+# ---------------- logical circuits for the same-machine comparison (physics.html#same) ----------------
+# Each entry is a published logical circuit: logical qubits, Toffoli gates per run and number of runs.
+# The site re-costs all of them on one reference machine (src/physics/surface.ts, referenceMachine).
+# "derived" marks a value computed from the paper's own formula instead of read as a number.
+def C(id, row, label, target, year, nL, toffoli, runs, where, derived=False, note=None):
+    return dict(id=id, row=row, label=label, target=target, year=year, logicalQubits=nL,
+                toffoliPerRun=toffoli, runs=runs, derived=derived, where=where, note=note)
+
+_n = 2048
+circuits = [
+    C("haner-2017", "haner-roetteler-svore-2017", "Häner, Roetteler, Svore 2017", "RSA-2048", 2016, 4098, 5.20e12, 1,
+      "Roetteler et al. 2017 (arXiv:1706.06752), Table 2, RSA column, n = 2048: 4098 qubits, 5.20 × 10¹² Toffoli gates (their count of the 2n + 2 circuit)",
+      note="Roetteler et al. note that lattice post-processing can divide this Toffoli count by 4."),
+    C("gidney-ekera-2019", "gidney-ekera-2019", "Gidney & Ekerå 2019", "RSA-2048", 2019,
+      round(3 * _n + 0.002 * _n * 11), 0.3 * _n ** 3 + 0.0005 * _n ** 3 * 11, 1,
+      "abstract formulas 3n + 0.002 n lg n logical qubits and 0.3 n³ + 0.0005 n³ lg n Toffoli gates, evaluated at n = 2048 (lg n = 11)",
+      derived=True),
+    C("chevignard-2024", "chevignard-fouque-schrottenloher-2024", "Chevignard, Fouque, Schrottenloher 2024", "RSA-2048", 2024, 1730, 2 ** 36, 40,
+      "ePrint abstract: 1730 logical qubits and 2³⁶ Toffoli gates for a single run; about 40 runs on average"),
+    C("gidney-2025", "gidney-2025", "Gidney 2025", "RSA-2048", 2025, 1399, 6.5e9, 1,
+      "arXiv:2505.15917, Table 5, n = 2048: 1399 logical qubits; the Toffoli column is expected Toffoli gates per factoring (about 9.2 shots)",
+      note="Toffoli count already covers every shot of one factoring."),
+    C("sharma-lau-2026", "sharma-lau-2026", "Sharma & Lau 2026", "RSA-2048", 2026, 1461, 5.08e9, 1,
+      "arXiv:2611.08907, abstract: 1,461 qubits, 5.08 × 10⁹ Toffoli gates per factoring"),
+    C("li-2026", "li-2026", "Li et al. 2026", "RSA-2048", 2026, 2485, 0.9836e9, 1,
+      "arXiv:2611.31158, results table, row 'Rolling ANF (k=24, strict < 10⁹)': 2485 qubits, 0.9836 × 10⁹ expected Toffoli gates per factoring"),
+    C("roetteler-2017", "roetteler-2017", "Roetteler et al. 2017", "ECC-256", 2017, 2330, 1.26e11, 1,
+      "arXiv:1706.06752, Table 2, ECC column, n = 256: 2330 qubits, 1.26 × 10¹¹ Toffoli gates"),
+    C("litinski-2023", "litinski-2023", "Litinski 2023", "ECC-256", 2023, 6000, 1.09e8, 1,
+      "arXiv:2306.08585, Sec. 2.1: 6000 logical qubits and 109 million Toffoli gates per key"),
+    C("gu-2025", "gu-2025-p256", "Gu et al. 2025 (2D lattice)", "ECC-256", 2025, 4352, 1.33e9, 1,
+      "arXiv:2510.23212, Table II, input size 256: 4352 qubits, 1.33 × 10⁹ Toffoli gates"),
+    C("babbush-2026", "babbush-2026", "Babbush et al. 2026", "ECC-256", 2026, 1200, 9.0e7, 1,
+      "arXiv:2603.28846, abstract: at most 1200 logical qubits and 90 million Toffoli gates (upper bounds)"),
+    C("schrottenloher-2026", "schrottenloher-2026", "Schrottenloher 2026", "ECC-256", 2026, 1208, 2 ** 26.11, 1,
+      "arXiv:2606.02235, Table 2, space-optimized secp256k1: 1208 qubits, 2^26.11 Toffoli gates (the circuit runs once)"),
+    C("chevignard-2026", "chevignard-fouque-schrottenloher-2026", "Chevignard, Fouque, Schrottenloher 2026", "ECC-256", 2026, 1193, 2 ** 38.98, 22,
+      "ePrint abstract: 1193 qubits, 22 independent runs of 2^38.98 Toffoli gates each"),
+    C("haner-2026", "haner-2026-ion", "Häner et al. 2026 (trapped ions)", "ECC-256", 2026, 1450, 4.0e7, 1,
+      "arXiv:2609.05625, abstract: about 1450 logical qubits and 40 × 10⁶ Toffoli gates",
+      note="Published success probability 63 %."),
+]
+row_ids = {r["id"] for r in rows}
+assert all(c["row"] in row_ids for c in circuits), "circuit points to a missing row"
+ds["circuits"] = circuits
+ds["fields"]["circuits"] = ("logical circuits re-costed on one reference machine (physics.html#same): "
+                            "logicalQubits, toffoliPerRun, runs; derived = computed from the paper's own formula")
+
 ids = [r["id"] for r in rows]
 assert len(ids) == len(set(ids)), "duplicate row id"
 out = Path(__file__).resolve().parent.parent / "public" / "data" / "estimates.json"

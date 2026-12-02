@@ -391,6 +391,32 @@
       <span class="tex" data-tex="10^{-5}"></span>; el resto está en las fábricas de estados mágicos. La misma página pone todas las
       estimaciones físicas en una unidad común, qubits físicos × tiempo.
     </p>
+
+    <h3 id="s3-5"><span class="num mono">3.5</span><span lang="en">Every circuit on the same machine</span><span lang="es">Todos los circuitos en la misma máquina</span></h3>
+    <p lang="en">
+      Published totals mix better circuits with better machines. To separate the two, we re-cost each of the 13 logical circuits of the
+      dataset (logical qubits, Toffoli gates and number of runs, recorded with their source in the <code>circuits</code> list) on one
+      fixed machine: the 2019 machine of Gidney &amp; Ekerå (<span class="tex" data-tex="p = 10^{-3}"></span>, 1 µs cycle, 10 µs reaction time),
+      with Litinski’s fast block for data and routing [<a href="#ref-47">47</a>], their CCZ factories and a reaction-limited run time.
+      On their own circuit the machine gives 2.6 × 10⁷ qubits and 7.3 h, against 2 × 10⁷ and 8 h published. On it, the cheapest RSA-2048
+      circuit falls from about 17,000 megaqubit-days (Häner et al. 2017) to about 1.2 (Li et al. 2026), and the cheapest 256-bit
+      curve circuit from about 200 (Roetteler et al. 2017) to about 0.03 (Häner et al. 2026): four orders of magnitude from the
+      circuits alone. The same machine needs 8.7 × 10⁶ qubits for Gidney’s 2025 circuit, which the paper runs on fewer than 10⁶:
+      that factor of about 9 is the contribution of yoked storage and magic-state cultivation, which buy qubits with time
+      (the space–time volume is about the same). The table, the figure and the code are on the <a href="physics.html#same">physics page</a>.
+    </p>
+    <p lang="es">
+      Los totales publicados mezclan mejores circuitos con mejores máquinas. Para separarlos, recalculamos cada uno de los 13 circuitos
+      lógicos del dataset (qubits lógicos, puertas Toffoli y número de ejecuciones, anotados con su fuente en la lista <code>circuits</code>)
+      en una máquina fija: la de Gidney y Ekerå en 2019 (<span class="tex" data-tex="p = 10^{-3}"></span>, ciclo de 1 µs, reacción de 10 µs),
+      con el bloque rápido de Litinski para datos y rutas [<a href="#ref-47">47</a>], sus fábricas CCZ y un tiempo limitado por la reacción.
+      Con su propio circuito la máquina da 2,6 × 10⁷ qubits y 7,3 h, frente a 2 × 10⁷ y 8 h publicados. En ella, el circuito más barato
+      para RSA-2048 baja de unos 17.000 megaqubits·día (Häner et al. 2017) a unos 1,2 (Li et al. 2026), y el más barato para curvas de
+      256 bits de unos 200 (Roetteler et al. 2017) a unos 0,03 (Häner et al. 2026): cuatro órdenes de magnitud solo por los circuitos.
+      La misma máquina necesita 8,7 × 10⁶ qubits para el circuito de Gidney de 2025, que el artículo ejecuta con menos de 10⁶: ese
+      factor de unas 9 veces es la aportación del almacenamiento «yoked» y del cultivo de estados mágicos, que compran qubits con
+      tiempo (el volumen espacio-tiempo es casi el mismo). La tabla, la figura y el código están en la <a href="physics.html#same">página de física</a>.
+    </p>
   </section>
 
   <!-- ============================================================ -->
@@ -1055,6 +1081,7 @@
       <li id="ref-44">A. Schrottenloher, “Optimized point addition circuits for elliptic curve discrete logarithms,” preprint, 2026. arXiv:<a href="https://arxiv.org/abs/2606.02235">2606.02235</a></li>
       <li id="ref-45">P. Webster, T. Peham and L. Z. Cohen, “The Pinnacle Architecture with fixed connectivity of degree eight,” preprint, 2026. arXiv:<a href="https://arxiv.org/abs/2609.21249">2609.21249</a></li>
       <li id="ref-46">X. Li, Y. Wang, X. Chen, Y.-Y. Tang, L. Chen and T. Zhang, “Reducing RSA-2048 factoring resources below one billion Toffolis via LLM-driven verifiable quantum compilation,” preprint, 2026. arXiv:<a href="https://arxiv.org/abs/2611.31158">2611.31158</a></li>
+      <li id="ref-47">D. Litinski, “A Game of Surface Codes: Large-Scale Quantum Computing with Lattice Surgery,” <i>Quantum</i>, vol. 3, art. 128, 2019. doi:<a href="https://doi.org/10.22331/q-2019-03-05-128">10.22331/q-2019-03-05-128</a> · arXiv:<a href="https://arxiv.org/abs/1808.02892">1808.02892</a></li>
     </ol>
   </section>
 

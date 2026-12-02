@@ -18,7 +18,8 @@
     "assumptions": "physical error rate, code, cycle time, reaction time, layout, extra hardware",
     "watch": "part of the Q-Day Watch series",
     "status": "verified = checked against the source's own text",
-    "checked": "date, location in the source and what was checked"
+    "checked": "date, location in the source and what was checked",
+    "circuits": "logical circuits re-costed on one reference machine (physics.html#same): logicalQubits, toffoliPerRun, runs; derived = computed from the paper's own formula"
   },
   "rows": [
     {
@@ -1640,6 +1641,177 @@
       "status": "verified",
       "checked": "2026-12-02 · full text (PDF), Table II, input size 521: 8857 qubits, 9.51e+09 Toffoli gates",
       "note": "Circuit restricted to a 2D nearest-neighbour lattice (17n qubits), hence more qubits than unconstrained circuits. The abstract rounds the P-256 count to 'about 4300'."
+    }
+  ],
+  "circuits": [
+    {
+      "id": "haner-2017",
+      "row": "haner-roetteler-svore-2017",
+      "label": "Häner, Roetteler, Svore 2017",
+      "target": "RSA-2048",
+      "year": 2016,
+      "logicalQubits": 4098,
+      "toffoliPerRun": 5200000000000.0,
+      "runs": 1,
+      "derived": false,
+      "where": "Roetteler et al. 2017 (arXiv:1706.06752), Table 2, RSA column, n = 2048: 4098 qubits, 5.20 × 10¹² Toffoli gates (their count of the 2n + 2 circuit)",
+      "note": "Roetteler et al. note that lattice post-processing can divide this Toffoli count by 4."
+    },
+    {
+      "id": "gidney-ekera-2019",
+      "row": "gidney-ekera-2019",
+      "label": "Gidney & Ekerå 2019",
+      "target": "RSA-2048",
+      "year": 2019,
+      "logicalQubits": 6189,
+      "toffoliPerRun": 2624225017.856,
+      "runs": 1,
+      "derived": true,
+      "where": "abstract formulas 3n + 0.002 n lg n logical qubits and 0.3 n³ + 0.0005 n³ lg n Toffoli gates, evaluated at n = 2048 (lg n = 11)",
+      "note": null
+    },
+    {
+      "id": "chevignard-2024",
+      "row": "chevignard-fouque-schrottenloher-2024",
+      "label": "Chevignard, Fouque, Schrottenloher 2024",
+      "target": "RSA-2048",
+      "year": 2024,
+      "logicalQubits": 1730,
+      "toffoliPerRun": 68719476736,
+      "runs": 40,
+      "derived": false,
+      "where": "ePrint abstract: 1730 logical qubits and 2³⁶ Toffoli gates for a single run; about 40 runs on average",
+      "note": null
+    },
+    {
+      "id": "gidney-2025",
+      "row": "gidney-2025",
+      "label": "Gidney 2025",
+      "target": "RSA-2048",
+      "year": 2025,
+      "logicalQubits": 1399,
+      "toffoliPerRun": 6500000000.0,
+      "runs": 1,
+      "derived": false,
+      "where": "arXiv:2505.15917, Table 5, n = 2048: 1399 logical qubits; the Toffoli column is expected Toffoli gates per factoring (about 9.2 shots)",
+      "note": "Toffoli count already covers every shot of one factoring."
+    },
+    {
+      "id": "sharma-lau-2026",
+      "row": "sharma-lau-2026",
+      "label": "Sharma & Lau 2026",
+      "target": "RSA-2048",
+      "year": 2026,
+      "logicalQubits": 1461,
+      "toffoliPerRun": 5080000000.0,
+      "runs": 1,
+      "derived": false,
+      "where": "arXiv:2611.08907, abstract: 1,461 qubits, 5.08 × 10⁹ Toffoli gates per factoring",
+      "note": null
+    },
+    {
+      "id": "li-2026",
+      "row": "li-2026",
+      "label": "Li et al. 2026",
+      "target": "RSA-2048",
+      "year": 2026,
+      "logicalQubits": 2485,
+      "toffoliPerRun": 983600000.0,
+      "runs": 1,
+      "derived": false,
+      "where": "arXiv:2611.31158, results table, row 'Rolling ANF (k=24, strict < 10⁹)': 2485 qubits, 0.9836 × 10⁹ expected Toffoli gates per factoring",
+      "note": null
+    },
+    {
+      "id": "roetteler-2017",
+      "row": "roetteler-2017",
+      "label": "Roetteler et al. 2017",
+      "target": "ECC-256",
+      "year": 2017,
+      "logicalQubits": 2330,
+      "toffoliPerRun": 126000000000.0,
+      "runs": 1,
+      "derived": false,
+      "where": "arXiv:1706.06752, Table 2, ECC column, n = 256: 2330 qubits, 1.26 × 10¹¹ Toffoli gates",
+      "note": null
+    },
+    {
+      "id": "litinski-2023",
+      "row": "litinski-2023",
+      "label": "Litinski 2023",
+      "target": "ECC-256",
+      "year": 2023,
+      "logicalQubits": 6000,
+      "toffoliPerRun": 109000000.0,
+      "runs": 1,
+      "derived": false,
+      "where": "arXiv:2306.08585, Sec. 2.1: 6000 logical qubits and 109 million Toffoli gates per key",
+      "note": null
+    },
+    {
+      "id": "gu-2025",
+      "row": "gu-2025-p256",
+      "label": "Gu et al. 2025 (2D lattice)",
+      "target": "ECC-256",
+      "year": 2025,
+      "logicalQubits": 4352,
+      "toffoliPerRun": 1330000000.0,
+      "runs": 1,
+      "derived": false,
+      "where": "arXiv:2510.23212, Table II, input size 256: 4352 qubits, 1.33 × 10⁹ Toffoli gates",
+      "note": null
+    },
+    {
+      "id": "babbush-2026",
+      "row": "babbush-2026",
+      "label": "Babbush et al. 2026",
+      "target": "ECC-256",
+      "year": 2026,
+      "logicalQubits": 1200,
+      "toffoliPerRun": 90000000.0,
+      "runs": 1,
+      "derived": false,
+      "where": "arXiv:2603.28846, abstract: at most 1200 logical qubits and 90 million Toffoli gates (upper bounds)",
+      "note": null
+    },
+    {
+      "id": "schrottenloher-2026",
+      "row": "schrottenloher-2026",
+      "label": "Schrottenloher 2026",
+      "target": "ECC-256",
+      "year": 2026,
+      "logicalQubits": 1208,
+      "toffoliPerRun": 72425780.94853541,
+      "runs": 1,
+      "derived": false,
+      "where": "arXiv:2606.02235, Table 2, space-optimized secp256k1: 1208 qubits, 2^26.11 Toffoli gates (the circuit runs once)",
+      "note": null
+    },
+    {
+      "id": "chevignard-2026",
+      "row": "chevignard-fouque-schrottenloher-2026",
+      "label": "Chevignard, Fouque, Schrottenloher 2026",
+      "target": "ECC-256",
+      "year": 2026,
+      "logicalQubits": 1193,
+      "toffoliPerRun": 542187163141.70886,
+      "runs": 22,
+      "derived": false,
+      "where": "ePrint abstract: 1193 qubits, 22 independent runs of 2^38.98 Toffoli gates each",
+      "note": null
+    },
+    {
+      "id": "haner-2026",
+      "row": "haner-2026-ion",
+      "label": "Häner et al. 2026 (trapped ions)",
+      "target": "ECC-256",
+      "year": 2026,
+      "logicalQubits": 1450,
+      "toffoliPerRun": 40000000.0,
+      "runs": 1,
+      "derived": false,
+      "where": "arXiv:2609.05625, abstract: about 1450 logical qubits and 40 × 10⁶ Toffoli gates",
+      "note": "Published success probability 63 %."
     }
   ]
 }

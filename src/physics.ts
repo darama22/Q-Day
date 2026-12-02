@@ -10,8 +10,13 @@ import './nav';
 import katex from 'katex';
 import { initI18n, lang, onLangChange } from './i18n';
 import { h, lineChart } from './ui/svg';
-import { distance, logicalError, megaqubitDays, model, patchQubits, type Hardware } from './physics/surface';
+import { distance, logicalError, megaqubitDays, model, patchQubits, referenceMachine, type Hardware, type Recost } from './physics/surface';
 import { times } from './watch/synthesis';
+
+interface Circuit {
+  id: string; row: string; label: string; target: string; year: number; logicalQubits: number; toffoliPerRun: number;
+  runs: number; derived: boolean; where: string; note: string | null;
+}
 
 interface Row {
   id: string; target: string; targetDetail?: string; level: string; authors: string; year: number; date: string;
@@ -177,14 +182,78 @@ function drawVolume(rows: Row[]): void {
 }
 
 /* ------------------------------------------------------------------ */
+/* §5: Figure P3 and table — every circuit on the same machine          */
+/* ------------------------------------------------------------------ */
+function drawSame(circuits: Circuit[], rows: Row[]): void {
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const all = circuits.map((c) => ({ c, m: referenceMachine({ nL: c.logicalQubits, toffoliPerRun: c.toffoliPerRun, runs: c.runs }) }))
+    .filter((x): x is { c: Circuit; m: Recost } => x.m !== null);
+  const mq = (v: number) => v.toLocaleString(loc(), { maximumSignificantDigits: 2 });
+  const v: Record<string, string> = {};
+  const get = (id: string) => all.find((x) => x.c.id === id);
+  const ge = get('gidney-ekera-2019');
+  if (ge) Object.assign(v, { geQ: sci(ge.m.physical), geT: duration(ge.m.hours * 3600), geRatio: times(ge.m.physical / 20e6, loc()) });
+  for (const [t, k] of [['RSA-2048', 'rsa'], ['ECC-256', 'ecc']] as const) {
+    const xs = all.filter((x) => x.c.target === t);
+    if (!xs.length) continue;
+    const first = [...xs].sort((a, b) => a.c.year - b.c.year || a.m.megaqubitDays - b.m.megaqubitDays)[0];
+    const best = [...xs].sort((a, b) => a.m.megaqubitDays - b.m.megaqubitDays)[0];
+    Object.assign(v, { [`${k}From`]: mq(first.m.megaqubitDays), [`${k}FromWho`]: first.c.label, [`${k}To`]: mq(best.m.megaqubitDays),
+      [`${k}ToWho`]: best.c.label, [`${k}Factor`]: times(first.m.megaqubitDays / best.m.megaqubitDays, loc()) });
+  }
+  const g = get('gidney-2025');
+  if (g) Object.assign(v, { g25Q: sci(g.m.physical), g25Ratio: times(g.m.physical / 1e6, loc()), g25V: mq(g.m.megaqubitDays) });
+  const ch = all.filter((x) => x.c.id.startsWith('chevignard')).map((x) => duration(x.m.hours * 3600));
+  if (ch.length) v.chevT = ch.join(L(' and ', ' y '));
+  document.querySelectorAll<HTMLElement>('[data-s]').forEach((el) => { const x = v[el.dataset.s!]; if (x !== undefined) el.textContent = x; });
+
+  const pts = (t: string) => all.filter((x) => x.c.target === t).map((x) => [x.c.year + 0.5, Math.log10(x.m.megaqubitDays)] as [number, number]);
+  const ys = all.map((x) => Math.log10(x.m.megaqubitDays));
+  const y0 = Math.floor(Math.min(...ys)), y1 = Math.ceil(Math.max(...ys));
+  document.getElementById('fig-p3')!.replaceChildren(lineChart({
+    width: 640, height: 300, x: [2016, 2027], y: [y0, y1], xTicks: [2016, 2018, 2020, 2022, 2024, 2026],
+    yTicks: Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i),
+    xLabel: L('Year of the circuit', 'Año del circuito'), yLabel: L('Megaqubit-days, reference machine', 'Megaqubits·día, máquina de referencia'),
+    fmtX: String, fmtY: (y) => pow10(y), legend: 'right',
+    series: [
+      { label: 'RSA-2048', points: pts('RSA-2048'), cls: 's1', dots: true },
+      { label: L('256-bit elliptic curve', 'Curva elíptica de 256 bits'), points: pts('ECC-256'), cls: 's2', dots: true },
+    ],
+    ariaLabel: L('Space–time volume of each logical circuit on the reference machine, by year', 'Volumen espacio-tiempo de cada circuito lógico en la máquina de referencia, por año'),
+  }));
+
+  const pub = (c: Circuit) => {
+    const r = byId.get(c.row);
+    if (!r || r.level !== 'physical' || !r.physicalQubits) return '—';
+    return `${r.approx ?? sci(r.physicalQubits)}${r.runtime ? ` · ${r.runtime}` : ''} · ${r.assumptions?.code ?? ''}`;
+  };
+  document.getElementById('same-table')!.replaceChildren(
+    h('caption', {}, L('† Derived from the paper’s own formula at n = 2048. Hover a circuit for where each input was read.',
+      '† Calculado con la fórmula del propio artículo para n = 2048. Pasa el ratón por un circuito para ver de dónde sale cada dato.')),
+    h('thead', {}, h('tr', {},
+      h('th', {}, L('Circuit', 'Circuito')), h('th', {}, L('Logical qubits', 'Qubits lógicos')), h('th', {}, L('Toffoli × runs', 'Toffoli × ejecuciones')),
+      h('th', {}, L('d · factories', 'd · fábricas')), h('th', {}, L('Physical qubits', 'Qubits físicos')), h('th', {}, L('Time', 'Tiempo')),
+      h('th', {}, L('Megaqubit-days', 'Megaqubits·día')), h('th', {}, L('Published (own machine)', 'Publicado (su máquina)')))),
+    h('tbody', {}, ...[...all].sort((a, b) => a.c.target.localeCompare(b.c.target) || a.m.megaqubitDays - b.m.megaqubitDays).map((x) => h('tr', {},
+      h('th', { scope: 'row', title: x.c.where }, `${x.c.label} · ${x.c.target}${x.c.derived ? ' †' : ''}`),
+      h('td', {}, x.c.logicalQubits.toLocaleString(loc())),
+      h('td', {}, `${sci(x.c.toffoliPerRun)}${x.c.runs > 1 ? ` × ${x.c.runs}` : ''}`),
+      h('td', {}, `${x.m.d} · ${x.m.factories}`),
+      h('td', {}, sci(x.m.physical)),
+      h('td', {}, duration(x.m.hours * 3600)),
+      h('td', {}, mq(x.m.megaqubitDays)),
+      h('td', {}, pub(x.c))))));
+}
+
+/* ------------------------------------------------------------------ */
 initI18n();
 renderMath();
 fetch('./data/estimates.json', { cache: 'no-cache' })
-  .then((r) => r.json() as Promise<{ rows: Row[] }>)
-  .then(({ rows: all }) => {
+  .then((r) => r.json() as Promise<{ rows: Row[]; circuits?: Circuit[] }>)
+  .then(({ rows: all, circuits = [] }) => {
     const rows = all.filter((r) => r.status === 'verified');
     const redraw = mountCalculator(rows);
-    const draw = () => { fill(textValues(rows)); drawVolume(rows); };
+    const draw = () => { fill(textValues(rows)); drawVolume(rows); drawSame(circuits, rows); };
     draw();
     onLangChange(() => { draw(); redraw(); });
   })

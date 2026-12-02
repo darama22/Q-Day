@@ -74,3 +74,58 @@ export function distanceEffect(pHi: number, pLo: number, patchCycles: number, ep
 
 /** space–time volume in megaqubit-days (physical qubits × run time), the common unit of Gidney & Ekerå */
 export const megaqubitDays = (physical: number, hours: number) => (physical / 1e6) * (hours / 24);
+
+/* ------------------------------------------------------------------------------------------------
+ * Reference machine: one fixed surface-code computer on which every published logical circuit is
+ * re-costed, so that circuits can be compared on equal terms (physics.html#same).
+ *
+ * Hardware as in Gidney & Ekerå 2019: p = 10⁻³, 1 µs code cycle, 10 µs reaction time, planar
+ * surface code with lattice surgery, one tile = 2 (d + 1)² physical qubits.
+ *
+ *   data + routing   2 n_L + ⌈√(8 n_L)⌉ + 1 tiles      Litinski's "fast block" (A Game of Surface Codes, §2)
+ *   time per run     N_Toffoli · t_r                    reaction-limited, one Toffoli per reaction time
+ *   distance         smallest odd d with  tiles · cycles · p_L(d) ≤ ε   (per run)
+ *   factories        F = ⌈ τ_f / t_r ⌉,  τ_f = (140/27) · d cycles     Gidney & Ekerå's CCZ factory:
+ *                    15 × 8 = 120 tiles each                            14 factories at d = 27, 10 µs
+ *   physical qubits  (data tiles + 120 F) · 2 (d + 1)²
+ *   total time       runs × time per run
+ *
+ * It leaves out what newer papers add on top of the circuit: dense (yoked) storage, magic-state
+ * cultivation, other codes and other hardware. The gap between this machine and a published
+ * figure is therefore the part of the saving that comes from those techniques and assumptions.
+ * ---------------------------------------------------------------------------------------------- */
+export const REFERENCE: Hardware = { p: 1e-3, cycle: 1e-6, reaction: 10e-6 };
+export const FACTORY_TILES = 15 * 8;
+export const FACTORY_CYCLES_PER_D = 140 / 27;
+
+export interface Circuit {
+  nL: number;
+  toffoliPerRun: number;
+  runs: number;
+}
+export interface Recost {
+  d: number;
+  dataTiles: number;
+  factories: number;
+  tiles: number;
+  physical: number;
+  hoursPerRun: number;
+  hours: number;
+  /** physical qubits × total time */
+  megaqubitDays: number;
+}
+
+export const dataTiles = (nL: number) => 2 * nL + Math.ceil(Math.sqrt(8 * nL)) + 1;
+
+export function referenceMachine(c: Circuit, hw: Hardware = REFERENCE, eps = 0.1): Recost | null {
+  const tiles0 = dataTiles(c.nL);
+  const secondsPerRun = c.toffoliPerRun * hw.reaction;
+  const d = distance(hw.p, tiles0 * (secondsPerRun / hw.cycle), eps);
+  if (d === null) return null;
+  const factories = Math.ceil((FACTORY_CYCLES_PER_D * d * hw.cycle) / hw.reaction - 1e-9);
+  const tiles = tiles0 + FACTORY_TILES * factories;
+  const physical = tiles * patchQubits(d);
+  const hoursPerRun = secondsPerRun / 3600;
+  const hours = hoursPerRun * c.runs;
+  return { d, dataTiles: tiles0, factories, tiles, physical, hoursPerRun, hours, megaqubitDays: megaqubitDays(physical, hours) };
+}
