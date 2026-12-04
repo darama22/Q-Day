@@ -1,9 +1,27 @@
 {
   "name": "Q-Day: candidate papers awaiting verification",
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "notes": "Found automatically on arXiv. No value is taken from these papers until a person has verified it; verified estimates are in estimates.json.",
   "query": "(abs:\"resource estimate\" OR abs:\"resource estimates\" OR abs:\"resource estimation\" OR abs:\"resource analysis\" OR abs:\"physical qubits\" OR abs:\"Toffoli gates\") AND (abs:RSA OR abs:\"elliptic curve\" OR abs:ECDLP OR abs:factoring OR abs:\"discrete logarithm\")",
   "rows": [
+    {
+      "id": "2612.06046",
+      "title": "Improved quantum algorithm for factoring integers with Jacobi symbol",
+      "authors": "Priyanka Mukhopadhyay, Patrick Rall, Elisa B. Marty, Hari Krovi",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/abs/2612.06046",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2612.03014",
+      "title": "A linear-size, logarithmic-depth quantum constant adder with one dirty ancilla",
+      "authors": "Jingquan Luo, Lvzhou Li",
+      "date": "2026-12-02",
+      "url": "https://arxiv.org/abs/2612.03014",
+      "status": "to-verify",
+      "reason": null
+    },
     {
       "id": "2611.31158",
       "title": "Reducing RSA-2048 Factoring Resources Below One Billion Toffolis via LLM-Driven Verifiable Quantum Compilation",
