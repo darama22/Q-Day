@@ -1,6 +1,6 @@
 {
   "name": "Q-Day: candidate papers awaiting verification",
-  "updated": "2026-12-04",
+  "updated": "2026-12-09",
   "notes": "Found automatically on arXiv. No value is taken from these papers until a person has verified it; verified estimates are in estimates.json.",
   "query": "(abs:\"resource estimate\" OR abs:\"resource estimates\" OR abs:\"resource estimation\" OR abs:\"resource analysis\" OR abs:\"physical qubits\" OR abs:\"Toffoli gates\") AND (abs:RSA OR abs:\"elliptic curve\" OR abs:ECDLP OR abs:factoring OR abs:\"discrete logarithm\")",
   "rows": [
@@ -19,6 +19,15 @@
       "authors": "Jingquan Luo, Lvzhou Li",
       "date": "2026-12-02",
       "url": "https://arxiv.org/abs/2612.03014",
+      "status": "to-verify",
+      "reason": null
+    },
+    {
+      "id": "2611.31585",
+      "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
+      "authors": "Yicheng Guang, Yuliang Xiong, Yueqi Chen, Xun Gao",
+      "date": "2026-11-23",
+      "url": "https://arxiv.org/abs/2611.31585",
       "status": "to-verify",
       "reason": null
     },
