@@ -1,9 +1,18 @@
 {
   "name": "Q-Day: candidate papers awaiting verification",
-  "updated": "2026-12-18",
+  "updated": "2026-12-21",
   "notes": "Found automatically on arXiv. No value is taken from these papers until a person has verified it; verified estimates are in estimates.json.",
   "query": "(abs:\"resource estimate\" OR abs:\"resource estimates\" OR abs:\"resource estimation\" OR abs:\"resource analysis\" OR abs:\"physical qubits\" OR abs:\"Toffoli gates\") AND (abs:RSA OR abs:\"elliptic curve\" OR abs:ECDLP OR abs:factoring OR abs:\"discrete logarithm\")",
   "rows": [
+    {
+      "id": "2612.30844",
+      "title": "Measured quantum attack kernels on superconducting processors: a pre-registered prediction study and its pairing with code-level cryptographic inventories",
+      "authors": "Aniket Mohan Tapre",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.30844",
+      "status": "to-verify",
+      "reason": null
+    },
     {
       "id": "2612.28634",
       "title": "Shor Cuts: Factoring RSA-2048 with Fewer Logical Qubits and Fewer Shots",
