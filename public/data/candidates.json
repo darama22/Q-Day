@@ -1,9 +1,18 @@
 {
   "name": "Q-Day: candidate papers awaiting verification",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "notes": "Found automatically on arXiv. No value is taken from these papers until a person has verified it; verified estimates are in estimates.json.",
   "query": "(abs:\"resource estimate\" OR abs:\"resource estimates\" OR abs:\"resource estimation\" OR abs:\"resource analysis\" OR abs:\"physical qubits\" OR abs:\"Toffoli gates\") AND (abs:RSA OR abs:\"elliptic curve\" OR abs:ECDLP OR abs:factoring OR abs:\"discrete logarithm\")",
   "rows": [
+    {
+      "id": "2612.46505",
+      "title": "No free lunch: what Willow's error-correction data teach about scaling",
+      "authors": "Amit Hagar",
+      "date": "2026-12-29",
+      "url": "https://arxiv.org/abs/2612.46505",
+      "status": "to-verify",
+      "reason": null
+    },
     {
       "id": "2612.44965",
       "title": "Quantum Attacks on P-256 and secp256k1: An Apples-to-Apples Fault-Tolerant Cost Audit Through 2026",
